@@ -61,22 +61,6 @@ matrix whenever requirements, architecture, or tests change.
 | NFR-06 | Change tracking | audit | T2 + data-integrity | AUD-01/02 |
 | NFR-07 | Concurrent-change detection | raci-core, api | T2 + data-integrity | CC-* (to add) |
 
-## M02 planning artifacts (PROPOSED — DEVIN-008)
-
-| Artifact | Covers requirements | Status |
-|----------|--------------------|--------|
-| docs/architecture/MODULES.md | PR-15, NFR-02 (10-module boundary spec) | PROPOSED |
-| docs/architecture/DATA_MODEL_M02.md | PR-01/02/04/20, FR-01…05 (PostgreSQL schema draft) | PROPOSED |
-| docs/architecture/AUTHZ_MODEL.md | PR-11/24, FR-06, SIGN-01…08 | PROPOSED |
-| docs/architecture/OWNERSHIP_STATE_MACHINE.md | PR-08/09/10/21/22/24, FR-04 | PROPOSED |
-| docs/architecture/SPREADSHEET_SPEC.md | PR-04/05/06/17/18/19, FR-03 (resolves issue #4) | PROPOSED |
-| docs/architecture/API_CONTRACTS.md | NFR-03, FR-01…07 (versioned API draft) | PROPOSED |
-| docs/architecture/AUDIT_RETENTION.md | PR-01/02, FR-05, NFR-06 | PROPOSED |
-| docs/architecture/SECURITY_SCALABILITY.md | NFR-02, security/privacy requirements | PROPOSED |
-| docs/architecture/TESTING_ARCHITECTURE.md | PR-14, all test categories (M01 deferrals) | PROPOSED |
-| docs/architecture/M02_DECISION_PACKAGE.md | Q1–Q10 open decisions | PROPOSED |
-| docs/testing/M02_PLANNING_LEDGER.md | M02 planning acceptance tracking | PROPOSED/DRAFT |
-
 ## Persona → permission → test traceability
 
 | Persona | Key permissions | Prohibited actions | Test refs |

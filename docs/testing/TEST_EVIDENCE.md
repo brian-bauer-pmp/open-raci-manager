@@ -196,26 +196,3 @@
 - Incident: githubstatus.com Actions `degraded_performance`
   persists. Required check `validate` remains enforced; no bypass;
   CI-dependent acceptance item stays OPEN.
-
-### DEVIN-008-D1/D2/D3 — M02 planning validations
-- Date: 2026-12-30
-- Executor: Devin — Environment: Windows
-- Commands: `python scripts/validate_repo.py`;
-  `python scripts/validate_docs.py --category D2`;
-  `python scripts/validate_docs.py --category D3`
-- Actual: **PASS / PASS / PASS**
-
-### DEVIN-008-NEG — isolated-fixture negative tests
-- Date: 2026-12-30
-- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
-  untouched.
-- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
-  `bad-test` (PR-99→AUTH-99 untraced ref) **DETECTED**;
-  `bad-persona` (+U09) **DETECTED**; control on live tree **PASS**.
-
-### DEVIN-008-CI — GitHub Actions status
-- Date: 2026-12-30
-- Latest run: 52851918640 — **queued**; `gh pr checks 8` reports
-  `validate` pending. githubstatus.com: "Partially Degraded
-  Service" (minor). Incident persists; CI not claimed; protection
-  intact.

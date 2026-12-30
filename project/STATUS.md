@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-008)
-**Current milestone:** M02 — Architecture and Data Model (PLANNING)
-**Current phase:** M02 planning docs drafted (PROPOSED); PR #8 still unmerged — M01 baseline not on main; awaiting Brian review + CI
+**Last updated:** 2026-12-30 (DEVIN-007)
+**Current milestone:** M01 — Repository Governance
+**Current phase:** Merge checkpoint — Brian's decisions recorded; awaiting PR #8 merge + CI green + explicit M01 closure
 
 ## Summary
 
@@ -42,15 +42,7 @@
   approved (effective on PR #8 merge); ADR-005 direction approved;
   ADR-006 confirmed (odfpy/Apache-2.0); N/A dispositions for
   criteria 4–6 accepted. Issues #2/#9 closed; issue #1 updated.
-  Brian declared M01 closed; **PR #8 remains unmerged** (validate
-  check queued — Actions incident); issue #1 closed by Brian.
-- DEVIN-008 (M02 planning only): 10 architecture docs drafted —
-  MODULES, DATA_MODEL_M02, AUTHZ_MODEL, OWNERSHIP_STATE_MACHINE,
-  SPREADSHEET_SPEC (resolves #4 spec-level, moved to M02),
-  API_CONTRACTS, AUDIT_RETENTION, SECURITY_SCALABILITY,
-  TESTING_ARCHITECTURE, M02_DECISION_PACKAGE + planning ledger.
-  All PROPOSED; Q1–Q10 open decisions for Brian; issue #4 → M02,
-  #16 linked. No implementation started.
+  Awaiting PR #8 merge + CI green + explicit M01 closure.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 

@@ -101,14 +101,3 @@ recommendations:
   or publish versions; server-side enforcement.
 - **Consequences:** `ai-gateway` module; AI-safety test plan applies
   to any enablement PR.
-
-## M02-PLAN: Architecture decision package submitted (PROPOSED)
-
-- **Date:** 2026-12-30
-- **Status:** Pending Brian's review — NOT approved
-- **Context:** DEVIN-008 M02 planning produced 10 PROPOSED docs +
-  M02_DECISION_PACKAGE.md with open questions Q1–Q10.
-- **Decision needed:** approve/amend each proposal; answer Q1–Q10
-  (authn, scoping, signatory delegation, quorum, retention,
-  perf targets, platform, encryption, CSV exclusion, CI checks);
-  then authorize M02 implementation separately.

@@ -22,11 +22,6 @@ GitHub Issues.
 
 ## M02 backlog (prepared DEVIN-004, issues #9–#23)
 
-**DEVIN-008 planning update:** M02 planning docs complete (PROPOSED);
-issue #4 reassigned M03→M02 with spec comment; #16 linked; #2/#9
-closed (ADR-005 approved). Open decisions Q1–Q10 in
-`docs/architecture/M02_DECISION_PACKAGE.md`.
-
 | Issue | Item | Dependencies | Acceptance |
 |-------|------|--------------|------------|
 | #9 M02-01 | Technology stack selection | none | Brian approves ADR-005 |
