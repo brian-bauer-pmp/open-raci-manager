@@ -1,6 +1,8 @@
 # SPREADSHEET FORMAT SPECIFICATION — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q9 directionally approved by Brian
+> (DEVIN-009): CSV exclusion confirmed; XLSX/ODS only. Spec details
+> pending approval.**
 > Resolves issue #4 at specification level; linked to issue #16
 > (M02-08). CSV is NOT approved for MVP. No import/export code.
 

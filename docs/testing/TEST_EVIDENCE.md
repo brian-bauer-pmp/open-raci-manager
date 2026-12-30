@@ -219,3 +219,28 @@
   `validate` pending. githubstatus.com: "Partially Degraded
   Service" (minor). Incident persists; CI not claimed; protection
   intact.
+
+### DEVIN-009-D1/D2/D3 — decision-finalization validations
+- Date: 2026-12-30 (UTC ~22:5x)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-009-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched; fixtures in temp dir.
+- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
+  `bad-test` (untraced AUTH-99 ref) **DETECTED**;
+  `bad-persona` (+U09) **DETECTED** (2 findings); live-tree
+  control **PASS**.
+
+### DEVIN-009-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest run for PR #8: 52853372680 — `validate` **pending**
+  (job picked up a runner during the incident tail; conclusion
+  not yet reported). Older runs remain queued/cancelled.
+  CI not claimed; branch protection intact.

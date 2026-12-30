@@ -1,8 +1,11 @@
 # SECURITY & SCALABILITY PLAN — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q6/Q7/Q8 directionally approved by Brian
+> (DEVIN-009); numeric targets remain PROVISIONAL pending approval.**
 
-## Performance targets (proposed — need Brian confirmation, issue #5)
+## Performance targets (PROVISIONAL — Q6: measurable MVP targets
+approved as a direction; the numbers below still require Brian's
+separate approval before they become acceptance criteria)
 
 | Scenario | Target |
 |----------|--------|
@@ -44,12 +47,17 @@
   matrix/version IDs.
 - P07 Security Architect + V03 Security Auditor review gates.
 
-## Encryption & secrets
+## Encryption & secrets (DECIDED — Q8, DEVIN-009)
 
-- TLS in transit (required); encryption at rest via provider/
-  disk-level (app-level TBD — open decision).
-- Secrets: environment/secret manager only; never in repo;
-  `.env.example` with placeholders only.
+- **Encryption in transit:** TLS required everywhere (already).
+- **Encryption at rest:** REQUIRED — database volumes, uploaded
+  original files (object storage SSE-KMS or equivalent), and
+  backups must all be encrypted at rest.
+- **Managed keys/secrets:** cloud KMS or equivalent managed key
+  service; secrets via env/secret manager only; never in repo;
+  `.env.example` placeholders only. Key lifecycle (rotation,
+  escrow, destruction) documented in deployment runbook; backup
+  encryption verified in restore tests.
 - Original files in object storage with sha256 integrity.
 
 ## Logging & monitoring
@@ -59,16 +67,23 @@
 - Metrics: API latency, job queue depth, authz denial rate,
   import failure rate. Alerting thresholds TBD.
 
-## Deployment assumptions (proposed)
+## Deployment assumptions (DECIDED direction — Q7, DEVIN-009)
 
-- Docker Compose for dev; single VPS/container platform or managed
-  PaaS for MVP; avoid Kubernetes until scale demands.
+- **Local development:** Docker Compose — confirmed.
+- **Design:** deployment-neutral — no platform-specific services
+  required; 12-factor config; Postgres + object-storage + queue
+  interfaces abstracted behind adapters.
+- **Production platform: OPEN** — deferred to M07; candidates
+  (VPS/container PaaS) documented but not chosen.
 - Frontend static build served by FastAPI or CDN.
 
-## Assumptions requiring Brian's approval
+## Assumptions still requiring Brian's approval
 
-1. Performance targets above (issue #5).
-2. Deployment platform preference (VPS vs PaaS).
-3. Encryption-at-rest requirement level.
-4. Backup/RPO targets.
-5. Whether local-accounts auth fallback is permitted for MVP.
+1. **Numeric performance targets** in the table above (Q6
+   direction approved; values provisional — issue #5).
+2. Backup/RPO/RTO numbers (proposed RPO ≤ 15 min; needs approval).
+3. Production deployment platform (Q7 — deferred to M07).
+4. Key-management product selection (Q8 direction approved;
+   specific KMS choice open).
+5. ~~Local-accounts fallback~~ — DECIDED (Q1): dev-only,
+   refused in deployed envs.

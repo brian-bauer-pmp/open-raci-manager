@@ -75,6 +75,7 @@ matrix whenever requirements, architecture, or tests change.
 | docs/architecture/SECURITY_SCALABILITY.md | NFR-02, security/privacy requirements | PROPOSED |
 | docs/architecture/TESTING_ARCHITECTURE.md | PR-14, all test categories (M01 deferrals) | PROPOSED |
 | docs/architecture/M02_DECISION_PACKAGE.md | Q1–Q10 open decisions | PROPOSED |
+| docs/architecture/M02_DECISION_CROSSWALK.md | Q1–Q10 approved meanings + open subdecisions | APPROVED (directional) |
 | docs/testing/M02_PLANNING_LEDGER.md | M02 planning acceptance tracking | PROPOSED/DRAFT |
 
 ## Persona → permission → test traceability

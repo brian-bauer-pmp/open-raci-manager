@@ -1,6 +1,8 @@
 # AUDIT & RETENTION DESIGN — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q5 directionally approved by Brian
+> (DEVIN-009): configurable retention classes confirmed; all
+> durations remain OPEN pending policy approval (R-07).**
 > Implements FR-05, PR-01/PR-02, NFR-06. Retention periods are
 > NOT invented — policy decisions left OPEN (R-07).
 
@@ -44,14 +46,19 @@
 - Quarterly audit-integrity check: verify hash chain or
   row-count invariants (mechanism TBD — open decision).
 
-## Retention policy (configuration, values OPEN)
+## Retention policy (Q5 DECIDED direction — DEVIN-009)
 
-- `retention_class` on `original_files` and versioned entities:
-  `standard`, `extended`, `legal_hold`.
-- **Retention periods: NOT defined** — requires Brian/legal input
-  (R-07). Config keys proposed:
+- **Configurable retention classes confirmed:** `standard`,
+  `extended`, `legal_hold` on `original_files` and versioned
+  entities — values per class are configuration, not code.
+- **Retention periods: remain OPEN** — require Brian/legal policy
+  approval (R-07). Config keys proposed:
   `retention.audit_years`, `retention.import_files_years`,
   `retention.legal_hold_indefinite=true`.
+- **Authorized deletion:** the independent-approval purge workflow
+  below is the approved direction — requester (U01) + independent
+  approver; `legal_hold` blocks purge; every purge emits
+  `audit.purge` with IDs + hashes.
 - Deletion is never physical for audit events; "deletion" =
   archival to cold storage with hash manifest.
 

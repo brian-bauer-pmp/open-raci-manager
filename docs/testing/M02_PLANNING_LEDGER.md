@@ -25,23 +25,41 @@
 | 14 | Risks & decision logs | RISK_REGISTER.md, DECISION_LOG.md | Updated |
 | 15 | This ledger | M02_PLANNING_LEDGER.md | — |
 
-## Open decisions blocking implementation
+## Open decisions — Q1–Q10 RESOLVED DIRECTIONALLY (DEVIN-009)
 
-| ID | Decision | Blocks | Owner |
-|----|----------|--------|-------|
-| Q1 | OIDC vs local-accounts auth | M02-04 implementation | Brian |
-| Q2 | Org/project scoping depth | data model finalization | Brian |
-| Q3 | Signatory grant delegation rules | ownership module | Brian |
-| Q4 | Secondary-signatory quorum default | state machine | Brian |
-| Q5 | Retention periods / legal hold policy | audit module (R-07) | Brian |
-| Q6 | Performance targets confirmation | perf testing | Brian (issue #5) |
-| Q7 | Deployment platform (VPS vs PaaS) | M07 planning | Brian |
-| Q8 | Encryption-at-rest level | security impl | Brian |
-| Q9 | CSV exclusion confirmation (not approved for MVP) | spreadsheet spec | Brian — stated in DEVIN-008 preamble |
-| Q10 | Additional required CI checks beyond `validate` | branch protection update | Brian |
+Brian approved all ten directional choices on 2026-12-30. Full
+crosswalk: `docs/architecture/M02_DECISION_CROSSWALK.md`.
+Letters map by meaning (ledger had no lettered options).
+
+| ID | Decision | Direction approved | Still OPEN |
+|----|----------|--------------------|------------|
+| Q1 | AuthN | OIDC/SSO primary; local accounts dev-only, refused in deployed envs | IdP product |
+| Q2 | Scoping | Org + project + individual-RACI scope | Inheritance test details |
+| Q3 | Delegation | Explicit scoped, time-limited, audited grants | Max duration default |
+| Q4 | Quorum | Configurable w/ documented default; **owner acceptance mandatory** | Numeric default |
+| Q5 | Retention | Configurable classes; independent-approval purge | **All durations** |
+| Q6 | Performance | Provisional measurable MVP targets | **All numbers** |
+| Q7 | Platform | Docker dev; deployment-neutral | Production platform (M07) |
+| Q8 | Encryption | In transit + at rest, managed keys | KMS product |
+| Q9 | CSV | Excluded from MVP — confirmed | None |
+| Q10 | CI | Progressive gates by milestone | Required-check expansion |
+
+## DEVIN-009 verification additions
+
+- DB integrity safeguard review: DATA_MODEL_M02.md §"DEVIN-009
+  integrity review" (5 checks, proposed tests, unresolved choices).
+- Negative authz test proposals NA-01…NA-14: AUTHZ_MODEL.md.
+- 20-persona simulated assessment: reported in DEVIN-009
+  post-execution report (simulated review, not UAT).
+- M01 baseline reconciliation: PR #8 still OPEN/unmerged at
+  DEVIN-009 start; M02 work moved to branch
+  `m02/architecture-planning`; M02 commits reverted from PR #8
+  (revert `27daf1f`) so the M01 baseline PR contains M01 content
+  only. R-14 remains OPEN until baseline is on `main`.
 
 ## Verification status
 
-- D1/D2/D3 planning validations: see TEST_EVIDENCE.md DEVIN-008.
-- All documents marked PROPOSED/DRAFT — nothing approved
-  unilaterally.
+- D1/D2/D3 planning validations: see TEST_EVIDENCE.md
+  (DEVIN-008, DEVIN-009).
+- All documents remain PROPOSED/DRAFT — directional approvals
+  recorded; nothing marked approved unilaterally.

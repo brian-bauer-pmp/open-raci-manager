@@ -1,6 +1,7 @@
 # OWNERSHIP APPROVAL STATE MACHINE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q3/Q4 directionally approved by Brian
+> (DEVIN-009); quorum default remains OPEN.**
 > Implements PR-08/09/10/21/22/24; FR-04.1–04.9.
 
 ## States
@@ -32,7 +33,7 @@ signatures (stale approvals cannot carry over).
 |------|----|---------|------------------|
 | DRAFT | SUBMITTED | submit | proposer (U01/U04) |
 | SUBMITTED | PENDING_APPROVAL | route to signatories | U01 |
-| PENDING_APPROVAL | APPROVED | quorum of required signatures | system (on last signature) |
+| PENDING_APPROVAL | APPROVED | configured quorum met AND owner-acceptance signature recorded | system (on last required signature) |
 | PENDING_APPROVAL | REJECTED | any required signatory rejects | designated signatory |
 | PENDING_APPROVAL | RETURNED_FOR_REVISION | signatory returns w/ comment | designated signatory |
 | RETURNED_FOR_REVISION | SUBMITTED | resubmit (revision++) | proposer |
@@ -46,13 +47,19 @@ signatures (stale approvals cannot carry over).
   `(approval_request_id, revision)`.
 - Required signatories: designated via `signatory_grants` at
   routing time; stored on the request (immutable once routed).
-- **Primary + secondary signatories** (PR-09): quorum rule TBD —
-  proposal: 1 primary required; secondary count configurable per
-  org policy (default 0).
+- **Quorum (Q4, DECIDED direction):** configurable approval quorum
+  with a documented default policy. **Incoming accountable-owner
+  acceptance is MANDATORY** — the proposed new Accountable must
+  record an explicit `accept` signature (decision value
+  `'accept'` added to `signatures.decision` CHECK) before the
+  transfer can reach APPROVED; this is in addition to any
+  signatory quorum. The numeric quorum default (e.g., 1 primary +
+  N secondary) is **NOT approved** — remains an open Brian decision.
 - **Timestamped** signatures (PR-21): `signed_at` server-side;
   identity + grant reference preserved.
 - **Self-approval prohibited:** signatory_user_id ≠
-  transfer.created_by and ≠ proposer.
+  transfer.created_by and ≠ proposer; the incoming owner cannot
+  "accept" a transfer they initiated.
 
 ## Administrative exceptions
 

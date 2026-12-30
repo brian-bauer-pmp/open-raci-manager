@@ -1,6 +1,7 @@
 # DATA MODEL — M02 PostgreSQL Design (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q2/Q3/Q5 directionally approved by Brian
+> (DEVIN-009); schema details pending approval.**
 > Planning only — no migrations created. Supersedes/extends the
 > draft `DATA_MODEL.md` entity list with relational detail.
 
@@ -43,14 +44,19 @@ sessions(
   created_at
 )
 
-signatory_grants(
+signatory_grants(         -- Q3: explicit, scoped, time-limited,
+                          -- audited delegation (DEVIN-009)
   id uuid PK,
-  user_id uuid FK->users,
-  scope_type text,            -- 'global'|'org'|'matrix'|'transfer'
+  user_id uuid FK->users,           -- delegate (signatory)
+  scope_type text,            -- 'global'|'org'|'project'|'matrix'|'transfer'
   scope_id uuid NULL,
-  granted_by uuid FK->users,
-  granted_at timestamptz,
+  granted_by uuid FK->users NOT NULL,
+  granted_at timestamptz NOT NULL DEFAULT now(),
+  valid_from timestamptz NOT NULL DEFAULT now(),
+  valid_until timestamptz NULL,     -- NULL = no expiry (policy TBD)
   revoked_at timestamptz NULL,
+  revoked_by uuid NULL FK->users,
+  revoke_reason text NULL,
   UNIQUE (user_id, scope_type, scope_id)
 )
 ```
@@ -204,7 +210,9 @@ signatures(
   approval_request_id uuid FK->approval_requests,
   signatory_user_id uuid FK->users NOT NULL,  -- identity preserved
   signatory_grant_id uuid NULL FK->signatory_grants,
-  decision text CHECK (decision IN ('approve','reject','return')),
+  decision text CHECK (decision IN
+    ('approve','reject','return','accept')),  -- 'accept' = incoming
+    -- accountable-owner acceptance (Q4, mandatory)
   comment text,
   signed_at timestamptz NOT NULL DEFAULT now(),  -- PR-21 timestamped
   UNIQUE (approval_request_id, signatory_user_id)
@@ -269,7 +277,49 @@ user_preferences(
   `match_proposals(import_job_id,status)`,
   `ownership_transfers(status)`.
 - **Retention:** `original_files.retention_class` defers to
-  retention policy — **policy undecided (R-07)**; legal-hold flag
-  proposed as `retention_class='legal_hold'`.
-- **Open decisions:** org/project scoping depth; persons vs users
-  merge; retention periods; encryption-at-rest requirements.
+  retention policy — **durations remain OPEN (Q5/R-07)**;
+  `legal_hold` class blocks purge (see AUDIT_RETENTION.md).
+- **Q2 scope model (approved):** org → project → individual-RACI
+  scopes; narrower overrides broader, never widens (AUTHZ_MODEL.md).
+
+## DEVIN-009 integrity review (Task 4 findings)
+
+Reviewed against the five required safeguards. No migrations; these
+are design confirmations + proposed DB tests.
+
+1. **Single Accountable per row AND version — CONDITIONAL.**
+   `one_accountable` partial unique index is on `assignments(row_id)`
+   — correct for the *live draft* (one assignment set per row).
+   Published versions are immutable jsonb snapshots, so per-version
+   uniqueness is enforced at **publish time** by validating the
+   snapshot contains exactly one `A` per row, plus `snapshot_hash`.
+   *Unresolved schema choice:* if versioned row-level queries are
+   later required, `assignments` needs `version_id` and the index
+   must become `(version_id, row_id)`. Documented; not silently
+   assumed.
+   - *Proposed tests:* publish rejects snapshot with 0 or 2+ `A`
+     per row; historical versions each retain their own single `A`.
+2. **Published-version immutability — PASS (design).** INSERT-only
+   grants + trigger on `raci_versions`; edits create a new draft
+   revision (`created_from_draft` chain). *Test:* UPDATE/DELETE on
+   published row fails at DB privilege level.
+3. **Signature↔revision binding — PASS w/ gap noted.**
+   `approval_requests.revision` + `signatures → approval_request`
+   binds signatures to a revision. **Gap:** on `current_revision++`
+   the prior `approval_request` must be marked `superseded` and a
+   new request issued — state machine already specifies stale
+   approvals can't carry over; add explicit transition + test.
+4. **Audit/version/signature immutability at DB boundary — PASS
+   (design).** App DB role gets INSERT+SELECT only on
+   `audit_events`, `signatures`, published `raci_versions`;
+   enforcement is privilege+trigger, not app code. *Test:* direct
+   SQL UPDATE as app role fails.
+5. **Atomic transfer + optimistic concurrency — PASS (design).**
+   Transfer apply uses single transaction: lock row (`FOR UPDATE`),
+   check `expected_version`/`xmin`, write assignments + audit event
+   together; stale version → 409, no partial writes. *Test:*
+   concurrent-submit race yields exactly one success.
+
+**Remaining unresolved schema choices:** version-scoped assignments
+(above); `persons` vs `users` merge; quorum storage location
+(policy table vs config); OIDC column names finalization.

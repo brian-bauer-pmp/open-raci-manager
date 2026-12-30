@@ -75,15 +75,38 @@ pytest unit/integration/contract; Playwright E2E+a11y; negative
 authz matrix; spreadsheet round-trip; AI-safety suite; all M01
 deferred obligations mapped to milestones.
 
-## 12. Open questions (blocking implementation)
+## 12. Open questions — RESOLVED DIRECTIONALLY (DEVIN-009)
 
-Q1–Q10 in M02_PLANNING_LEDGER.md — authn choice, scoping depth,
-signatory delegation, quorum default, retention policy, perf
-targets, platform, encryption level, CSV exclusion confirm,
-extra CI checks.
+Brian approved Q1–Q10 meanings on 2026-12-30 — see
+`M02_DECISION_CROSSWALK.md` for the full original→approved mapping.
+Summary:
+
+| Q | Direction approved |
+|---|--------------------|
+| Q1 authn | OIDC/SSO primary; local accounts dev-only, refused in deployed envs |
+| Q2 scoping | Org + project + individual-RACI scope; narrower overrides, never widens |
+| Q3 delegation | Explicit scoped, time-limited, audited signatory grants |
+| Q4 quorum | Configurable w/ documented default; **owner acceptance mandatory**; numeric default OPEN |
+| Q5 retention | Configurable classes confirmed; **all durations OPEN** |
+| Q6 performance | Provisional measurable targets; **numbers need approval** |
+| Q7 platform | Docker dev + deployment-neutral; **production platform OPEN (M07)** |
+| Q8 encryption | In transit + at rest, managed keys/secrets |
+| Q9 CSV | Excluded from MVP — confirmed |
+| Q10 CI | Progressive gates by milestone; required-check expansion needs approval |
+
+## Remaining approvals (not covered by Q1–Q10)
+
+1. Numeric performance targets, RPO/RTO (Q6 values).
+2. Default approval-quorum number (Q4).
+3. Retention durations per class (Q5).
+4. Production platform (Q7 → M07).
+5. IdP product, KMS product, purge-authorizer roster,
+   hash-chain vs manifest, required-check expansion (Q10).
+6. Max delegation duration default (proposed 90 days).
 
 ## Decisions requiring Brian (summary)
 
-- Approve/amend each PROPOSED doc (10 docs).
-- Answer Q1–Q10.
+- ~~Approve/amend each PROPOSED doc~~ — directional decisions
+  recorded; docs remain PROPOSED pending final acceptance.
+- ~~Answer Q1–Q10~~ — answered (directional); sub-decisions above.
 - Authorize M02 implementation (separate step after approval).

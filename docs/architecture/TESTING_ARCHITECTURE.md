@@ -1,6 +1,8 @@
 # TESTING ARCHITECTURE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: PROPOSED — Q10 directionally approved by Brian
+> (DEVIN-009): progressive CI by milestone approved; which checks
+> become *required* protection contexts still needs Brian.**
 > Preserves all testing obligations deferred from M01 (N/A
 > dispositions were app-level only).
 
@@ -37,15 +39,28 @@
 | NFR-05 themes/fonts | unit + E2E prefs | M04 |
 | NFR-07 concurrency | optimistic-lock tests | M03/M05 |
 
-## CI integration
+## CI integration (Q10 — progressive gates, DEVIN-009)
 
-- GitHub Actions: pytest (unit+integration) on every PR;
-  Playwright E2E on PRs touching frontend; contract tests on API
-  changes; doc validators (D1/D2/D3) always.
-- Required check `validate` remains the gate; additional checks
-  added as jobs under the same workflow (names recorded before
-  being made required — needs Brian approval to extend
-  protection contexts).
+Approved direction: progressive CI — checks expand by milestone,
+every check must be runnable before it is added, and no required
+check may be bypassed. Proposed gate schedule:
+
+| Milestone | CI checks (proposed) |
+|-----------|---------------------|
+| M01 (now) | `validate` (D1/D2/D3 doc validators) — existing required check |
+| M02 | + schema-lint job (SQL draft syntax check, non-required initially) |
+| M03 | + unit tests, spreadsheet round-trip, contract tests |
+| M04 | + integration tests, Playwright E2E + a11y, authz negative suite |
+| M05 | + security scan (ZAP baseline), AI-safety suite |
+| M06 | + full audit-integrity tests |
+| M07 | + performance suite (k6), UAT evidence checklist |
+
+- Jobs are added to the existing `repo-validation.yml` workflow (or
+  sibling workflows) **before** being proposed as required
+  protection contexts; extending required checks needs Brian's
+  explicit approval.
+- The existing required check `validate` remains the gate
+  throughout; nothing is weakened or bypassed.
 
 ## Test data
 

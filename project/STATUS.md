@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-008)
+**Last updated:** 2026-12-30 (DEVIN-009)
 **Current milestone:** M02 — Architecture and Data Model (PLANNING)
-**Current phase:** M02 planning docs drafted (PROPOSED); PR #8 still unmerged — M01 baseline not on main; awaiting Brian review + CI
+**Current phase:** Q1–Q10 directionally approved; planning docs updated; PR #8 still unmerged (validate pending); M02 work on `m02/architecture-planning`; awaiting Brian's remaining sub-decisions + implementation authorization
 
 ## Summary
 
@@ -51,6 +51,16 @@
   TESTING_ARCHITECTURE, M02_DECISION_PACKAGE + planning ledger.
   All PROPOSED; Q1–Q10 open decisions for Brian; issue #4 → M02,
   #16 linked. No implementation started.
+- DEVIN-009: Brian's Q1–Q10 directional approvals recorded
+  (M02_DECISION_CROSSWALK.md); AUTHZ_MODEL, DATA_MODEL_M02,
+  OWNERSHIP_STATE_MACHINE (owner-acceptance mandatory), AUDIT_
+  RETENTION, SECURITY_SCALABILITY, SPREADSHEET_SPEC, TESTING_
+  ARCHITECTURE, decision package + ledger updated. DB-integrity
+  review + NA-01…14 negative authz tests documented. M02 work
+  isolated on `m02/architecture-planning`; PR #8 restored to
+  M01-only content via revert 27daf1f. Remaining approvals:
+  retention durations, perf numbers, quorum default, platform,
+  IdP/KMS — see decision package §12.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 
