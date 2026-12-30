@@ -37,11 +37,24 @@
 3. **Q9:** ledger phrased it as a confirmation question; approved
    answer confirms exclusion — consistent, no conflict.
 
-## What remains OPEN (not approved by Q1–Q10)
+## D1–D5 corrections (DEVIN-010 — Brian approved 2026-12-30)
 
-- Retention durations per class (Q5 explicitly deferred).
-- Numeric performance targets, RPO/RTO (Q6 provisional only).
-- Default approval quorum number (Q4 explicitly deferred).
+| ID | Approved requirement | Implemented in | Status |
+|----|---------------------|----------------|--------|
+| D1 | Exactly one Accountable per row AND published version; snapshots coexist | DATA_MODEL_M02 (`raci_version_rows`/`raci_version_assignments` + `one_accountable_v` index, atomic publish tx); test specs §DEVIN-010 | Documented |
+| D2 | Mandatory owner acceptance; configurable additional approvals; exact-revision signature binding; no invented quorum | OWNERSHIP_STATE_MACHINE, DATA_MODEL_M02 (`approval_policies`, `approval_requests` per-revision, `signatures.revision`); NA-16/17 | Documented; numeric default OPEN |
+| D3 | Delegation max 90 days default; renewal only via authorized recorded action | AUTHZ_MODEL delegation section; `signatory_grants.valid_until/renewal_count`; NA-15 | Documented; exception policy proposed-open |
+| D4 | Provider-neutral OIDC/SSO + provider-neutral managed keys; dev-only local accounts | AUTHZ_MODEL (`IdentityProvider` iface); SECURITY_SCALABILITY (`KeyManagement` iface); NA-10 | Documented; vendors open |
+| D5 | Independent-approval deletion; append-only audit + integrity verification | AUDIT_RETENTION (purge workflow, hash-chain vs manifest OPEN) | Documented; durations OPEN |
+
+## What remains OPEN (not approved by Q1–Q10 or D1–D5)
+
+- Retention durations per class (Q5/D5 explicitly deferred).
+- Numeric performance targets P1–P7, RPO ≤15min, RTO ≤4h (Q6/D-series
+  provisional only — per-row approve/amend requested).
+- Default approval quorum numbers (D2 explicitly deferred).
 - Production deployment platform (Q7 deferred to M07).
-- IdP product selection; key-management product; purge-authorizer
-  roster; hash-chain vs manifest; required-check expansion (Q10).
+- IdP product, KMS/key-management product, purge-authorizer roster,
+  hash-chain vs manifest (D5), required-check expansion (Q10),
+  delegation exception policy (D3).
+- ~~Max delegation duration~~ — DECIDED (D3): 90 days default.

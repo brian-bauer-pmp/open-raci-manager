@@ -3,19 +3,28 @@
 > **STATUS: PROPOSED — Q6/Q7/Q8 directionally approved by Brian
 > (DEVIN-009); numeric targets remain PROVISIONAL pending approval.**
 
-## Performance targets (PROVISIONAL — Q6: measurable MVP targets
-approved as a direction; the numbers below still require Brian's
-separate approval before they become acceptance criteria)
+## Performance targets (PROVISIONAL — Q6/D-series: measurable MVP
+targets approved as direction; **every number below requires
+Brian's explicit approve/amend — NONE are approved**)
 
-| Scenario | Target |
-|----------|--------|
-| Read published matrix | p95 < 500 ms |
-| Draft save (row edit) | p95 < 300 ms |
-| Publish version (≤5k activities) | < 5 s |
-| Import 10k-row XLSX/ODS | async job, progress visible, < 10 min |
-| Match proposals (10k rows) | async, < 15 min |
-| Audit query (filtered) | p95 < 1 s |
-| Concurrent users | 100 sustained |
+| # | Scenario | Proposed target | Workload assumption | Measurement method | Rationale |
+|---|----------|-----------------|--------------------|--------------------|-----------|
+| P1 | Read published matrix | p95 < 500 ms | ≤5k activities, single matrix, warm cache | k6/locust GET loop, p95 over 10k reqs | Interactive UX floor |
+| P2 | Draft save (row edit) | p95 < 300 ms | single-row PATCH, optimistic concurrency | same, mutation mix | Editing responsiveness |
+| P3 | Publish version | < 5 s | ≤5k activities → snapshot + version rows | timed publish endpoint, 100 iterations | Publish is rare; batch OK |
+| P4 | Import 10k-row XLSX/ODS | async job < 10 min | 10k rows, avg 8 cols, validation on | job-duration metric, synthetic fixture | Async UX acceptable |
+| P5 | Match proposals (10k rows) | async < 15 min | deterministic matcher + LLM-free path | job-duration metric | Heavier compute, still async |
+| P6 | Audit query (filtered) | p95 < 1 s | 1-year window, indexed filters | k6 query suite | Compliance lookups |
+| P7 | Concurrent users | 100 sustained | mixed read:write 4:1 | k6 VU ramp to 100, 30 min soak | MVP scale assumption |
+
+**Data-volume assumptions:** ≤50 matrices/project, ≤10k
+rows/matrix, ≤1M audit events/year initial; 10× headroom.
+
+**Brian action required per row:** approve as-is / amend value /
+defer. RPO/RTO: proposed RPO ≤ 15 min (WAL archiving + nightly
+backup), RTO ≤ 4 h — also unapproved. Measurement harness:
+k6 or locust, synthetic fixtures only, run in M07 perf suite
+(TESTING_ARCHITECTURE.md).
 
 ## Data-volume assumptions
 
@@ -50,14 +59,15 @@ separate approval before they become acceptance criteria)
 ## Encryption & secrets (DECIDED — Q8, DEVIN-009)
 
 - **Encryption in transit:** TLS required everywhere (already).
-- **Encryption at rest:** REQUIRED — database volumes, uploaded
-  original files (object storage SSE-KMS or equivalent), and
-  backups must all be encrypted at rest.
-- **Managed keys/secrets:** cloud KMS or equivalent managed key
-  service; secrets via env/secret manager only; never in repo;
-  `.env.example` placeholders only. Key lifecycle (rotation,
-  escrow, destruction) documented in deployment runbook; backup
-  encryption verified in restore tests.
+- **Encryption at rest:** REQUIRED (D4) — database volumes,
+  uploaded original files (object-storage SSE), and backups all
+  encrypted at rest.
+- **Managed keys, provider-neutral (D4):** a `KeyManagement`
+  interface (encrypt/decrypt/wrap/unwrap/rotate) with pluggable
+  backends — cloud KMS, Vault, or OpenBao — so no vendor is
+  hard-coded; product selection remains open. Key lifecycle
+  (rotation schedule, escrow, destruction) in deployment
+  runbook; backup encryption verified in restore tests.
 - Original files in object storage with sha256 integrity.
 
 ## Logging & monitoring

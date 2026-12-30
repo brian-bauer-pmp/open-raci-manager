@@ -44,6 +44,16 @@ Letters map by meaning (ledger had no lettered options).
 | Q9 | CSV | Excluded from MVP — confirmed | None |
 | Q10 | CI | Progressive gates by milestone | Required-check expansion |
 
+## D1–D5 corrections (DEVIN-010 — Brian approved 2026-12-30)
+
+| ID | Requirement | Where implemented | Test evidence |
+|----|-------------|-------------------|---------------|
+| D1 | One Accountable per row AND published version | DATA_MODEL_M02: `raci_version_rows`/`raci_version_assignments`, `one_accountable_v` index, atomic publish tx | §DEVIN-010 test specs (valid/invalid/negative) |
+| D2 | Mandatory owner acceptance; configurable quorum; exact-revision binding | OWNERSHIP_STATE_MACHINE; DATA_MODEL_M02 `approval_policies`/`approval_requests`/`signatures.revision` | NA-16/17 + §DEVIN-010 specs |
+| D3 | 90-day delegation max; audited renewal | AUTHZ_MODEL; `signatory_grants.valid_until/renewal_count` | NA-15 + §DEVIN-010 specs |
+| D4 | Provider-neutral OIDC + managed keys; dev-only local accounts | AUTHZ_MODEL `IdentityProvider`; SECURITY_SCALABILITY `KeyManagement` | NA-10 |
+| D5 | Independent-approval deletion; append-only + integrity verification | AUDIT_RETENTION purge workflow + hash-chain/manifest design | purge SoD tests (proposed) |
+
 ## DEVIN-009 verification additions
 
 - DB integrity safeguard review: DATA_MODEL_M02.md §"DEVIN-009

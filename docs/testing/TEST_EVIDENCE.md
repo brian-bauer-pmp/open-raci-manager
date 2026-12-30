@@ -244,3 +244,25 @@
   (job picked up a runner during the incident tail; conclusion
   not yet reported). Older runs remain queued/cancelled.
   CI not claimed; branch protection intact.
+
+### DEVIN-010-D1/D2/D3 — D1–D5 correction validations
+- Date: 2026-12-30 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-010-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### DEVIN-010-CI — GitHub Actions status
+- PR #8 `validate`: pending (run 52855335537) at time of check.
+- PR #24: workflow triggers on all `pull_request` events
+  (`.github/workflows/repo-validation.yml` `on: pull_request:`
+  with no branch filter); checks had not yet reported at commit
+  time — will appear as runs are scheduled post-incident.
+  Not claimed as passing.

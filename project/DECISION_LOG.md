@@ -134,3 +134,20 @@ recommendations:
 - **Branch note:** M02 planning moved to `m02/architecture-planning`;
   M02 commit reverted from PR #8 (27daf1f) to keep the M01 baseline
   PR clean.
+
+## M02-D: D1–D5 architecture corrections approved (DEVIN-010)
+
+- **Date:** 2026-12-30
+- **Status:** Approved directions recorded; numeric/policy
+  sub-decisions remain OPEN
+- **Decision:** D1 version-scoped single-Accountable (normalized
+  version tables + atomic publish); D2 mandatory incoming-owner
+  acceptance + configurable quorum + exact-revision signature
+  binding (numeric default open); D3 delegation capped at 90 days
+  default with authorized audited renewal; D4 provider-neutral
+  OIDC/SSO + provider-neutral managed encryption keys, dev-only
+  local accounts; D5 independently approved deletion, append-only
+  audit, integrity verification (hash-chain vs manifest open).
+- **Evidence:** DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
+  AUTHZ_MODEL, AUDIT_RETENTION, SECURITY_SCALABILITY,
+  M02_DECISION_CROSSWALK §D1–D5, M02_PLANNING_LEDGER.

@@ -1,7 +1,8 @@
 # OWNERSHIP APPROVAL STATE MACHINE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q3/Q4 directionally approved by Brian
-> (DEVIN-009); quorum default remains OPEN.**
+> **STATUS: PROPOSED — D2 directionally approved by Brian
+> (DEVIN-010): owner acceptance mandatory, revision-bound
+> signatures, configurable quorum; numeric default remains OPEN.**
 > Implements PR-08/09/10/21/22/24; FR-04.1–04.9.
 
 ## States
@@ -23,9 +24,13 @@ PENDING_APPROVAL ──supersede──> SUPERSEDED (terminal)
 ```
 
 Any non-terminal state → `CANCELED` by proposer or U01.
-`APPROVED` becomes effective only when ALL required signatures for
-the current `revision` are recorded; a newer revision resets
-signatures (stale approvals cannot carry over).
+`APPROVED` becomes effective only when, for the CURRENT `revision`:
+(a) the incoming owner's `accept` signature is recorded AND
+(b) the configured quorum of primary/secondary signatory
+`approve` signatures is met. A `reject` or `return` from any
+required signatory short-circuits to REJECTED /
+RETURNED_FOR_REVISION respectively. Revision increments supersede
+the open request (see Signature requirements).
 
 ## Transition rules
 
@@ -41,25 +46,36 @@ signatures (stale approvals cannot carry over).
 | any non-terminal | SUPERSEDED | newer transfer for same row | U01 |
 | APPROVED | EFFECTIVE | auto on approval quorum | system |
 
-## Signature requirements
+## Signature requirements (D2 — DEVIN-010)
 
-- `approval_requests` binds `revision`; signatures reference
-  `(approval_request_id, revision)`.
-- Required signatories: designated via `signatory_grants` at
-  routing time; stored on the request (immutable once routed).
-- **Quorum (Q4, DECIDED direction):** configurable approval quorum
-  with a documented default policy. **Incoming accountable-owner
-  acceptance is MANDATORY** — the proposed new Accountable must
-  record an explicit `accept` signature (decision value
-  `'accept'` added to `signatures.decision` CHECK) before the
-  transfer can reach APPROVED; this is in addition to any
-  signatory quorum. The numeric quorum default (e.g., 1 primary +
-  N secondary) is **NOT approved** — remains an open Brian decision.
+- **Incoming accountable-owner acceptance is MANDATORY:** the
+  proposed new Accountable must record an explicit `accept`
+  signature before APPROVED is reachable. This is separate from
+  and in addition to any signatory quorum.
+- **Approval quorum is configurable:** counts come from
+  `approval_policies` rows (scoped global→org→project→matrix,
+  most-specific wins): `min_primary_signatories`,
+  `min_secondary_signatories`, `owner_acceptance_required`.
+  **Numeric defaults are NOT approved** — proposed defaults
+  (1 primary + 0 secondary + owner acceptance) are documented as
+  an open Brian decision, not silently chosen.
+- **Exact-revision binding:** each `approval_requests` row is
+  UNIQUE per `(transfer_id, revision)` and immutable once routed.
+  `signatures` carry a denormalized `revision` that must equal the
+  request's. Any material change → `current_revision++` → prior
+  request auto-`superseded` → new request routed → all prior
+  signatures invalid for the new revision (stale approvals cannot
+  carry over).
+- **Secondary signatories (PR-09):** designated via scoped,
+  time-limited `signatory_grants` (D3: max 90 days default,
+  renewable only by authorized recorded action); stored on the
+  request at routing time (immutable snapshot of designees).
 - **Timestamped** signatures (PR-21): `signed_at` server-side;
   identity + grant reference preserved.
 - **Self-approval prohibited:** signatory_user_id ≠
   transfer.created_by and ≠ proposer; the incoming owner cannot
-  "accept" a transfer they initiated.
+  `accept` a transfer they initiated; no user may hold both
+  proposer and signatory roles on the same transfer.
 
 ## Administrative exceptions
 

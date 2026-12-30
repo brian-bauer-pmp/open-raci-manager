@@ -94,15 +94,28 @@ Summary:
 | Q9 CSV | Excluded from MVP — confirmed |
 | Q10 CI | Progressive gates by milestone; required-check expansion needs approval |
 
-## Remaining approvals (not covered by Q1–Q10)
+## Remaining approvals (not covered by Q1–Q10 or D1–D5)
 
-1. Numeric performance targets, RPO/RTO (Q6 values).
-2. Default approval-quorum number (Q4).
-3. Retention durations per class (Q5).
-4. Production platform (Q7 → M07).
-5. IdP product, KMS product, purge-authorizer roster,
-   hash-chain vs manifest, required-check expansion (Q10).
-6. Max delegation duration default (proposed 90 days).
+1. **Numeric performance targets P1–P7 + RPO/RTO** — proposed
+   values in SECURITY_SCALABILITY.md with measurement methods;
+   each needs approve/amend (issue #5).
+2. **Default approval-quorum numbers** (D2: policy structure
+   approved; counts open — proposal: 1 primary + 0 secondary +
+   mandatory owner acceptance).
+3. **Retention durations** per class (Q5/D5).
+4. **Production platform** (Q7 → M07).
+5. **Vendors/products:** IdP, KMS/key-management, purge-authorizer
+   roster, hash-chain vs manifest (D5), delegation >90-day
+   exception policy (D3), required-check expansion (Q10).
+
+## D1–D5 corrections applied (DEVIN-010)
+
+Version-scoped Accountable schema + atomic publish; mandatory
+owner acceptance + per-revision approval requests + configurable
+quorum policy; 90-day delegation cap with audited renewal;
+provider-neutral OIDC/KMS abstractions; independent-approval
+deletion + integrity-verification design. Details in
+M02_DECISION_CROSSWALK.md §D1–D5.
 
 ## Decisions requiring Brian (summary)
 

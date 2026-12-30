@@ -13,18 +13,24 @@
 | Local accounts + hashed passwords (Argon2id) | Simpler for MVP/small orgs; we own credential security burden |
 | Magic links | Poor fit for TPM daily-use tool |
 
-**DECIDED (Q1, DEVIN-009):** OIDC/SSO is the primary and only
-authentication path for deployed environments. Isolated local
-accounts exist **only** for local development.
+**DECIDED (Q1 + D4, DEVIN-010):** Provider-neutral
+OIDC/SSO is the primary and only authentication path for deployed
+environments — the design depends on the OIDC protocol contract
+(issuer, subject, claims), not any specific vendor; IdP selection
+(Entra ID, Okta, Google, Keycloak, etc.) remains open. Isolated
+local accounts exist **only** for local development.
 
-- OIDC identity mapping: `users.oidc_issuer` + `oidc_subject`
-  (proposed columns) map IdP identities to `users.id`; email is
+- OIDC abstraction: an `IdentityProvider` interface
+  (`get_userinfo`, `validate_token`, `authorize_url`) with one
+  OIDC implementation; no vendor SDK types leak into domain code.
+- Identity mapping: `users.oidc_issuer` + `oidc_subject` (proposed
+  columns) map IdP identities to `users.id`; email is
   display/matching attribute, never the sole key.
 - Local-account fallback: enabled only when
   `AUTH_LOCAL_ACCOUNTS=true` **and** `APP_ENV=development`;
   deployed environments (`staging`/`production`) must refuse to
   boot with local accounts enabled — enforced at startup config
-  validation, tested by a negative test.
+  validation, tested by negative test NA-10.
 - Local accounts store Argon2id hashes only; never used outside
   dev.
 - Session security unchanged (below); OIDC flows use
@@ -105,16 +111,31 @@ access is denied by default and audited. Denial cases and the
 inheritance/override matrix are tested in the authz negative suite
 (TESTING_ARCHITECTURE.md).
 
-## Signatory delegation (DECIDED — Q3, DEVIN-009)
+## Signatory delegation (DECIDED — Q3 + D3, DEVIN-010)
 
-`signatory_grants` extended (proposed): `granted_by`, `delegate
-(user_id)`, `scope_type/scope_id`, `valid_from`, `valid_until`,
-`revoked_at/by/reason`. Delegation is explicit, scoped,
-time-limited, and audited (`signatory.grant`,
-`signatory.revoke` events). Self-grant prohibited; grantor must
-hold grant-admin authority (U01 or delegated grant-admin).
-Delegated signatories remain subject to all separation-of-duties
-rules — delegation never permits self-approval.
+`signatory_grants` (see DATA_MODEL_M02.md): `granted_by`, delegate
+`user_id`, `scope_type/scope_id` (global/org/project/matrix/
+transfer), `valid_from`, `valid_until`, `revoked_at/by/reason`,
+`renewal_count`.
+
+- **Maximum duration: 90 days by default (D3).** `valid_until`
+  defaults to `granted_at + 90 days`; `NULL`/longer durations are a
+  documented exception policy requiring separate Brian approval
+  (proposed exception path: per-grant `valid_until` override
+  approved by a second U01, itself audited — NOT silently allowed).
+- **Renewal:** only through an authorized, recorded action —
+  grant-admin (U01 or delegated grant-admin) extends `valid_until`
+  in ≤90-day increments, `renewal_count++`, emitting
+  `signatory.renew` audit event with before/after timestamps.
+  Self-renewal prohibited.
+- Delegation is explicit, scoped, time-limited, and audited
+  (`signatory.grant`, `signatory.renew`, `signatory.revoke`).
+  Self-grant prohibited; grantor must hold grant-admin authority.
+  Delegated signatories remain subject to all separation-of-duties
+  rules — delegation never permits self-approval.
+- Enforcement: `Principal.signatory_grants[]` filtered by
+  `valid_from <= now() < valid_until AND revoked_at IS NULL` at
+  request time — expiry is evaluated server-side per request.
 
 ## Proposed negative authorization tests (DEVIN-009, Task 5)
 
@@ -137,12 +158,19 @@ scope combination:
 | NA-12 | Admin reassignment where `authorized_by = initiated_by` | 403 |
 | NA-13 | Client-supplied role/scope claims (forged headers) | ignored; server Principal wins |
 | NA-14 | AI-initiated publish/sign/reassign | 403 (AI has no write path) |
+| NA-15 | Signatory grant renewal by non-grant-admin, or self-renewal (D3) | 403 + audit |
+| NA-16 | Transfer approved without incoming-owner `accept` signature (D2) | stays PENDING_APPROVAL; approve attempt → 409/403 |
+| NA-17 | Signature submitted with mismatched `revision` vs request (D2) | 403 + audit |
+| NA-18 | Second 'A' assignment on a published version_row (D1) | DB unique violation; publish tx rollback |
 
 All denials on sensitive ops emit audit events (AUDIT_RETENTION.md).
 
 ## Remaining open items
 
-1. IdP product selection (Brian/IT decision — not blocking design).
-2. Maximum delegation duration default (proposed 90 days;
-   requires approval).
+1. IdP product selection (Brian/IT decision — vendor-neutral
+   design per D4).
+2. ~~Maximum delegation duration~~ — DECIDED (D3): 90 days
+   default; exception policy proposed, needs approval.
 3. Grant-admin delegation rules beyond U01.
+4. ~~Encryption key management~~ — DECIDED direction (D4):
+   provider-neutral managed keys; product open.

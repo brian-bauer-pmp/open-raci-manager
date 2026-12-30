@@ -53,7 +53,8 @@ signatory_grants(         -- Q3: explicit, scoped, time-limited,
   granted_by uuid FK->users NOT NULL,
   granted_at timestamptz NOT NULL DEFAULT now(),
   valid_from timestamptz NOT NULL DEFAULT now(),
-  valid_until timestamptz NULL,     -- NULL = no expiry (policy TBD)
+  valid_until timestamptz NOT NULL,  -- D3: default granted_at + 90 days
+  renewal_count int NOT NULL DEFAULT 0,  -- D3: each renewal +1, audited
   revoked_at timestamptz NULL,
   revoked_by uuid NULL FK->users,
   revoke_reason text NULL,
@@ -112,7 +113,7 @@ assignments(
 )
 ```
 
-### Versioning
+### Versioning (D1 — version-scoped integrity, DEVIN-010)
 
 ```sql
 raci_versions(
@@ -129,7 +130,45 @@ raci_versions(
 )
 -- IMMUTABILITY: no UPDATE/DELETE granted on published rows;
 -- enforced via trigger + revoked privileges.
+
+-- D1: normalized, version-scoped copies written ATOMICALLY at
+-- publish time. These are the queryable integrity boundary —
+-- the jsonb snapshot alone is not sufficient for uniqueness
+-- enforcement or line-level audit queries.
+raci_version_rows(
+  id uuid PK,
+  version_id uuid FK->raci_versions,
+  seq int NOT NULL,
+  name text NOT NULL,
+  UNIQUE (version_id, seq)
+)
+
+raci_version_assignments(
+  id uuid PK,
+  version_row_id uuid FK->raci_version_rows,
+  person_id uuid FK->persons,
+  raci_value char(1) CHECK (raci_value IN ('R','A','C','I','N')),
+  UNIQUE (version_row_id, person_id)
+)
+-- D1 uniqueness boundary: exactly one 'A' per version_row:
+-- CREATE UNIQUE INDEX one_accountable_v
+--   ON raci_version_assignments(version_row_id)
+--   WHERE raci_value='A';
 ```
+
+**Publish transaction (atomic):** lock matrix → validate live
+`assignments` (exactly one `A` per `raci_rows` row) → insert
+`raci_versions` + `raci_version_rows` + `raci_version_assignments`
+in ONE transaction → mark prior published version `superseded` →
+emit `raci.publish` audit event. Any failure rolls back everything;
+no partial version can exist.
+
+**Draft vs published boundary:** live `assignments`/`raci_rows`
+serve the editable draft only; published truth lives exclusively
+in `raci_version_*` tables + snapshot. A draft's single-`A` index
+(`one_accountable` on `assignments(row_id)`) protects editing but
+is NOT a substitute for published-version integrity — D1 requires
+BOTH layers.
 
 ### Spreadsheet & matching
 
@@ -196,13 +235,33 @@ ownership_transfers(
   created_at, updated_at
 )
 
-approval_requests(
+approval_requests(      -- D2: one request PER revision; immutable
+                        -- once routed (DEVIN-010)
   id uuid PK,
   transfer_id uuid FK->ownership_transfers,
-  revision int NOT NULL,         -- binds signature to revision
-  required_signatory_ids uuid[], -- designated signatories
-  status text,
-  due_at timestamptz NULL
+  revision int NOT NULL,         -- binds signatures to EXACT revision
+  required_signatory_ids uuid[], -- designated signatories at routing
+  owner_accept_required boolean NOT NULL DEFAULT true,  -- D2
+  status text CHECK (status IN
+    ('pending','approved','rejected','returned','superseded',
+     'canceled')),
+  routed_by uuid FK->users,
+  routed_at timestamptz,
+  UNIQUE (transfer_id, revision)  -- one live request per revision
+)
+
+approval_policies(      -- D2/D4: configurable quorum policy
+  id uuid PK,
+  scope_type text,            -- 'global'|'org'|'project'|'matrix'
+  scope_id uuid NULL,
+  min_primary_signatories int NOT NULL DEFAULT 1,
+  min_secondary_signatories int NOT NULL DEFAULT 0,
+  owner_acceptance_required boolean NOT NULL DEFAULT true,
+  effective_from timestamptz,
+  effective_until timestamptz NULL,
+  created_by uuid FK->users
+  -- NUMERIC DEFAULTS ARE PROVISIONAL — require Brian's approval;
+  -- policy rows are data, changeable without code deploys.
 )
 
 signatures(
@@ -212,7 +271,13 @@ signatures(
   signatory_grant_id uuid NULL FK->signatory_grants,
   decision text CHECK (decision IN
     ('approve','reject','return','accept')),  -- 'accept' = incoming
-    -- accountable-owner acceptance (Q4, mandatory)
+    -- accountable-owner acceptance (D2, mandatory)
+  approval_request_id uuid NOT NULL
+    REFERENCES approval_requests(id),
+  revision int NOT NULL,          -- D2: denormalized exact-revision
+                                  -- binding; must equal the request's
+                                  -- revision (composite FK ideal;
+                                  -- enforced in service + test)
   comment text,
   signed_at timestamptz NOT NULL DEFAULT now(),  -- PR-21 timestamped
   UNIQUE (approval_request_id, signatory_user_id)
@@ -287,16 +352,14 @@ user_preferences(
 Reviewed against the five required safeguards. No migrations; these
 are design confirmations + proposed DB tests.
 
-1. **Single Accountable per row AND version — CONDITIONAL.**
-   `one_accountable` partial unique index is on `assignments(row_id)`
-   — correct for the *live draft* (one assignment set per row).
-   Published versions are immutable jsonb snapshots, so per-version
-   uniqueness is enforced at **publish time** by validating the
-   snapshot contains exactly one `A` per row, plus `snapshot_hash`.
-   *Unresolved schema choice:* if versioned row-level queries are
-   later required, `assignments` needs `version_id` and the index
-   must become `(version_id, row_id)`. Documented; not silently
-   assumed.
+1. **Single Accountable per row AND version — RESOLVED (D1,
+   DEVIN-010).** Live draft: `one_accountable` partial unique index
+   on `assignments(row_id)`. Published versions: normalized
+   `raci_version_rows`/`raci_version_assignments` written atomically
+   at publish, with `one_accountable_v` partial unique index on
+   `(version_row_id) WHERE raci_value='A'` — historical versions
+   coexist, each independently constrained. jsonb snapshot retained
+   for tamper-evidence hash, not as the uniqueness boundary.
    - *Proposed tests:* publish rejects snapshot with 0 or 2+ `A`
      per row; historical versions each retain their own single `A`.
 2. **Published-version immutability — PASS (design).** INSERT-only
@@ -320,6 +383,37 @@ are design confirmations + proposed DB tests.
    together; stale version → 409, no partial writes. *Test:*
    concurrent-submit race yields exactly one success.
 
-**Remaining unresolved schema choices:** version-scoped assignments
-(above); `persons` vs `users` merge; quorum storage location
-(policy table vs config); OIDC column names finalization.
+**Remaining unresolved schema choices:** `persons` vs `users`
+merge; composite FK `(approval_request_id, revision)` on
+signatures (enforced in service + test for now); OIDC column
+names finalization.
+
+## DEVIN-010 test specifications (D1–D3, synthetic data)
+
+**D1 — version-scoped Accountable:**
+- *Valid:* matrix M v1 published with row R1 → person P1='A';
+  later draft changes P1→P2 and publishes v2. DB holds v1(P1=A)
+  AND v2(P2=A) simultaneously — both valid, no conflict.
+- *Invalid:* publish attempt where a version_row has two 'A'
+  assignments → transaction aborts, no `raci_versions` row, no
+  `raci_version_*` rows (atomicity verified by row counts).
+- *Invalid:* direct INSERT of second 'A' into
+  `raci_version_assignments` → unique-index violation.
+- *Negative:* UPDATE/DELETE on `raci_version_assignments` as app
+  role → privilege denied.
+
+**D2 — revision binding & quorum:**
+- Signature on `approval_request(revision=1)` after transfer
+  resubmits at revision=2 → request auto-`superseded`; signature
+  cannot satisfy revision-2 quorum.
+- Transfer reaches APPROVED only with owner `accept` signature +
+  configured quorum met; missing either → stays PENDING_APPROVAL.
+- Proposer/incoming-owner self-accept or self-sign → 403.
+
+**D3 — delegation expiry/renewal:**
+- Sign with grant where `now() > valid_until` → 403 + audit denial.
+- Renewal: grant-admin extends `valid_until` (max +90d per D3
+  default), `renewal_count++`, `signatory.renew` audit event with
+  before/after timestamps; renewal by non-grant-admin → 403.
+- Revoked grant (`revoked_at` set) → 403 regardless of validity
+  window.
