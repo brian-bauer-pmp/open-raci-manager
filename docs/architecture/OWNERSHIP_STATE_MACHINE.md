@@ -1,8 +1,8 @@
 # OWNERSHIP APPROVAL STATE MACHINE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — D2 directionally approved by Brian
-> (DEVIN-010): owner acceptance mandatory, revision-bound
-> signatures, configurable quorum; numeric default remains OPEN.**
+> **STATUS: PROPOSED — D2 + G1 approved by Brian (DEVIN-010/011):
+> owner acceptance mandatory, quorum default = 1 primary + 0
+> secondary + owner acceptance, revision-bound signatures.**
 > Implements PR-08/09/10/21/22/24; FR-04.1–04.9.
 
 ## States
@@ -52,13 +52,15 @@ the open request (see Signature requirements).
   proposed new Accountable must record an explicit `accept`
   signature before APPROVED is reachable. This is separate from
   and in addition to any signatory quorum.
-- **Approval quorum is configurable:** counts come from
-  `approval_policies` rows (scoped global→org→project→matrix,
-  most-specific wins): `min_primary_signatories`,
-  `min_secondary_signatories`, `owner_acceptance_required`.
-  **Numeric defaults are NOT approved** — proposed defaults
-  (1 primary + 0 secondary + owner acceptance) are documented as
-  an open Brian decision, not silently chosen.
+- **Approval quorum is configurable (G1 — APPROVED default,
+  DEVIN-011):** counts come from `approval_policies` rows (scoped
+  global→org→project→matrix, most-specific wins):
+  `min_primary_signatories`, `min_secondary_signatories`,
+  `owner_acceptance_required`. **Approved default: 1 authorized
+  primary approval + explicit incoming-owner acceptance + 0
+  secondary approvals.** Scoped policies may raise secondary
+  requirements; independent signatory authorization and
+  separation of duties always apply.
 - **Exact-revision binding:** each `approval_requests` row is
   UNIQUE per `(transfer_id, revision)` and immutable once routed.
   `signatures` carry a denormalized `revision` that must equal the

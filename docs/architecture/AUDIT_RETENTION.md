@@ -48,23 +48,42 @@
 - No UPDATE/DELETE path in any module; corrections are new
   compensating events (`action='*.corrected'`).
 
-## Audit integrity verification (D5 design — DEVIN-010)
+## Audit integrity verification (G6 — hash chain APPROVED,
+DEVIN-011)
 
-Two candidate mechanisms; **choice remains OPEN for Brian**
-(hash-chain vs periodic manifest — see decision package):
+**Approved design: hash chain.** Each `audit_events` row stores
+`prev_hash` + `row_hash = sha256(prev_hash || canonical_row)`;
+the genesis row anchors to a signed genesis record. Tampering with
+any row breaks the chain detectably. (Periodic-manifest alternative
+considered and not selected.)
 
-1. **Hash chain (proposed):** each `audit_events` row stores
-   `prev_hash` + `row_hash = sha256(prev_hash || canonical_row)`;
-   genesis row anchors to a signed genesis record. Tampering with
-   any row breaks the chain detectably.
-2. **Periodic manifest (alternative):** scheduled job emits a
-   manifest of `(id, row_hash)` pairs signed with a managed key;
-   manifests themselves chained. Lighter write path; detection
-   window = manifest interval.
+Design details required by G6:
 
-Either way: a scheduled verification job (proposed quarterly)
-recomputes hashes and alerts on mismatch; verification results
-are themselves audit events (`audit.verify`).
+- **Ordering:** chain order = commit order within a single-writer
+  audit append path; concurrent inserts serialize on a chain-head
+  lock (or per-partition chains with a manifest of heads —
+  implementation choice for M06, must preserve total order
+  evidence).
+- **Concurrent-event behavior:** audit inserts are append-only and
+  short; contention handled by retry-on-conflict of
+  `prev_hash` read, never by reordering committed rows.
+- **Verification:** scheduled job recomputes the chain and alerts
+  on mismatch; results emitted as `audit.verify` events.
+- **Checkpointing/recovery:** signed checkpoints every N events
+  (N configurable) bound to chain head hash, enabling efficient
+  verification resume and recovery-point evidence.
+- **Performance assumption:** sha256 over canonical row is
+  negligible vs insert cost at ≤1M events/year; must be confirmed
+  by the M07 perf suite — if it threatens P-targets, batching
+  strategy revisited (change request required).
+- **Failure handling:** verification failure → alert + freeze
+  purge operations until investigated (purge is the only audit-
+  adjacent destructive path).
+- **Scope honesty:** the hash chain detects tampering; it does
+  NOT replace backups, DB privileges, or authorization controls.
+- **Required tests (M06):** chain verification, concurrent-append
+  ordering, checkpoint recovery, tamper-detection negative test,
+  performance measurement.
 
 ## Retention policy (Q5 DECIDED direction — DEVIN-009)
 
@@ -86,10 +105,15 @@ are themselves audit events (`audit.verify`).
 
 1. **Requester:** U01 files deletion/purge request with reason
    and record class.
-2. **Independent approver:** a *different* U01 (or Brian's named
-   delegate) approves — requester ≠ approver enforced server-side
-   (mirrors PR-22 independence). Purge-approver roster beyond
-   "second U01" is an OPEN Brian decision.
+2. **Independent approver (G7 — APPROVED):** a *different*
+   authorized approver — second U01 or Brian's named delegate —
+   approves; requester ≠ approver is enforced server-side
+   (mirrors PR-22 independence). **Brian's administrative status
+   does NOT bypass independent approval** — Brian may be a named
+   approver but can never approve his own request; emergency
+   exceptions require separately approved rules (none exist yet).
+   Purge-approver roster beyond "second U01 or Brian delegate" is
+   an OPEN Brian decision.
 3. System verifies `retention_class != 'legal_hold'` and hold
    inactive; archives eligible records; emits `audit.purge`
    listing IDs + hashes (file payloads may be crypto-shredded if
@@ -105,10 +129,13 @@ are themselves audit events (`audit.verify`).
 
 ## Open decisions for Brian
 
-1. Retention periods per record class (**durations OPEN** — D5).
-2. Hash-chain vs periodic manifest for integrity verification.
+1. Retention periods per record class (**durations OPEN** — G2;
+   no silent indefinite-retention assumption; **legal review
+   required before deployment**).
+2. ~~Hash-chain vs periodic manifest~~ — DECIDED (G6): hash
+   chain approved.
 3. Purge/hold approver roster beyond "second U01 or Brian
-   delegate".
+   delegate" (G7 independence rules approved).
 4. GDPR-style erasure vs immutable-audit conflict resolution
    (R-07) — propose: pseudonymize actor PII in archived events
-   while preserving event integrity.
+   while preserving event integrity; needs legal input.

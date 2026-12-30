@@ -1,11 +1,13 @@
 # SECURITY & SCALABILITY PLAN — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q6/Q7/Q8 directionally approved by Brian
-> (DEVIN-009); numeric targets remain PROVISIONAL pending approval.**
+> **STATUS: PROPOSED — Q6/Q7/Q8 + DEVIN-011 performance and
+> governance approvals recorded; design details pending approval.**
 
-## Performance targets (PROVISIONAL — Q6/D-series: measurable MVP
-targets approved as direction; **every number below requires
-Brian's explicit approve/amend — NONE are approved**)
+## Performance targets (APPROVED provisional planning targets —
+DEVIN-011, Brian 2026-12-30. These are *targets for planning and
+future benchmarking*, NOT demonstrated results; subject to
+implementation benchmarking and revalidation. No production
+capacity is committed.)
 
 | # | Scenario | Proposed target | Workload assumption | Measurement method | Rationale |
 |---|----------|-----------------|--------------------|--------------------|-----------|
@@ -17,14 +19,18 @@ Brian's explicit approve/amend — NONE are approved**)
 | P6 | Audit query (filtered) | p95 < 1 s | 1-year window, indexed filters | k6 query suite | Compliance lookups |
 | P7 | Concurrent users | 100 sustained | mixed read:write 4:1 | k6 VU ramp to 100, 30 min soak | MVP scale assumption |
 
-**Data-volume assumptions:** ≤50 matrices/project, ≤10k
-rows/matrix, ≤1M audit events/year initial; 10× headroom.
+**Approved planning assumptions (DEVIN-011):** ≤50
+matrices/project, ≤10k rows/matrix, ≤1M audit events/year
+initial; 10× headroom. Subject to revalidation at M07.
 
-**Brian action required per row:** approve as-is / amend value /
-defer. RPO/RTO: proposed RPO ≤ 15 min (WAL archiving + nightly
-backup), RTO ≤ 4 h — also unapproved. Measurement harness:
-k6 or locust, synthetic fixtures only, run in M07 perf suite
-(TESTING_ARCHITECTURE.md).
+**RPO ≤ 15 min** (WAL archiving + nightly backup) and
+**RTO ≤ 4 h** (quarterly restore test proposed) — approved as
+planning targets; recovery verification tests required in M07.
+
+Measurement harness: k6 or locust, synthetic fixtures only,
+run in the M07 perf suite (TESTING_ARCHITECTURE.md). Targets are
+design goals verified by future tests — not claims of achieved
+performance.
 
 ## Data-volume assumptions
 
@@ -89,11 +95,13 @@ k6 or locust, synthetic fixtures only, run in M07 perf suite
 
 ## Assumptions still requiring Brian's approval
 
-1. **Numeric performance targets** in the table above (Q6
-   direction approved; values provisional — issue #5).
-2. Backup/RPO/RTO numbers (proposed RPO ≤ 15 min; needs approval).
-3. Production deployment platform (Q7 — deferred to M07).
-4. Key-management product selection (Q8 direction approved;
-   specific KMS choice open).
-5. ~~Local-accounts fallback~~ — DECIDED (Q1): dev-only,
+1. ~~Performance targets~~ — APPROVED provisional (DEVIN-011,
+   P1–P7 + RPO/RTO); benchmarking pending.
+2. ~~Backup/RPO/RTO numbers~~ — APPROVED provisional (DEVIN-011).
+3. Production deployment platform (Q7/G3 — deferred to M07).
+4. Key-management and IdP product selection (G4/G5 — vendors
+   open; interfaces provider-neutral).
+5. ~~Local-accounts fallback~~ — DECIDED (Q1/D4): dev-only,
    refused in deployed envs.
+6. Audit hash-chain operational details (G6 approved design;
+   checkpoint/recovery specifics in AUDIT_RETENTION.md).

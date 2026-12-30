@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-010)
+**Last updated:** 2026-12-30 (DEVIN-011)
 **Current milestone:** M02 — Architecture and Data Model (PLANNING)
-**Current phase:** Q1–Q10 + D1–D5 approved directions recorded; planning docs updated; PR #8 still unmerged (validate pending); M02 work on `m02/architecture-planning` / PR #24; awaiting Brian's remaining sub-decisions (perf numbers, quorum, retention, vendors) + implementation authorization
+**Current phase:** Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved (perf = provisional targets); PR #24 merged by Brian into setup branch; PR #8 still unmerged — M01+M02 planning not on main; finalization on `m02/planning-finalization`; awaiting PR #8 merge + M02 planning acceptance
 
 ## Summary
 

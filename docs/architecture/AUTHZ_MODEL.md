@@ -118,16 +118,20 @@ inheritance/override matrix are tested in the authz negative suite
 transfer), `valid_from`, `valid_until`, `revoked_at/by/reason`,
 `renewal_count`.
 
-- **Maximum duration: 90 days by default (D3).** `valid_until`
-  defaults to `granted_at + 90 days`; `NULL`/longer durations are a
-  documented exception policy requiring separate Brian approval
-  (proposed exception path: per-grant `valid_until` override
-  approved by a second U01, itself audited — NOT silently allowed).
+- **Maximum duration: 90 days by default (D3/G8 — APPROVED).**
+  `valid_until` defaults to `granted_at + 90 days`.
+- **Extensions beyond 90 days (G8):** any validity extending past
+  90 days from grant requires **independent authorization** (a
+  second grant-admin who is not the original grantor) plus audit
+  evidence — the exception policy is approved in principle;
+  named approver roster is an OPEN Brian decision. Within-90-day
+  renewals still require grant-admin action + `signatory.renew`
+  audit event.
 - **Renewal:** only through an authorized, recorded action —
-  grant-admin (U01 or delegated grant-admin) extends `valid_until`
-  in ≤90-day increments, `renewal_count++`, emitting
-  `signatory.renew` audit event with before/after timestamps.
-  Self-renewal prohibited.
+  grant-admin (U01 or delegated grant-admin) extends `valid_until`,
+  `renewal_count++`, emitting `signatory.renew` audit event with
+  before/after timestamps. Self-renewal prohibited; renewal and
+  revocation must be scoped and recorded (G8).
 - Delegation is explicit, scoped, time-limited, and audited
   (`signatory.grant`, `signatory.renew`, `signatory.revoke`).
   Self-grant prohibited; grantor must hold grant-admin authority.
@@ -169,8 +173,9 @@ All denials on sensitive ops emit audit events (AUDIT_RETENTION.md).
 
 1. IdP product selection (Brian/IT decision — vendor-neutral
    design per D4).
-2. ~~Maximum delegation duration~~ — DECIDED (D3): 90 days
-   default; exception policy proposed, needs approval.
+2. ~~Maximum delegation duration~~ — DECIDED (D3/G8): 90 days
+   default; >90-day extensions need independent authorization
+   (approved in principle; approver roster open).
 3. Grant-admin delegation rules beyond U01.
 4. ~~Encryption key management~~ — DECIDED direction (D4):
    provider-neutral managed keys; product open.

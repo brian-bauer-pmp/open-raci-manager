@@ -254,14 +254,15 @@ approval_policies(      -- D2/D4: configurable quorum policy
   id uuid PK,
   scope_type text,            -- 'global'|'org'|'project'|'matrix'
   scope_id uuid NULL,
-  min_primary_signatories int NOT NULL DEFAULT 1,
-  min_secondary_signatories int NOT NULL DEFAULT 0,
-  owner_acceptance_required boolean NOT NULL DEFAULT true,
+  min_primary_signatories int NOT NULL DEFAULT 1,     -- G1 approved
+  min_secondary_signatories int NOT NULL DEFAULT 0,   -- G1 approved
+  owner_acceptance_required boolean NOT NULL DEFAULT true,  -- G1/D2
   effective_from timestamptz,
   effective_until timestamptz NULL,
   created_by uuid FK->users
-  -- NUMERIC DEFAULTS ARE PROVISIONAL — require Brian's approval;
-  -- policy rows are data, changeable without code deploys.
+  -- G1 APPROVED DEFAULT (DEVIN-011): 1 primary + owner
+  -- acceptance + 0 secondary; scoped overrides are data,
+  -- changeable without code deploys.
 )
 
 signatures(

@@ -44,6 +44,29 @@ Letters map by meaning (ledger had no lettered options).
 | Q9 | CSV | Excluded from MVP — confirmed | None |
 | Q10 | CI | Progressive gates by milestone | Required-check expansion |
 
+## DEVIN-011 approvals (Brian, 2026-12-30)
+
+- **P1–P7 + RPO/RTO:** approved as PROVISIONAL planning targets
+  (not demonstrated results; M07 benchmarking required).
+- **G1:** quorum default = 1 primary + owner acceptance + 0
+  secondary; scoped overrides configurable.
+- **G2:** retention durations OPEN; legal holds block purge;
+  legal review before deployment.
+- **G3:** platform deferred to M07.
+- **G4/G5:** vendor-neutral OIDC + managed keys confirmed.
+- **G6:** hash-chain audit integrity APPROVED (tests required).
+- **G7:** purge independence approved; Brian's admin status does
+  not bypass; emergency exceptions need separate approval.
+- **G8:** >90-day delegation extensions need independent
+  authorization + audit.
+- **G9:** unit/integration checks required no earlier than M03,
+  only once executable/reliable.
+- **Topology note:** Brian merged PR #24 into
+  `setup/initial-governance` (5b4df97); PR #8 still OPEN/unmerged
+  → `main`. M02 finalization continues on
+  `m02/planning-finalization`. Retarget of a future M02 PR to
+  `main` blocked until PR #8 merges (T1/T6 rule).
+
 ## D1–D5 corrections (DEVIN-010 — Brian approved 2026-12-30)
 
 | ID | Requirement | Where implemented | Test evidence |

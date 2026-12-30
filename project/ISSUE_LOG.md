@@ -51,3 +51,11 @@ open. Implementation issues #10–#23 stay open/Backlog.
 | #21 M02-13 | Accessibility design architecture | #9 | Approved a11y design + test mapping |
 | #22 M02-14 | Security requirements | #12 | Approved security requirements |
 | #23 M02-15 | Automated architecture testing | #10, #12 | Approved test-architecture approach |
+
+
+**DEVIN-011 update:** Brian merged PR #24 into
+`setup/initial-governance` (5b4df97) — M02 planning docs now on
+the baseline branch. PR #8 still open → `main`. P1–P7/RPO/RTO +
+G1–G9 recorded on `m02/planning-finalization`. Retention
+durations, vendors (IdP/KMS), platform, approver rosters remain
+open. Implementation issues stay open.
