@@ -151,3 +151,23 @@ recommendations:
 - **Evidence:** DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
   AUTHZ_MODEL, AUDIT_RETENTION, SECURITY_SCALABILITY,
   M02_DECISION_CROSSWALK §D1–D5, M02_PLANNING_LEDGER.
+
+## M02-PG: Performance targets + G1–G9 approved (DEVIN-011)
+
+- **Date:** 2026-12-30
+- **Status:** Approved (provisional targets; governance rules)
+- **Decision:** P1–P7 latency/throughput/concurrency + RPO ≤15min
+  + RTO ≤4h approved as PROVISIONAL planning targets subject to
+  M07 benchmarking — not demonstrated results. G1 quorum default
+  (1 primary + owner acceptance + 0 secondary); G2 retention
+  durations OPEN + legal review before deployment; G3 platform →
+  M07; G4/G5 vendor-neutral OIDC/KMS; G6 hash-chain audit
+  integrity approved; G7 purge independence (no admin bypass,
+  emergency exceptions need separate approval); G8 >90-day
+  delegation needs independent authorization; G9 progressive CI,
+  required checks no earlier than M03 once reliable.
+- **Topology:** Brian merged PR #24 into `setup/initial-governance`
+  (5b4df97); PR #8 remains OPEN → `main`; baseline NOT on main.
+- **Evidence:** M02_DECISION_CROSSWALK §P/G, SECURITY_SCALABILITY,
+  OWNERSHIP_STATE_MACHINE, AUTHZ_MODEL, AUDIT_RETENTION,
+  TESTING_ARCHITECTURE, M02_PLANNING_LEDGER.

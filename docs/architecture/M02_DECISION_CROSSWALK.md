@@ -47,14 +47,53 @@
 | D4 | Provider-neutral OIDC/SSO + provider-neutral managed keys; dev-only local accounts | AUTHZ_MODEL (`IdentityProvider` iface); SECURITY_SCALABILITY (`KeyManagement` iface); NA-10 | Documented; vendors open |
 | D5 | Independent-approval deletion; append-only audit + integrity verification | AUDIT_RETENTION (purge workflow, hash-chain vs manifest OPEN) | Documented; durations OPEN |
 
-## What remains OPEN (not approved by Q1–Q10 or D1–D5)
+## P1–P7/RPO/RTO and G1–G9 (DEVIN-011 — Brian approved 2026-12-30)
 
-- Retention durations per class (Q5/D5 explicitly deferred).
-- Numeric performance targets P1–P7, RPO ≤15min, RTO ≤4h (Q6/D-series
-  provisional only — per-row approve/amend requested).
-- Default approval quorum numbers (D2 explicitly deferred).
-- Production deployment platform (Q7 deferred to M07).
-- IdP product, KMS/key-management product, purge-authorizer roster,
-  hash-chain vs manifest (D5), required-check expansion (Q10),
-  delegation exception policy (D3).
-- ~~Max delegation duration~~ — DECIDED (D3): 90 days default.
+**Performance — approved PROVISIONAL planning targets** (not
+demonstrated results; subject to M07 benchmarking):
+
+| ID | Target | Status |
+|----|--------|--------|
+| P1 | Read matrix p95 < 500 ms (≤5k activities, k6×10k) | APPROVED provisional |
+| P2 | Save draft p95 < 300 ms (single-row PATCH) | APPROVED provisional |
+| P3 | Publish ≤5k activities < 5 s | APPROVED provisional |
+| P4 | Import 10k rows < 10 min async | APPROVED provisional |
+| P5 | Match 10k rows < 15 min async | APPROVED provisional |
+| P6 | Audit query p95 < 1 s (1-yr indexed) | APPROVED provisional |
+| P7 | 100 sustained users (4:1 r/w, 30-min soak) | APPROVED provisional |
+| RPO | ≤ 15 min | APPROVED provisional |
+| RTO | ≤ 4 h | APPROVED provisional |
+
+Planning assumptions approved: ≤50 matrices/project, ≤10k
+rows/matrix, ≤1M audit events/yr, 10× headroom.
+
+**Governance G1–G9:**
+
+| ID | Decision | Status |
+|----|----------|--------|
+| G1 | Quorum default = 1 primary + owner acceptance + 0 secondary; scoped overrides configurable | APPROVED |
+| G2 | Retention durations OPEN; legal holds block purge; legal review before deployment | APPROVED (durations open) |
+| G3 | Production platform deferred to M07; Docker dev + neutral interfaces | APPROVED |
+| G4 | Vendor-neutral OIDC/SSO; dev-only local accounts denied in deployed envs | APPROVED |
+| G5 | Vendor-neutral managed keys; encryption in transit + at rest; rotation | APPROVED |
+| G6 | Hash-chain audit integrity APPROVED (verification/tx/recovery/perf tests required; doesn't replace backups/authz) | APPROVED |
+| G7 | Purge = requester + independent approver; requester can't self-approve; Brian's admin status doesn't bypass; emergency exceptions need separate approval | APPROVED |
+| G8 | Delegation ≤90 days default; >90-day extensions need independent authorization + audit | APPROVED |
+| G9 | Progressive CI: unit/integration checks required no earlier than M03, only once executable/reliable; `validate` stays required | APPROVED |
+
+## What remains OPEN (not approved by Q1–Q10, D1–D5, or DEVIN-011)
+
+- ~~Numeric performance targets~~ — APPROVED provisional
+  (DEVIN-011); benchmarking at M07.
+- ~~Default approval-quorum numbers~~ — APPROVED (G1):
+  1 primary + owner acceptance + 0 secondary default.
+- Retention durations per class (Q5/D5/G2 explicitly deferred;
+  legal review required before deployment).
+- Production deployment platform (Q7/G3 deferred to M07).
+- IdP product, KMS/key-management product (G4/G5 vendor-neutral),
+  purge-authorizer roster (G7), delegation >90-day approver
+  roster (G8), required-check expansion timing (G9: ≥M03 once
+  checks exist).
+- ~~Hash-chain vs manifest~~ — DECIDED (G6): hash chain.
+- ~~Max delegation duration~~ — DECIDED (D3/G8): 90 days default,
+  >90d needs independent authorization.

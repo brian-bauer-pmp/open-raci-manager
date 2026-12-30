@@ -266,3 +266,28 @@
   with no branch filter); checks had not yet reported at commit
   time — will appear as runs are scheduled post-incident.
   Not claimed as passing.
+
+### DEVIN-011-D1/D2/D3 — planning-baseline finalization
+- Date: 2026-12-30 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `m02/planning-finalization` (head of merged PR #24 content +
+  DEVIN-011 updates)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-011-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### DEVIN-011-CI / baseline status
+- PR #8: OPEN, unmerged, head 5b4df97 (includes M02 planning via
+  Brian's PR #24 merge into setup branch); `validate` pending
+  (run 52857142733). `main` remains initial commit; M01 milestone
+  open; issue #1 CLOSED.
+- PR #24: MERGED by Brian into `setup/initial-governance`
+  (merge 5b4df97, 2026-12-30T22:54:48Z).
+- PR retarget to `main` NOT performed — blocked per T1 until
+  PR #8 merges.

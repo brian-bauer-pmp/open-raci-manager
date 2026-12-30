@@ -94,19 +94,25 @@ Summary:
 | Q9 CSV | Excluded from MVP — confirmed |
 | Q10 CI | Progressive gates by milestone; required-check expansion needs approval |
 
-## Remaining approvals (not covered by Q1–Q10 or D1–D5)
+## Remaining approvals (updated DEVIN-011)
 
-1. **Numeric performance targets P1–P7 + RPO/RTO** — proposed
-   values in SECURITY_SCALABILITY.md with measurement methods;
-   each needs approve/amend (issue #5).
-2. **Default approval-quorum numbers** (D2: policy structure
-   approved; counts open — proposal: 1 primary + 0 secondary +
-   mandatory owner acceptance).
-3. **Retention durations** per class (Q5/D5).
-4. **Production platform** (Q7 → M07).
-5. **Vendors/products:** IdP, KMS/key-management, purge-authorizer
-   roster, hash-chain vs manifest (D5), delegation >90-day
-   exception policy (D3), required-check expansion (Q10).
+**Approved since DEVIN-010:** P1–P7 + RPO/RTO as provisional
+planning targets; G1 quorum default (1 primary + owner accept +
+0 secondary); G6 hash-chain audit integrity; G7 purge independence;
+G8 delegation >90d rule; G9 progressive-CI timing.
+
+**Still open:**
+
+1. **Retention durations** per class (G2 — legal review needed
+   before deployment).
+2. **Production platform** (G3 → M07).
+3. **Vendors/products:** IdP (G4), KMS/key-management (G5),
+   purge-authorizer roster (G7), >90-day delegation approver
+   roster (G8).
+4. **Required-check expansion** — timing approved (≥M03, G9);
+   specific check names need approval when they exist.
+5. Audit hash-chain checkpoint interval N and partition strategy
+   (implementation detail, M06).
 
 ## D1–D5 corrections applied (DEVIN-010)
 

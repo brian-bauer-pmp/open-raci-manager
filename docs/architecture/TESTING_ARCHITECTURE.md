@@ -41,9 +41,11 @@
 
 ## CI integration (Q10 — progressive gates, DEVIN-009)
 
-Approved direction: progressive CI — checks expand by milestone,
-every check must be runnable before it is added, and no required
-check may be bypassed. Proposed gate schedule:
+Approved direction (G9, DEVIN-011): progressive CI — unit and
+integration checks become **required** no earlier than M03, and
+only after they exist and run reliably; every check must be
+runnable before it is added; the existing `validate` check stays
+required and is never weakened. Proposed gate schedule:
 
 | Milestone | CI checks (proposed) |
 |-----------|---------------------|
@@ -56,9 +58,10 @@ check may be bypassed. Proposed gate schedule:
 | M07 | + performance suite (k6), UAT evidence checklist |
 
 - Jobs are added to the existing `repo-validation.yml` workflow (or
-  sibling workflows) **before** being proposed as required
-  protection contexts; extending required checks needs Brian's
-  explicit approval.
+  sibling workflows) and must demonstrate reliable runs **before**
+  being proposed as required protection contexts; extending
+  required checks needs Brian's explicit approval, no earlier
+  than M03 per G9.
 - The existing required check `validate` remains the gate
   throughout; nothing is weakened or bypassed.
 
