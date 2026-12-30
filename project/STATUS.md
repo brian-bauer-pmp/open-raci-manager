@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-004)
+**Last updated:** 2026-12-30 (DEVIN-005)
 **Current milestone:** M01 — Repository Governance
-**Current phase:** M01 closure prep on PR #8; issue #7 closed; #1 in Brian Review; CI blocked by GitHub Actions incident
+**Current phase:** Final M01 corrections on PR #8; signatory model fixed; 16 SMEs defined; ADR-006 ODS proposal; CI still incident-blocked
 
 ## Summary
 
@@ -26,6 +26,12 @@
   prepared as issues #9–#23 (all Backlog on Project #4); ADR-005
   technology stack proposal drafted (React+TS, FastAPI, PostgreSQL,
   Docker, pytest+Playwright, openpyxl+ezodf) — pending Brian.
+- DEVIN-005: signatory permission corrected (designated signatories
+  any role; no 5th role; self-approval banned); 16 senior SME
+  personas documented (P01–P11, V01–V05); traceability reviewed
+  (PR-01…25, decision traceability added); ADR-006 ODS library
+  evaluation (odfpy recommended, GPL-2.0 caveat, ezodf rejected);
+  risks R-10/R-11 closed, R-12/R-13 opened; SIGN-01…08 tests added.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 

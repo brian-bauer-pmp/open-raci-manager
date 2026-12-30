@@ -27,7 +27,10 @@
 
 - Team member proposing updates to RACI assignments.
 - Can create/edit drafts subject to approval workflow.
-- Cannot publish versions or approve ownership transfers.
+- Cannot publish versions.
+- **May sign an ownership-transfer request when explicitly
+  designated as an authorized signatory** — signatory authority is
+  independent of the Contributor role (corrected DEVIN-005).
 
 ## Traceability
 

@@ -12,7 +12,7 @@ including Brian's approval.
 - **Milestone:** M01 — Repository Governance (GitHub milestone #1)
 - **Status:** IN PROGRESS — NOT COMPLETE (Brian approval pending)
 - **Related PR:** #8 (`setup/initial-governance`)
-- **Last updated:** 2026-12-30 (DEVIN-004)
+- **Last updated:** 2026-12-30 (DEVIN-005)
 
 ### Requirement IDs
 
@@ -29,8 +29,8 @@ approved DEVIN-002 and DEVIN-004 preambles.
 | 1 | Deliverables completed | PARTIAL | All M01 docs/scripts created on PR #8 | — | D1 | PR #8 | PR not merged | Brian merge |
 | 2 | Requirements linked | PARTIAL | TRACEABILITY.md maps PR/FR/NFR→modules→tests | PR-01…26 | D3 | PR #8, issue #1 | Baseline DRAFT | Brian approve #1 |
 | 3 | Three test categories | PARTIAL | D1/D2/D3 PASS locally; CI `validate` PENDING (Actions degraded_performance incident) | — | D1/D2/D3 | runs 52837863305, 52839267675, 52840182868 | GitHub Actions incident | CI green + Brian |
-| 4 | Security/accessibility tests | PARTIAL | Negative authz test cases defined (AUTH-*); D3 negative test executed (AUTH-99 detected); no app code yet so app-level sec/a11y N/A pending Brian N/A acceptance | PR-11, PR-14 | AUTH-*, D3-neg | TEST_EVIDENCE.md | App tests deferred to M04+ | Brian N/A ruling |
-| 5 | Persona-linked testing | PARTIAL | U01–U04 mapped in PERMISSIONS/TRACEABILITY; persona tests are app-level (M04+) | PR-14 | UAT-04 | TEST_CASES.md | No application yet | Brian N/A ruling |
+| 4 | Security/accessibility tests | PARTIAL | Negative authz cases defined (AUTH-*, SIGN-01…08); D3 negative tests executed on isolated fixtures (req/test/persona errors all detected); no app code yet so app-level sec/a11y N/A pending Brian N/A acceptance | PR-11, PR-14, PR-24 | AUTH-*, SIGN-*, D3-neg | TEST_EVIDENCE.md | App tests deferred to M04+ | Brian N/A ruling |
+| 5 | Persona-linked testing | PARTIAL | U01–U04 mapped in PERMISSIONS/TRACEABILITY incl. corrected signatory model; persona tests are app-level (M04+) | PR-14, PR-24 | UAT-04, SIGN-* | TEST_CASES.md | No application yet | Brian N/A ruling |
 | 6 | Manual UAT | PENDING | UAT_PLAN.md exists; no M01-applicable UAT scenarios executed | — | UAT-* | UAT_PLAN.md | N/A ruling needed for docs milestone | Brian |
 | 7 | Critical defects resolved | PASS | No defects recorded | — | — | ISSUE_LOG.md | None | — |
 | 8 | Risk/decision logs updated | PASS | R-03 downgraded, R-08 resolved; ADR-001 verified; DEVIN-004 updates committed | — | — | PR #8 | None | — |
@@ -46,7 +46,8 @@ approved DEVIN-002 and DEVIN-004 preambles.
 | D2 | Markdown & link validation | `python scripts/validate_docs.py --category D2` | PASS | TEST_EVIDENCE.md |
 | D3 | Requirements/personas/traceability consistency | `python scripts/validate_docs.py --category D3` | PASS | TEST_EVIDENCE.md |
 | D3-neg | Negative test: invalid ref `AUTH-99` injected into TRACEABILITY.md | `python scripts/validate_docs.py --category D3` | **DETECTED — exit 1**, reverted, re-PASS | TEST_EVIDENCE.md |
-| CI | `Repository Validation / validate` | GitHub Actions | **PENDING — queued**; GitHub Actions `degraded_performance` incident (githubstatus.com, updated 2026-12-30T20:05Z) | actions runs |
+| D3-neg | Isolated-fixture negative tests (bad-req/bad-test/bad-persona) | `DEVIN_REPO_ROOT=<fixture> python scripts/validate_docs.py --category D3` | **ALL DETECTED** (exit 1 each); control PASS | TEST_EVIDENCE.md DEVIN-005-NEG |
+| CI | `Repository Validation / validate` | GitHub Actions | **PENDING — queued**; GitHub Actions `degraded_performance` incident persists (githubstatus.com); latest run 52843001562 queued | actions runs |
 
 ### Evidence links
 
@@ -67,8 +68,11 @@ None.
 - R-06: spreadsheet formats partially resolved — XLSX/ODS now
   required (PR-04/PR-17); template specs still needed.
 - R-07: immutable-history vs retention conflict — unresolved.
-- R-09 (new): GitHub Actions degraded_performance incident delaying
-  required `validate` check on PR #8.
+- R-09: GitHub Actions degraded_performance incident delaying
+  required `validate` check on PR #8 — persists as of DEVIN-005.
+- R-12: traceability monitoring (no inconsistencies found in
+  DEVIN-005 review).
+- R-13: ODS library licensing decision pending (ADR-006).
 
 ### Brian approval status
 

@@ -10,15 +10,20 @@ Exit code 0 = pass, 1 = failures.
 """
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# DEVIN_REPO_ROOT allows running checks against an isolated fixture
+# tree (used for negative tests) without touching the real repo.
+ROOT = Path(
+    os.environ.get("DEVIN_REPO_ROOT", Path(__file__).resolve().parent.parent)
+)
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 REQ_ID_RE = re.compile(r"\b(?:FR|NFR|PR)-(\d+)\b")
-PERSONA_RE = re.compile(r"\bU0([1-4])\b")
+PERSONA_RE = re.compile(r"\bU(\d{2})\b")
 MILESTONE_RE = re.compile(r"\bM0([1-7])\b")
 TEST_ID_RE = re.compile(r"\b([A-Z]{2,}-(?:\d+))\b")
 
@@ -92,9 +97,9 @@ def check_d3(failures):
             failures.append(f"D3: requirement {rid} not traced in TRACEABILITY.md")
 
     # Personas defined vs permission matrix vs traceability
-    defined_p = set("U0" + d for d in PERSONA_RE.findall(personas))
-    perm_p = set("U0" + d for d in PERSONA_RE.findall(perms))
-    trace_p = set("U0" + d for d in PERSONA_RE.findall(trace))
+    defined_p = set("U" + d for d in PERSONA_RE.findall(personas))
+    perm_p = set("U" + d for d in PERSONA_RE.findall(perms))
+    trace_p = set("U" + d for d in PERSONA_RE.findall(trace))
     for p in sorted(defined_p):
         if p not in perm_p:
             failures.append(f"D3: persona {p} missing from PERMISSIONS.md")

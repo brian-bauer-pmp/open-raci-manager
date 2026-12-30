@@ -46,3 +46,11 @@ Three appropriate documentation verification categories:
 
 U01 Administrator (TPM), U02 Executive, U03 Reader, U04 Contributor
 (see `docs/personas/`).
+
+## Signatory authorization tests (SIGN-*)
+
+Defined in `docs/testing/TEST_CASES.md`. Mandatory positive and
+negative coverage: designated U04 may sign; undesignated signers
+across all personas are denied; proposer/initiator self-sign is
+denied; sign-offs are timestamped and attributed. Signatory
+authority is independent of application role (FR-04.6–04.9).

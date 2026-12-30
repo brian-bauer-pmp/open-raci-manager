@@ -35,9 +35,9 @@ matrix whenever requirements, architecture, or tests change.
 | PR-19 | Line-by-line reconciliation | matching | T2, T3 | MAT-03 (extend: RECON-*) |
 | PR-20 | Concurrent-change detection | raci-core, api | T2 + data-integrity | add CC-* tests |
 | PR-21 | Timestamped transfer sign-offs | ownership, audit | T2 | OWN-02/03 (assert timestamp) |
-| PR-22 | Independently authorized admin reassignment | ownership, authz | T2 + security | AUTH-* (add ADMIN-REASSIGN-*) |
+| PR-22 | Independently authorized admin reassignment (refines PR-10: authorization independent of initiator) | ownership, authz | T2 + security | SIGN-08, AUTH-* |
 | PR-23 | Configurable colors/themes/font sizes | frontend | T1, E2E | THM-* (to add) |
-| PR-24 | Roles separate from signatory authority | authz, ownership | T2 + security | PERMISSIONS.md + AUTH-* |
+| PR-24 | Roles separate from signatory authority | authz, ownership | T2 + security | PERMISSIONS.md, SIGN-01…08 |
 | PR-25 | Human approval for AI recommendations | ai-gateway | T2 + AI-safety | AI-02/05/06 |
 
 ### Draft functional/non-functional requirements
@@ -47,7 +47,7 @@ matrix whenever requirements, architecture, or tests change.
 | FR-01 | RACI matrix management (incl. FR-01.4 lock) | raci-core | T1, T2, T3 | RACI-01/02, LOCK-* |
 | FR-02 | Versioning & immutability | raci-core, audit | T1, T2, T3 + data-integrity | RACI-03/04/05 |
 | FR-03 | Spreadsheet import/export & reconciliation (XLSX/ODS, templates, timestamp, uploader, line-by-line, concurrent-change) | import, matching | T1, T2, T3 | IMP-01/02, MAT-01…03, EXP-*/TPL-*/RECON-*/CC-* (to add) |
-| FR-04 | Ownership transfer, sign-offs, secondary signatories, admin reassignment, role/signatory separation | ownership, audit, authz | T1, T2, T3 + security | OWN-01…04, AUTH-* |
+| FR-04 | Ownership transfer, sign-offs, secondary signatories, admin reassignment, role/signatory separation, designated U04 signing | ownership, audit, authz | T1, T2, T3 + security | OWN-01…04, SIGN-01…08, AUTH-* |
 | FR-05 | Audit logging | audit | T1, T2 + data-integrity | AUD-01/02 |
 | FR-06 | Server-side authorization | authz | T1, T2, T3 + security | AUTH-01…07 |
 | FR-07 | AI readiness (disabled by default, human approval) | ai-gateway | T1, T2 + AI-safety | AI-01…07 |
@@ -67,6 +67,25 @@ matrix whenever requirements, architecture, or tests change.
 | U02 Executive | Read published matrices, reports | Modify matrices, publish | AUTH-01, UAT-04 |
 | U03 Reader | Read published matrices | Modify anything | AUTH-02/05, UAT-04 |
 | U04 Contributor | Propose edits, propose transfers | Publish, approve own changes, sign off | AUTH-03/04, UAT-03/04 |
+
+## Decision traceability
+
+| ADR | Decision | Affects | Status |
+|-----|----------|---------|--------|
+| ADR-001 | Branch protection on `main` | All PRs | Implemented, verified |
+| ADR-002 | Modular monolith + module boundaries | ARCHITECTURE.md, NFR-02 | Draft — pending approval |
+| ADR-003 | Immutable versions & audit records | FR-02, FR-05, PR-01/02 | Draft — pending approval |
+| ADR-004 | AI disabled by default, human authorization | FR-07, PR-16/25 | Draft — pending approval |
+| ADR-005 | Technology stack (React+TS, FastAPI, PG, Docker, pytest+Playwright, openpyxl+ODS) | All implementation | **Proposed — pending Brian** |
+| ADR-006 | ODS library selection (ezodf vs odfpy) | FR-03, PR-04/17, M02-08 | Proposed — pending Brian |
+
+## Acceptance-criteria traceability
+
+Acceptance criteria (ACCs) are defined per test case in
+`docs/testing/TEST_CASES.md`, per UAT scenario in
+`UAT_PLAN.md`, and per SME persona in `SME_PERSONAS.md`. There are
+no standalone ACC-* requirement IDs; ACCs attach to PR/FR/NFR rows
+above via their test references.
 
 ## Governance rule traceability
 

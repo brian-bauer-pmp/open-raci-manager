@@ -46,6 +46,16 @@ retained, not deleted.
 - **Consequences:** No update/delete paths for these entities;
   data-retention policy needed (see RISK R-07).
 
+## ADR-006: ODS library selection (PROPOSED)
+
+- **Date:** 2026-12-30
+- **Status:** Proposed — pending Brian's approval
+- **Decision:** Recommend `odfpy` for ODS import/export; `ezodf`
+  rejected (unmaintained since 2015, license ambiguity).
+- **Blocking question:** odfpy is GPL-2.0 — Brian must rule on
+  license acceptability or direct evaluation of `odfdo`.
+- **Full analysis:** `docs/decisions/ADR-006-ods-library.md`
+
 ## ADR-005: Technology stack (PROPOSED)
 
 - **Date:** 2026-12-30

@@ -17,7 +17,11 @@ policy-level and remain open until exercised in application code.
 | R-06 | Spreadsheet formats unknown → import rework | Medium | Medium | PARTIAL — XLSX/ODS now mandated (PR-04/PR-17); column/template specs still needed (issue #4) | Brian |
 | R-07 | Immutable history vs deletion/GDPR conflict | Low | Medium | OPEN — needs Brian ruling; propose archive/soft-delete ADR | Brian |
 | R-08 | GitHub Project board unavailable | Low | Low | CLOSED — Project #4 created, populated, statuses verified 2026-12-30 | Devin |
-| R-09 | GitHub Actions degraded_performance blocks required `validate` check | Medium | Medium | OPEN — external dependency; incident reference: githubstatus.com Actions degraded_performance (2026-12-30T20:05Z); runs 52837863305/52839267675/52840182868 queued | Devin → GitHub |
+| R-09 | GitHub Actions degraded_performance blocks required `validate` check | Medium | Medium | OPEN — external dependency; incident reference: githubstatus.com Actions degraded_performance (2026-12-30T20:05Z); runs 52837863305/52839267675/52840182868/52842629950 queued | Devin → GitHub |
+| R-10 | Incorrect signatory permission (Contributor barred from signing) | Medium | High | CLOSED 2026-12-30 (DEVIN-005): corrected — designated signatories from any role may sign; self-approval prohibited; SIGN-01…08 tests added | Devin |
+| R-11 | Missing/incomplete SME definitions | Medium | Medium | CLOSED 2026-12-30 (DEVIN-005): 16 senior SMEs (P01–P11, V01–V05) documented in SME_PERSONAS.md | Devin |
+| R-12 | Requirements traceability inconsistencies | Medium | Medium | OPEN — DEVIN-005 review found no duplicate IDs; PR-22 documented as refinement of PR-10; ACC mapping clarified; ongoing D3 enforcement | Devin |
+| R-13 | ODS library compatibility/licensing | Medium | Medium | OPEN — ADR-006 proposes odfpy; GPL-2.0 license needs Brian ruling; ezodf rejected (unmaintained); odfdo fallback | Brian |
 
 ## Detailed review
 
@@ -111,3 +115,51 @@ policy-level and remain open until exercised in application code.
   each PR; do NOT rerun queued jobs without cause; do NOT weaken
   required checks. Local D1/D2/D3 evidence stands but does not
   substitute for CI.
+
+### R-10 — Incorrect signatory permission — CLOSED (DEVIN-005)
+
+- **Defect:** PERMISSIONS.md previously allowed only U01 to sign
+  ownership transfers, contradicting role-independent signatory
+  authority (PR-24).
+- **Correction:** U04 Contributor (and any persona) may sign when
+  explicitly designated; undesignated signing and self-approval
+  prohibited; timestamped, attributed sign-offs.
+- **Evidence:** updated REQUIREMENTS.md FR-04.6–04.9,
+  PERMISSIONS.md signatory model, GLOSSARY.md terms,
+  USER_PERSONAS.md U04, TEST_CASES.md SIGN-01…08,
+  TRACEABILITY.md mappings.
+- **Residual risk:** Low — rules are documented; enforcement is
+  app-level (M06) and untested until then.
+
+### R-11 — Missing SME definitions — CLOSED (DEVIN-005)
+
+- **Correction:** SME_PERSONAS.md now defines 16 senior SMEs
+  (15+ yrs each): P01–P11 product/technical, V01–V05 independent
+  validation, each with expertise, responsibilities, review
+  criteria, risks, acceptance criteria, evidence, milestones.
+- **Evidence:** docs/personas/SME_PERSONAS.md.
+- **Residual risk:** Low — personas are documented; actual SME
+  participation still requires Brian designation.
+
+### R-12 — Traceability inconsistencies — OPEN (monitoring)
+
+- **Review result (DEVIN-005 Task 3):** PR-01…PR-25 all traced;
+  no duplicate identifiers found; PR-22 confirmed as refinement
+  of PR-10 (documented); no ACC-* standalone IDs exist — ACCs
+  attach via test cases/UAT/SME personas (documented in
+  TRACEABILITY.md); all docs carry correct DRAFT/PROPOSED status.
+- **Residual risk:** Low-Medium — new requirements must keep
+  traceability updated; D3 validator enforces mechanically.
+- **Recommendation:** keep open as standing monitoring item;
+  close at M07 if no inconsistencies found in final review.
+
+### R-13 — ODS library compatibility/licensing — OPEN
+
+- **Finding:** ezodf rejected (unmaintained since 2015, license
+  ambiguity); odfpy recommended but GPL-2.0 requires Brian ruling;
+  odfdo is fallback.
+- **Evidence:** docs/decisions/ADR-006-ods-library.md.
+- **Residual risk:** Medium — wrong choice could force M03 rework
+  or license non-compliance.
+- **Recommendation:** keep open until Brian approves ADR-006;
+  mandatory round-trip tests in M03 regardless of choice.

@@ -124,3 +124,39 @@
   validation code was NOT modified, required checks NOT disabled,
   no bypass attempted, no rerun requested. CI-dependent acceptance
   item remains OPEN.
+
+### DEVIN-005-D1 — repository structure & governance
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS**
+
+### DEVIN-005-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS**
+
+### DEVIN-005-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** (after PERSONA_RE widened to U\d{2} so invalid
+  persona IDs like U09 are detected)
+
+### DEVIN-005-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Method: fixture trees copied to temp dir; `DEVIN_REPO_ROOT`
+  override added to validate_docs.py; real repo files untouched;
+  fixtures deleted after run.
+- Fixtures & results:
+  - `bad-req`: FR-99 added untraced → **DETECTED** (exit 1:
+    "requirement FR-99 not traced")
+  - `bad-test`: AUTH-99 referenced → **DETECTED** (exit 1:
+    "test ID AUTH-99 ... not found")
+  - `bad-persona`: U09 persona added → **DETECTED** (exit 1:
+    "persona U09 missing from PERMISSIONS.md / TRACEABILITY.md")
+  - `base` control: **PASS** (exit 0)
+- Result: all three invalid-reference classes detected; no invalid
+  files remain in PR #8.

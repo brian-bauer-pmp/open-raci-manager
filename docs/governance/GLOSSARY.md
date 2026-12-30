@@ -17,6 +17,10 @@ code, and UI copy. Terms below are normative.
 | Reconciliation | The process of aligning imported spreadsheet data with existing records |
 | Ownership Transfer | A signed change of accountability for an activity between persons |
 | Sign-off | Explicit human approval recorded for an ownership transfer |
+| Signatory | A person explicitly designated as authorized to sign a specific ownership transfer; authority is independent of application role |
+| Authorized Signatory | A signatory holding a valid designation for the transfer in question |
+| Secondary Signatory | An additional designated signatory required by transfer quorum rules (PR-09) |
+| Self-approval | Prohibited act of signing a transfer one proposed or initiated |
 | Publish | The act of making a draft RACI version immutable and current |
 | Audit Record | An immutable log entry recording who changed what and when |
 | Persona | A defined user class with fixed permissions (see `docs/personas/`) |

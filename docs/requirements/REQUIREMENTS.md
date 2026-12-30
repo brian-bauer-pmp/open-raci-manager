@@ -99,8 +99,14 @@ remains DRAFT until Brian approves it (issue #1).
   authorization** separate from the initiating actor (PR-22).
 - FR-04.6: Application **roles are separate from signatory
   authority** — holding a role does not confer sign-off rights;
-  signatory authority is granted explicitly (PR-24).
-- FR-04.7: AI may never approve ownership changes.
+  signatory authority is granted explicitly per transfer (PR-24).
+- FR-04.7: A **Contributor (U04) may sign an ownership-transfer
+  request when explicitly designated as an authorized signatory**;
+  signatories may be designated from any of the four personas.
+- FR-04.8: **Undesignated signing is prohibited** for all personas;
+  **self-approval is prohibited** (proposer/initiator may not sign);
+  sign-offs are timestamped and recorded with signatory identity.
+- FR-04.9: AI may never approve ownership changes.
 
 ### FR-05: Audit
 

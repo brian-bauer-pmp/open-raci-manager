@@ -44,6 +44,23 @@
 | OWN-03 | Sign-off recorded in audit trail | T2 | FR-04.2, FR-05 |
 | OWN-04 | AI cannot approve transfer (flag off) | AI-safety | FR-04.3 |
 
+## Signatory authorization tests (SIGN-*)
+
+Signatory authority is independent of application role; only
+explicitly designated signatories may sign, and self-approval is
+prohibited (FR-04.6–04.9, PR-09/PR-21/PR-24).
+
+| ID | Persona | Scenario | Expected | Req |
+|----|---------|----------|----------|-----|
+| SIGN-01 | U04 Contributor | Sign transfer while designated signatory | Allowed; timestamped, attributed | FR-04.7 |
+| SIGN-02 | U04 Contributor | Sign transfer with NO designation | 403 Forbidden | FR-04.8 |
+| SIGN-03 | U01 Administrator | Sign transfer with NO designation | 403 Forbidden | FR-04.8 |
+| SIGN-04 | U02 Executive | Sign transfer while designated | Allowed | FR-04.7 |
+| SIGN-05 | U03 Reader | Sign transfer while designated | Allowed | FR-04.7 |
+| SIGN-06 | Any proposer | Sign own initiated transfer (self-approval) | 403 Forbidden | FR-04.8 |
+| SIGN-07 | Any | Verify sign-off records timestamp + signatory identity | Audit entry complete | FR-04.8, PR-21 |
+| SIGN-08 | U01 Admin | Admin reassignment without independent authorization | 403 Forbidden | FR-04.5, PR-22 |
+
 ## Audit tests
 
 | ID | Description | Category | Req |
