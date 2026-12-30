@@ -1,7 +1,11 @@
 # ADR-005: Technology Stack Selection
 
 - **Date:** 2026-12-30
-- **Status:** **PROPOSED — pending Brian Bauer's approval** (issue #2)
+- **Status:** **APPROVED ARCHITECTURE DIRECTION for M02 planning**
+  (per DEVIN-006 authorization, 2026-12-30). Final implementation
+  details remain subject to validation (e.g., ODS round-trip
+  testing per ADR-006, framework versions at implementation time).
+  No application functionality implemented during M01.
 - **Milestone:** M02
 - **Related issues:** #2, #9 (M02-01)
 
@@ -26,7 +30,7 @@ integration.
 | Dev environment | Docker | Reproducible dev/CI parity, containerized Postgres, simple onboarding |
 | Testing | pytest + Playwright | pytest: unit/integration/API contract tests; Playwright: E2E + accessibility scanning (axe) across browsers |
 | Automation | GitHub Actions | Already in use (`repo-validation.yml`); native PR checks integrate with required `validate` status check |
-| Spreadsheets | openpyxl (XLSX) + ezodf/odfpy (ODS) | openpyxl is the standard XLSX library; `ezodf` is the most maintained ODS read/write option — **verify ODS write support before M03** |
+| Spreadsheets | openpyxl (XLSX, MIT) + odfpy (ODS, dual GPL-2.0+/Apache-2.0 — Apache-2.0 elected per ADR-006) | openpyxl is the standard XLSX library; odfpy is the de facto ODS standard (pandas dependency) |
 
 ### Evaluation criteria
 
@@ -61,10 +65,9 @@ Docker · pytest + Playwright · GitHub Actions · openpyxl + ezodf**
 
 - Two-language codebase requires clear module/interface discipline —
   enforced by ARCHITECTURE.md boundaries and contract tests.
-- ODS write capability of `ezodf` must be verified in M03; fallback:
-  generate ODS via templated XML or restrict ODS to import-only
-  (requires Brian decision).
-- ADR requires Brian's approval before M02 exit; issues #2/#9 track it.
+- ODS handled by `odfpy` under Apache-2.0 election (ADR-006);
+  round-trip tests mandatory in M03.
+- ADR-005 direction approved for M02 planning; issues #2/#9 track it.
 
 ## Open questions for Brian
 

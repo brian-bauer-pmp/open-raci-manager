@@ -12,7 +12,7 @@ including Brian's approval.
 - **Milestone:** M01 — Repository Governance (GitHub milestone #1)
 - **Status:** IN PROGRESS — NOT COMPLETE (Brian approval pending)
 - **Related PR:** #8 (`setup/initial-governance`)
-- **Last updated:** 2026-12-30 (DEVIN-005)
+- **Last updated:** 2026-12-30 (DEVIN-006)
 
 ### Requirement IDs
 
@@ -29,9 +29,9 @@ approved DEVIN-002 and DEVIN-004 preambles.
 | 1 | Deliverables completed | PARTIAL | All M01 docs/scripts created on PR #8 | — | D1 | PR #8 | PR not merged | Brian merge |
 | 2 | Requirements linked | PARTIAL | TRACEABILITY.md maps PR/FR/NFR→modules→tests | PR-01…26 | D3 | PR #8, issue #1 | Baseline DRAFT | Brian approve #1 |
 | 3 | Three test categories | PARTIAL | D1/D2/D3 PASS locally; CI `validate` PENDING (Actions degraded_performance incident) | — | D1/D2/D3 | runs 52837863305, 52839267675, 52840182868 | GitHub Actions incident | CI green + Brian |
-| 4 | Security/accessibility tests | PARTIAL | Negative authz cases defined (AUTH-*, SIGN-01…08); D3 negative tests executed on isolated fixtures (req/test/persona errors all detected); no app code yet so app-level sec/a11y N/A pending Brian N/A acceptance | PR-11, PR-14, PR-24 | AUTH-*, SIGN-*, D3-neg | TEST_EVIDENCE.md | App tests deferred to M04+ | Brian N/A ruling |
-| 5 | Persona-linked testing | PARTIAL | U01–U04 mapped in PERMISSIONS/TRACEABILITY incl. corrected signatory model; persona tests are app-level (M04+) | PR-14, PR-24 | UAT-04, SIGN-* | TEST_CASES.md | No application yet | Brian N/A ruling |
-| 6 | Manual UAT | PENDING | UAT_PLAN.md exists; no M01-applicable UAT scenarios executed | — | UAT-* | UAT_PLAN.md | N/A ruling needed for docs milestone | Brian |
+| 4 | Security/accessibility tests | N/A PROPOSED | App-level sec/a11y N/A for M01 (no application exists) — deferred to implementation milestones per DEVIN-006 disposition; doc-level security governance verified (branch protection, AI-safety plan, authz test definitions AUTH-*/SIGN-*) | PR-11, PR-14, PR-24 | AUTH-*, SIGN-* (defined, unexecuted — app-level) | TEST_EVIDENCE.md | Deferred to M04+ | **Brian must accept N/A disposition** |
+| 5 | Persona-linked testing | N/A PROPOSED | Persona definitions complete (U01–U04, P01–P11, V01–V05 verified); app-level persona tests deferred to implementation milestones per DEVIN-006 disposition | PR-14, PR-24 | SIGN-*, UAT-04 (defined, unexecuted) | TEST_CASES.md | Deferred to M04+ | **Brian must accept N/A disposition** |
+| 6 | Manual UAT | N/A PROPOSED | No application functionality exists in M01; UAT deferred until functionality exists per DEVIN-006 disposition; UAT_PLAN.md ready | — | UAT-* | UAT_PLAN.md | Deferred to M04+/M07 | **Brian must accept N/A disposition** |
 | 7 | Critical defects resolved | PASS | No defects recorded | — | — | ISSUE_LOG.md | None | — |
 | 8 | Risk/decision logs updated | PASS | R-03 downgraded, R-08 resolved; ADR-001 verified; DEVIN-004 updates committed | — | — | PR #8 | None | — |
 | 9 | Roadmap & Project updated | PASS | Project #4 live; issues #1–#7 synced; #7 closed Done; #1 → Brian Review | — | — | Project #4 | None | — |

@@ -21,7 +21,7 @@ policy-level and remain open until exercised in application code.
 | R-10 | Incorrect signatory permission (Contributor barred from signing) | Medium | High | CLOSED 2026-12-30 (DEVIN-005): corrected — designated signatories from any role may sign; self-approval prohibited; SIGN-01…08 tests added | Devin |
 | R-11 | Missing/incomplete SME definitions | Medium | Medium | CLOSED 2026-12-30 (DEVIN-005): 16 senior SMEs (P01–P11, V01–V05) documented in SME_PERSONAS.md | Devin |
 | R-12 | Requirements traceability inconsistencies | Medium | Medium | OPEN — DEVIN-005 review found no duplicate IDs; PR-22 documented as refinement of PR-10; ACC mapping clarified; ongoing D3 enforcement | Devin |
-| R-13 | ODS library compatibility/licensing | Medium | Medium | OPEN — ADR-006 proposes odfpy; GPL-2.0 license needs Brian ruling; ezodf rejected (unmaintained); odfdo fallback | Brian |
+| R-13 | ODS library compatibility/licensing | Low | Medium | MITIGATED 2026-12-30 (DEVIN-006): ADR-006 corrected — odfpy dual-licensed GPL-2.0+/Apache-2.0, Apache-2.0 elected; ezodf MIT but unmaintained (rejected). Residual: round-trip testing in M03; odfpy low maintenance | Devin |
 
 ## Detailed review
 
@@ -153,13 +153,17 @@ policy-level and remain open until exercised in application code.
 - **Recommendation:** keep open as standing monitoring item;
   close at M07 if no inconsistencies found in final review.
 
-### R-13 — ODS library compatibility/licensing — OPEN
+### R-13 — ODS library compatibility/licensing — MITIGATED (DEVIN-006)
 
-- **Finding:** ezodf rejected (unmaintained since 2015, license
-  ambiguity); odfpy recommended but GPL-2.0 requires Brian ruling;
-  odfdo is fallback.
-- **Evidence:** docs/decisions/ADR-006-ods-library.md.
-- **Residual risk:** Medium — wrong choice could force M03 rework
-  or license non-compliance.
-- **Recommendation:** keep open until Brian approves ADR-006;
-  mandatory round-trip tests in M03 regardless of choice.
+- **Finding (corrected):** odfpy is dual-licensed GPL-2.0+ OR
+  Apache-2.0 (verified upstream README); **Apache-2.0 elected** —
+  no GPL exposure. ezodf is MIT per LICENSE.txt but unmaintained
+  since 2015 — rejected on maintenance grounds, not license.
+- **Evidence:** docs/decisions/ADR-006-ods-library.md;
+  github.com/eea/odfpy README "REDISTRIBUTION LICENSE";
+  github.com/T0ha/ezodf LICENSE.txt.
+- **Residual risk:** Low-Medium — odfpy low maintenance activity;
+  ODF 1.3 unsupported; round-trip tests mandatory in M03; odfdo
+  remains documented fallback.
+- **Recommendation:** monitor through M03; dependency acceptance
+  final only after round-trip evidence.

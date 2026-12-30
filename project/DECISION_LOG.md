@@ -46,25 +46,28 @@ retained, not deleted.
 - **Consequences:** No update/delete paths for these entities;
   data-retention policy needed (see RISK R-07).
 
-## ADR-006: ODS library selection (PROPOSED)
+## ADR-006: ODS library selection (APPROVED DIRECTION)
 
-- **Date:** 2026-12-30
-- **Status:** Proposed — pending Brian's approval
-- **Decision:** Recommend `odfpy` for ODS import/export; `ezodf`
-  rejected (unmaintained since 2015, license ambiguity).
-- **Blocking question:** odfpy is GPL-2.0 — Brian must rule on
-  license acceptability or direct evaluation of `odfdo`.
+- **Date:** 2026-12-30 (licensing corrected DEVIN-006)
+- **Status:** Approved direction — odfpy preferred candidate under
+  **Apache License 2.0** election; final acceptance conditional on
+  M03 compatibility/round-trip testing. ezodf rejected
+  (unmaintained since 2015; MIT per LICENSE.txt).
+- **Correction:** odfpy is dual-licensed GPL-2.0+ OR Apache-2.0
+  (upstream README verified), NOT GPL-only. ezodf is MIT, not
+  ambiguous (residual: GPL text reported in `__init__.py`, issue
+  #34, unverified — moot unless ezodf reconsidered).
 - **Full analysis:** `docs/decisions/ADR-006-ods-library.md`
 
-## ADR-005: Technology stack (PROPOSED)
+## ADR-005: Technology stack (APPROVED DIRECTION)
 
 - **Date:** 2026-12-30
-- **Status:** Proposed — pending Brian's approval (issue #2)
+- **Status:** Approved architecture direction for M02 planning per
+  DEVIN-006 authorization; implementation details pending validation
 - **Decision:** React+TypeScript frontend; Python+FastAPI backend;
   PostgreSQL; Docker dev environment; pytest+Playwright testing;
-  GitHub Actions CI; openpyxl + ezodf for XLSX/ODS.
+  GitHub Actions CI; openpyxl (XLSX) + odfpy/Apache-2.0 (ODS).
 - **Full analysis:** `docs/decisions/ADR-005-technology-stack.md`
-- **Open questions:** ODS export scope; org constraints.
 
 ## ADR-004: AI disabled by default with human authorization
 

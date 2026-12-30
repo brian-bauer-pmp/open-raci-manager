@@ -160,3 +160,39 @@
   - `base` control: **PASS** (exit 0)
 - Result: all three invalid-reference classes detected; no invalid
   files remain in PR #8.
+
+### DEVIN-006-D1 — repository structure & governance
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_repo.py`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D2`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D3`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Method: fixture trees in temp dir via `DEVIN_REPO_ROOT`; real
+  files untouched; fixtures deleted.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99)
+  **DETECTED**; `bad-persona` (+U09) **DETECTED** (2 findings);
+  `base` control **PASS**. Validator exits nonzero on failures
+  (confirmed DEVIN-005: exit 1).
+
+### DEVIN-006-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest runs: 52843907885, 52843001562, 52842629950 — all
+  **queued**; no job steps executed; no conclusion.
+- Incident: githubstatus.com Actions `degraded_performance`
+  persists. Required check `validate` remains enforced; no bypass;
+  CI-dependent acceptance item stays OPEN.

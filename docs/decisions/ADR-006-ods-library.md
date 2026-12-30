@@ -1,7 +1,10 @@
 # ADR-006: ODS Library Selection (ezodf vs odfpy)
 
-- **Date:** 2026-12-30
-- **Status:** **PROPOSED — pending Brian Bauer's approval**
+- **Date:** 2026-12-30 (revised DEVIN-006 — licensing corrected)
+- **Status:** **APPROVED DIRECTION — odfpy preferred candidate,
+  Apache-2.0 licensing option**; final dependency acceptance
+  remains conditional on compatibility and round-trip testing
+  (M03). No library installed or integrated during M01.
 - **Milestone:** M02 (informs M03)
 - **Related:** ADR-005, issues #4, #16 (M02-08), PR-04/PR-17
 - **Type:** Supporting ADR for ADR-005 spreadsheet stack
@@ -14,7 +17,39 @@ by `openpyxl` (MIT, actively maintained). ODS needs a Python library.
 Candidates evaluated: `ezodf` and `odfpy` (plus `odfdo` noted as
 alternative).
 
-## Evaluation
+## Licensing evidence (verified upstream 2026-12-30)
+
+### odfpy — dual-licensed
+
+- **Authoritative source:** upstream README
+  (github.com/eea/odfpy, master branch, "REDISTRIBUTION LICENSE"
+  section): *"It is distributed under both GNU General Public
+  License v.2 or (at your option) any later version or APACHE
+  License v.2."*
+- License files present in repo: `GPL-LICENSE-2.txt` and
+  `APACHE-LICENSE-2.0.txt`.
+- **Correction from DEVIN-005:** odfpy is NOT GPL-only; recipients
+  may elect **Apache License 2.0**, which is permissive and
+  compatible with open-source distribution.
+- **Compliance requirement:** when using Apache-2.0, retain
+  copyright notices and license text; include NOTICE attribution if
+  distributing. Apache-2.0 elected option must be documented in
+  the dependency inventory.
+
+### ezodf — MIT (with one caveat)
+
+- **Authoritative source:** `LICENSE.txt` in
+  github.com/T0ha/ezodf — standard MIT license text
+  (Copyright 2012 Manfred Moitzi).
+- **Caveat / remaining uncertainty:** upstream issue #34 reports
+  GPL-3.0 license text embedded in `__init__.py`. Not independently
+  verified in this review; flagged for follow-up before any ezodf
+  use. PyPI metadata declares MIT.
+- **Correction from DEVIN-005:** licensing is MIT per upstream
+  LICENSE.txt; it is no longer described as "ambiguous" — the
+  __init__.py discrepancy is recorded as residual uncertainty.
+
+## Evaluation (corrected)
 
 | Criterion | ezodf 0.3.2 | odfpy 1.4.1 |
 |-----------|-------------|-------------|
@@ -23,54 +58,43 @@ alternative).
 | Python compatibility | Py3.2+ nominally; SyntaxWarning on 3.13 (issue #40, Oct 2025); last release targets older Python | Pure Python, broad compat; used by pandas at scale |
 | Maintenance | **Inactive** — last release Dec 2015; no commits ~9 yrs; 15 open issues incl. broken mime detection (#35) | **Low but alive** — repo pushed Nov 2026; v1.4.1 (2020); community calls it "practically dead" (issue #123) but PRs merged 2025–2026; ODF 1.3 unsupported (#138) |
 | Security | No known CVEs; unmaintained = unpatched risk | No known CVEs; same unmaintained-code risk; grammar validation reduces malformed-output risk |
-| Licensing | **Ambiguous** — PyPI says MIT; repo contains GPL-3.0 text (`__init__.py`, issue #34); dual-license unclear | **GPL-2.0** — copyleft; fine for internal tool, requires review for open-source distribution model |
+| Licensing | MIT (LICENSE.txt); caveat: GPL text reported in `__init__.py` (issue #34, unverified) | **Dual: GPL-2.0+ OR Apache-2.0** — Apache-2.0 elected |
 | Dependency complexity | Single package, minimal deps | Single package, minimal deps |
 | Round-trip feasibility | Possible but unmaintained — risky for template fidelity | Feasible; pandas proves real-world ODS round-trips; needs dedicated tests |
 | Template suitability | Usable | Better — grammar validation prevents invalid ODS output |
 | Ecosystem proof | ~278k monthly downloads | ~6.5M monthly downloads (pandas dependency) |
 
-## Evidence
+## Recommendation (approved direction)
 
-- ezodf: pypi.org/project/ezodf (v0.3.2, 2015); github.com/T0ha/ezodf
-  issues #34 (GPL text), #35 (broken mime), #37 (orphaned status),
-  #40 (Python 3.13 SyntaxWarning).
-- odfpy: pypi.org/project/odfpy (v1.4.1); github.com/eea/odfpy —
-  license `gpl-2.0`, pushed_at 2026-11-04, issues #123 (status),
-  #138 (ODF 1.3 gap).
-- Alternative noted by community: `odfdo` (github.com/jdum/odfdo)
-  — more active; not fully evaluated here.
+**Use `odfpy` for ODS import/export under the Apache License 2.0
+election**, subject to:
 
-## Recommendation (proposed)
+- Compatibility and round-trip testing in M03 (mandatory).
+- Dependency inventory records Apache-2.0 election + notices.
+- ezodf rejected: unmaintained since 2015 (last release 0.3.2),
+  broken mime detection (issue #35), Python 3.13 warnings — the
+  license is MIT, but maintenance risk is disqualifying.
 
-**Use `odfpy` for ODS import/export**, subject to Brian's
-licensing ruling:
+## Remaining uncertainties
 
-- It is the de facto standard (pandas ships it), has the largest
-  real-world ODS test surface, supports both read and write, and
-  validates output against the ODF grammar — important for
-  standardized templates (PR-18).
-- ezodf is effectively abandoned (last release 2015) and carries a
-  license ambiguity (MIT vs GPL-3.0) — rejected.
+- odfpy maintenance is minimal; ODF 1.3 unsupported (targets 1.2) —
+  acceptable if target users run LibreOffice/Excel-compatible tools;
+  verify in M03 UAT.
+- ezodf `__init__.py` GPL-text discrepancy (issue #34) — moot unless
+  ezodf is reconsidered.
+- If odfpy fails round-trip testing, fallback: evaluate `odfdo`
+  (github.com/jdum/odfdo) or template-XML generation.
 
-**Licensing caveat for Brian:** odfpy is GPL-2.0. Using it as a
-server-side library in a separate application is generally
-acceptable, but if Open RACI Manager distributes derivative code
-or links statically, GPL obligations may apply. Alternatives if
-GPL is unacceptable: `odfdo` (evaluate in M03) or ODS export via
-controlled template XML generation.
+## Compliance requirements for distribution
 
-## Risks
+- Elect and record Apache-2.0 for odfpy; retain license texts.
+- `openpyxl` is MIT — no copyleft concerns.
+- All dependencies must be listed with license in the project
+  dependency inventory (P11 Open-Source Maintainer reviews at M02).
 
-- ODF 1.3 unsupported (odfpy targets 1.2) — LibreOffice reads 1.2
-  fine; verify target users' tools.
-- Both candidates are low-activity; pin versions and add
-  round-trip tests (T2) early in M03.
-- If Brian rejects GPL-2.0, fallback evaluation of `odfdo` required
-  before M03 build.
+## Decision status
 
-## Decision required from Brian
-
-1. Approve odfpy (accept GPL-2.0 dependency) or require a
-   permissive alternative (`odfdo` evaluation).
-2. Confirm ODS export is required for MVP (PR-17 says import+export;
-   if export deferred, import-only could use pandas/odfpy read path).
+- **Approved direction (per DEVIN-006 authorization):** odfpy is
+  the preferred ODS library candidate under Apache-2.0.
+- **Still conditional:** final acceptance requires M03
+  compatibility + round-trip test evidence.

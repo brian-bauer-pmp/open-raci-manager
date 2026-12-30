@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-005)
+**Last updated:** 2026-12-30 (DEVIN-006)
 **Current milestone:** M01 — Repository Governance
-**Current phase:** Final M01 corrections on PR #8; signatory model fixed; 16 SMEs defined; ADR-006 ODS proposal; CI still incident-blocked
+**Current phase:** Merge-readiness corrections on PR #8; ADR-005/006 approved direction; N/A dispositions proposed for app-level tests; CI incident persists
 
 ## Summary
 
@@ -32,6 +32,12 @@
   (PR-01…25, decision traceability added); ADR-006 ODS library
   evaluation (odfpy recommended, GPL-2.0 caveat, ezodf rejected);
   risks R-10/R-11 closed, R-12/R-13 opened; SIGN-01…08 tests added.
+- DEVIN-006: ADR-006 licensing corrected (odfpy dual GPL-2.0+ OR
+  Apache-2.0 — Apache-2.0 elected; ezodf MIT but unmaintained);
+  ADR-005 recorded as approved architecture direction for M02
+  planning; signatory/SME/traceability verified consistent;
+  ledger updated with proposed N/A dispositions for app-level
+  testing; R-13 mitigated.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 
