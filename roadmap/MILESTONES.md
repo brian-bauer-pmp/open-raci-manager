@@ -26,7 +26,8 @@ pending Brian's approval.
 **Goal:** Finalize approved architecture and data model.
 
 **Deliverables:** approved ARCHITECTURE.md, DATA_MODEL.md,
-API_STANDARDS.md; ADRs; stack decision.
+API_STANDARDS.md; ADRs; stack decision (ADR-005 proposed).
+Tracked as issues #9–#23 (see project/ISSUE_LOG.md M02 backlog).
 
 **Exit criteria:** Brian approves architecture set; ADRs recorded.
 

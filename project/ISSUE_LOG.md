@@ -19,3 +19,23 @@ GitHub Issues.
 | BL-06 | Assign SME participants for UAT | M07 | Medium | #6 |
 | BL-07 | Configure/enforce branch protection | M01 | High | #7 — CLOSED 2026-12-30 (API-verified) |
 | BL-08 | GitHub Project board | M01 | High | Done — Project #4 created, issues #1–#7 added with workflow statuses |
+
+## M02 backlog (prepared DEVIN-004, issues #9–#23)
+
+| Issue | Item | Dependencies | Acceptance |
+|-------|------|--------------|------------|
+| #9 M02-01 | Technology stack selection | none | Brian approves ADR-005 |
+| #10 M02-02 | Modular monolith finalization | #9 | Approved ARCHITECTURE.md |
+| #11 M02-03 | Database schema design | #9, #10 | Approved DATA_MODEL.md + migrations plan |
+| #12 M02-04 | AuthN/AuthZ model | #9, #11 | Approved permission model |
+| #13 M02-05 | RACI entity relationships | #11 | Approved ER model |
+| #14 M02-06 | Immutable versioning design | #11, #13 | Approved versioning design |
+| #15 M02-07 | Audit-event architecture | #11 | Approved audit design |
+| #16 M02-08 | Spreadsheet integration contracts | #9, #11 | Approved format spec + API contract |
+| #17 M02-09 | Reconciliation interfaces | #16 | Approved interface contracts |
+| #18 M02-10 | Ownership approval state machine | #13, #15 | Approved state machine |
+| #19 M02-11 | Scalability/performance targets | #9 | Approved targets |
+| #20 M02-12 | AI-ready extension interfaces | #10, #18 | Approved ai-gateway spec |
+| #21 M02-13 | Accessibility design architecture | #9 | Approved a11y design + test mapping |
+| #22 M02-14 | Security requirements | #12 | Approved security requirements |
+| #23 M02-15 | Automated architecture testing | #10, #12 | Approved test-architecture approach |

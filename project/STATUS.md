@@ -21,7 +21,13 @@
 - DEVIN-002: added milestone completion policy, acceptance ledger,
   preserved product requirements (PR-01…PR-16), D2/D3 validation
   script; D1/D2/D3 all PASS locally. CI `validate` still queued.
-- Automated repository validation checks pass locally (D1/D2/D3).
+- DEVIN-004: risk register fully reviewed (R-03/R-08 closed, R-09
+  logged as external Actions incident); issue #7 closed; M02 backlog
+  prepared as issues #9–#23 (all Backlog on Project #4); ADR-005
+  technology stack proposal drafted (React+TS, FastAPI, PostgreSQL,
+  Docker, pytest+Playwright, openpyxl+ezodf) — pending Brian.
+- Automated repository validation checks pass locally (D1/D2/D3 +
+  negative test).
 
 ## Blockers / needs from Brian
 

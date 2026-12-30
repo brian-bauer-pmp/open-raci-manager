@@ -25,7 +25,9 @@
 
 ## Open inputs needed from Brian
 
-- Technology stack selection (language, framework, database).
+- Technology stack: ADR-005 proposal ready (React+TS, FastAPI,
+  PostgreSQL, Docker, pytest+Playwright, openpyxl+ezodf) — awaiting
+  Brian's approval (issue #2 / #9).
 - Spreadsheet formats to support.
 - Priority ordering within milestones.
 - Target release timeframe (for planning only).

@@ -46,6 +46,16 @@ retained, not deleted.
 - **Consequences:** No update/delete paths for these entities;
   data-retention policy needed (see RISK R-07).
 
+## ADR-005: Technology stack (PROPOSED)
+
+- **Date:** 2026-12-30
+- **Status:** Proposed — pending Brian's approval (issue #2)
+- **Decision:** React+TypeScript frontend; Python+FastAPI backend;
+  PostgreSQL; Docker dev environment; pytest+Playwright testing;
+  GitHub Actions CI; openpyxl + ezodf for XLSX/ODS.
+- **Full analysis:** `docs/decisions/ADR-005-technology-stack.md`
+- **Open questions:** ODS export scope; org constraints.
+
 ## ADR-004: AI disabled by default with human authorization
 
 - **Date:** 2026-12-30

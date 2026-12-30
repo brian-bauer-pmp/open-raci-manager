@@ -1,13 +1,113 @@
 # RISK REGISTER — Open RACI Manager
 
-| ID | Risk | Likelihood | Impact | Mitigation | Owner |
-|----|------|-----------|--------|------------|-------|
-| R-01 | Approved requirements unavailable; drafts may diverge from intent | High | High | Label all docs DRAFT; require Brian approval before implementation | Brian |
-| R-02 | Technology stack undecided delays M02+ | Medium | High | Escalate stack decision as first M02 item | Brian |
-| R-03 | Branch protection not enforceable on current GitHub plan | Low | Medium | RESOLVED 2026-12-30: protection configured and API-verified (ADR-001). Residual: required check `validate` CI runs queued — monitor | Devin → Brian |
-| R-08 | GitHub Project board unavailable | Low | Low | RESOLVED 2026-12-30: Project #4 created; issues #1–#7 added; Status field set to required workflow statuses | Devin |
-| R-09 | GitHub Actions degraded_performance incident blocks required `validate` check on PR #8 | Medium | Medium | Monitor githubstatus.com; do not modify working validation code or bypass checks; CI acceptance item stays open until incident resolves | Devin → GitHub |
-| R-04 | Scope creep from unapproved requirements | Medium | High | Strict PR scope; stop-and-ask rule #20 | Devin |
-| R-05 | AI features could violate governance if enabled carelessly | Low | High | Disabled-by-default flags; server-side prohibitions; AI-safety tests | Devin |
-| R-06 | Spreadsheet formats unknown → import rework | Medium | Medium | Obtain format spec before M03 build (BL-03) | Brian |
-| R-07 | Immutable-history requirement conflicts with deletion/GDPR needs | Low | Medium | Escalate conflict per rule #20; propose soft-delete/archive ADR | Brian |
+Reviewed DEVIN-004 Task 5 (2026-12-30). For each risk: mitigation
+verified? tested? residual risk, evidence, recommendation.
+Design documents alone do not close risks; several mitigations are
+policy-level and remain open until exercised in application code.
+
+## Summary table
+
+| ID | Risk | Likelihood | Impact | Status | Owner |
+|----|------|-----------|--------|--------|-------|
+| R-01 | Requirements baseline unapproved; drafts may diverge | High | High | OPEN — mitigation active (DRAFT labels), not yet tested by approval | Brian |
+| R-02 | Technology stack undecided delays M02+ | Medium | High | OPEN — ADR-005 proposal drafted, awaiting Brian decision (issue #2) | Brian |
+| R-03 | Branch protection unavailable | Low | Medium | CLOSED — verified via API 2026-12-30 (ADR-001); residual: CI queue delay tracked under R-09 | Devin → Brian |
+| R-04 | Scope creep from unapproved requirements | Medium | High | OPEN — policy mitigation only; enforce via PR review | Devin |
+| R-05 | AI features violate governance when enabled | Low | High | OPEN — design mitigation (flags, server-side denial, AI-safety tests); untested until M05+ | Devin |
+| R-06 | Spreadsheet formats unknown → import rework | Medium | Medium | PARTIAL — XLSX/ODS now mandated (PR-04/PR-17); column/template specs still needed (issue #4) | Brian |
+| R-07 | Immutable history vs deletion/GDPR conflict | Low | Medium | OPEN — needs Brian ruling; propose archive/soft-delete ADR | Brian |
+| R-08 | GitHub Project board unavailable | Low | Low | CLOSED — Project #4 created, populated, statuses verified 2026-12-30 | Devin |
+| R-09 | GitHub Actions degraded_performance blocks required `validate` check | Medium | Medium | OPEN — external dependency; incident reference: githubstatus.com Actions degraded_performance (2026-12-30T20:05Z); runs 52837863305/52839267675/52840182868 queued | Devin → GitHub |
+
+## Detailed review
+
+### R-01 — Requirements baseline unapproved
+
+- **Mitigation exists:** yes — all draft docs carry STATUS labels;
+  D3 validator enforces traceability; issue #1 in Brian Review.
+- **Mitigation tested:** partially — D3 PASS + negative test prove
+  labeling/traceability mechanics work; actual approval pending.
+- **Residual risk:** High until Brian approves baseline.
+- **Evidence:** REQUIREMENTS.md header, issue #1, TEST_EVIDENCE.md.
+- **Recommendation:** keep open; close only on Brian's approval.
+
+### R-02 — Technology stack undecided
+
+- **Mitigation exists:** yes — ADR-005 evaluation drafted
+  (React+TS / FastAPI / PostgreSQL / Docker / pytest+Playwright).
+- **Mitigation tested:** n/a — decision document, not code.
+- **Residual risk:** High until decided; blocks M02 exit and all
+  implementation milestones.
+- **Evidence:** docs/decisions/ADR-005, issue #2.
+- **Recommendation:** keep open; escalate to Brian as first M02
+  decision.
+
+### R-03 — Branch protection unavailable — CLOSED
+
+- **Mitigation verified:** yes — API-verified 2026-12-30: PR
+  required, 1 approval, `validate` check required, enforce_admins,
+  no force pushes/deletions, conversation resolution.
+- **Tested:** enforcement is live on `main`; first real test is
+  any direct push attempt (not attempted — would violate policy).
+- **Residual risk:** Low. GitHub cannot distinguish Devin's token
+  from Brian's (documented limitation, ADR-001).
+- **Evidence:** `gh api .../branches/main/protection` output;
+  issue #7 closed.
+- **Recommendation:** closed; monitor via R-09 for check pipeline.
+
+### R-04 — Scope creep
+
+- **Mitigation exists:** yes — branch policy, PR template scope
+  section, stop-and-ask rule.
+- **Mitigation tested:** no — only exercised under real PR review.
+- **Residual risk:** Medium.
+- **Recommendation:** keep open; enforced at each PR review.
+
+### R-05 — AI governance violations
+
+- **Mitigation exists:** yes — AI_READINESS.md, AI_SAFETY_TEST_PLAN
+  (AI-01…07), FR-07, feature-flag design.
+- **Mitigation tested:** no — no AI code exists yet; tests are
+  planned, not executed.
+- **Residual risk:** Medium until M05+ implementation and AI-safety
+  test execution.
+- **Recommendation:** keep open; mandatory AI-safety tests gate any
+  enablement PR.
+
+### R-06 — Spreadsheet format uncertainty — PARTIAL
+
+- **Mitigation exists:** partially — formats now mandated
+  (XLSX+ODS, PR-04/PR-17); templates required (PR-18).
+- **Mitigation tested:** no — no importer exists.
+- **Residual risk:** Medium — column layouts and template specs
+  still undefined (issue #4).
+- **Recommendation:** keep open until format spec approved.
+
+### R-07 — Immutability vs data-retention conflict
+
+- **Mitigation exists:** partially — ADR-003 documents immutability;
+  no retention policy yet.
+- **Mitigation tested:** n/a.
+- **Residual risk:** Medium — legal/privacy conflict unresolved.
+- **Recommendation:** keep open; requires Brian ruling before M06.
+
+### R-08 — Project board unavailable — CLOSED
+
+- **Mitigation verified:** yes — Project #4 created via API,
+  7 issues added, Status options set to required workflow statuses,
+  item statuses verified.
+- **Evidence:** `gh project item-list` output 2026-12-30.
+- **Recommendation:** closed.
+
+### R-09 — GitHub Actions incident (external dependency)
+
+- **Status:** OPEN — classified as **external dependency**, not a
+  project defect. GitHub status page reports Actions
+  `degraded_performance` since ~2026-12-30T20:05Z.
+- **Impact:** required `validate` check cannot report; PR #8 merge
+  blocked by protection (correctly — checks must not be bypassed).
+- **Evidence:** three queued runs; githubstatus.com.
+- **Recommendation:** keep open; re-check incident status before
+  each PR; do NOT rerun queued jobs without cause; do NOT weaken
+  required checks. Local D1/D2/D3 evidence stands but does not
+  substitute for CI.
