@@ -1,6 +1,8 @@
 # TRACEABILITY — Open RACI Manager
 
-> **STATUS: DRAFT** — based on draft requirements pending approval.
+> **STATUS: DRAFT** — PR-01…PR-25 baseline approved by Brian
+> 2026-12-30, effective upon PR #8 merge; FR/NFR elaborations remain
+> draft pending M02.
 > Updated DEVIN-002: PR-01…PR-16 preserved product requirements
 > from the approved preamble are now mapped.
 > Updated DEVIN-004: PR-17…PR-25 added from the DEVIN-004 preamble.

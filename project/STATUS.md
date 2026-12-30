@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-006)
+**Last updated:** 2026-12-30 (DEVIN-007)
 **Current milestone:** M01 — Repository Governance
-**Current phase:** Merge-readiness corrections on PR #8; ADR-005/006 approved direction; N/A dispositions proposed for app-level tests; CI incident persists
+**Current phase:** Merge checkpoint — Brian's decisions recorded; awaiting PR #8 merge + CI green + explicit M01 closure
 
 ## Summary
 
@@ -38,6 +38,11 @@
   planning; signatory/SME/traceability verified consistent;
   ledger updated with proposed N/A dispositions for app-level
   testing; R-13 mitigated.
+- DEVIN-007: Brian's decisions recorded — PR-01…25 baseline
+  approved (effective on PR #8 merge); ADR-005 direction approved;
+  ADR-006 confirmed (odfpy/Apache-2.0); N/A dispositions for
+  criteria 4–6 accepted. Issues #2/#9 closed; issue #1 updated.
+  Awaiting PR #8 merge + CI green + explicit M01 closure.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 

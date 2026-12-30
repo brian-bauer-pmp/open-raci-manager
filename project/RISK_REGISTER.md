@@ -9,8 +9,8 @@ policy-level and remain open until exercised in application code.
 
 | ID | Risk | Likelihood | Impact | Status | Owner |
 |----|------|-----------|--------|--------|-------|
-| R-01 | Requirements baseline unapproved; drafts may diverge | High | High | OPEN — mitigation active (DRAFT labels), not yet tested by approval | Brian |
-| R-02 | Technology stack undecided delays M02+ | Medium | High | OPEN — ADR-005 proposal drafted, awaiting Brian decision (issue #2) | Brian |
+| R-01 | Requirements baseline unapproved; drafts may diverge | Low | High | MITIGATED 2026-12-30 (DEVIN-007): Brian approved PR-01…PR-25 baseline, effective on PR #8 merge. Residual: FR/NFR elaborations remain draft for M02 | Brian |
+| R-02 | Technology stack undecided delays M02+ | Low | High | MITIGATED 2026-12-30 (DEVIN-007): ADR-005 approved direction recorded; issues #2/#9 closed; M02 planning unblocked pending authorization | Devin |
 | R-03 | Branch protection unavailable | Low | Medium | CLOSED — verified via API 2026-12-30 (ADR-001); residual: CI queue delay tracked under R-09 | Devin → Brian |
 | R-04 | Scope creep from unapproved requirements | Medium | High | OPEN — policy mitigation only; enforce via PR review | Devin |
 | R-05 | AI features violate governance when enabled | Low | High | OPEN — design mitigation (flags, server-side denial, AI-safety tests); untested until M05+ | Devin |

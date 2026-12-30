@@ -3,6 +3,28 @@
 Architectural and governance decisions. Superseded decisions are
 retained, not deleted.
 
+## Brian's approved decisions — recorded DEVIN-007 (2026-12-30)
+
+Per DEVIN-007 authorization, Brian accepted the DEVIN-006
+recommendations:
+
+1. **Requirements baseline:** PR-01…PR-25 approved as the M01
+   requirements baseline, **subject to final verification and the
+   actual merge of PR #8**. Baseline is not "merged" until PR #8
+   lands on `main`. Tracked via issue #1.
+2. **ADR-005:** approved M02 architecture direction confirmed —
+   React+TypeScript, Python+FastAPI, PostgreSQL, Docker,
+   pytest+Playwright, GitHub Actions, openpyxl, odfpy (preferred
+   ODS candidate). Issue #2 acceptance criteria satisfied.
+3. **ADR-006:** odfpy confirmed as preferred ODS candidate;
+   Apache License 2.0 selected; final compatibility acceptance
+   requires M03 testing; XLSX/ODS import/export remain mandatory.
+4. **M01 test applicability:** N/A accepted for acceptance
+   criteria 4–6 **limited to application-level testing** not
+   applicable to repository governance. Functional, authorization,
+   security, accessibility, and UAT obligations are preserved for
+   implementation milestones.
+
 ## ADR-001: Branch protection for `main`
 
 - **Date:** 2026-12-30

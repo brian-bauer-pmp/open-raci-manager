@@ -1,24 +1,24 @@
 # REQUIREMENTS — Open RACI Manager
 
-> **STATUS: DRAFT — NOT APPROVED**
+> **STATUS: APPROVED BASELINE — pending merge of PR #8**
 >
-> The complete approved requirements document was not available in
-> the repository at the time of DEVIN-001. The requirements below are
-> derived from the DEVIN-001 governance preamble and are **proposed
-> drafts pending Brian Bauer's approval**. They must not be treated
-> as approved requirements until explicitly confirmed.
+> Brian Bauer approved PR-01 through PR-25 as the M01 requirements
+> baseline on 2026-12-30 (recorded in `project/DECISION_LOG.md`,
+> DEVIN-007). Approval is **subject to final verification and the
+> actual merge of PR #8** — this baseline becomes effective on
+> `main` only when PR #8 merges. Issue #1 tracks this.
 >
-> Missing information to be supplied by Brian:
-> - Matching/reconciliation algorithm requirements.
-> - Audit retention and immutability requirements detail.
-> - Non-functional requirements (performance, scale targets).
+> The FR/NFR draft sections below remain **DRAFT** pending detailed
+> elaboration in M02; the PR-xx preserved requirements are the
+> approved baseline. Open items (matching algorithm detail, audit
+> retention, NFR targets) remain OPEN — see issue #1 notes.
 
 ## Approved product requirements (to preserve)
 
 The following requirements are **preserved product requirements**
-sourced from the approved DEVIN-002 preamble. They are approved
-inputs to the baseline but the overall requirements baseline
-remains DRAFT until Brian approves it (issue #1).
+sourced from the approved DEVIN-002/DEVIN-004/DEVIN-006 preambles.
+**Brian approved PR-01…PR-25 as the M01 requirements baseline on
+2026-12-30** (effective upon PR #8 merge).
 
 | ID | Requirement | Source |
 |----|-------------|--------|

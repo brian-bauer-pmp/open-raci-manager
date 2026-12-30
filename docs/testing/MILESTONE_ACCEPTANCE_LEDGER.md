@@ -12,7 +12,7 @@ including Brian's approval.
 - **Milestone:** M01 — Repository Governance (GitHub milestone #1)
 - **Status:** IN PROGRESS — NOT COMPLETE (Brian approval pending)
 - **Related PR:** #8 (`setup/initial-governance`)
-- **Last updated:** 2026-12-30 (DEVIN-006)
+- **Last updated:** 2026-12-30 (DEVIN-007)
 
 ### Requirement IDs
 
@@ -29,14 +29,14 @@ approved DEVIN-002 and DEVIN-004 preambles.
 | 1 | Deliverables completed | PARTIAL | All M01 docs/scripts created on PR #8 | — | D1 | PR #8 | PR not merged | Brian merge |
 | 2 | Requirements linked | PARTIAL | TRACEABILITY.md maps PR/FR/NFR→modules→tests | PR-01…26 | D3 | PR #8, issue #1 | Baseline DRAFT | Brian approve #1 |
 | 3 | Three test categories | PARTIAL | D1/D2/D3 PASS locally; CI `validate` PENDING (Actions degraded_performance incident) | — | D1/D2/D3 | runs 52837863305, 52839267675, 52840182868 | GitHub Actions incident | CI green + Brian |
-| 4 | Security/accessibility tests | N/A PROPOSED | App-level sec/a11y N/A for M01 (no application exists) — deferred to implementation milestones per DEVIN-006 disposition; doc-level security governance verified (branch protection, AI-safety plan, authz test definitions AUTH-*/SIGN-*) | PR-11, PR-14, PR-24 | AUTH-*, SIGN-* (defined, unexecuted — app-level) | TEST_EVIDENCE.md | Deferred to M04+ | **Brian must accept N/A disposition** |
-| 5 | Persona-linked testing | N/A PROPOSED | Persona definitions complete (U01–U04, P01–P11, V01–V05 verified); app-level persona tests deferred to implementation milestones per DEVIN-006 disposition | PR-14, PR-24 | SIGN-*, UAT-04 (defined, unexecuted) | TEST_CASES.md | Deferred to M04+ | **Brian must accept N/A disposition** |
-| 6 | Manual UAT | N/A PROPOSED | No application functionality exists in M01; UAT deferred until functionality exists per DEVIN-006 disposition; UAT_PLAN.md ready | — | UAT-* | UAT_PLAN.md | Deferred to M04+/M07 | **Brian must accept N/A disposition** |
+| 4 | Security/accessibility tests | **N/A — ACCEPTED by Brian (DEVIN-007)** | App-level sec/a11y N/A for M01 (no application exists); Brian accepted N/A limited to application-level testing. Obligations preserved for implementation milestones (AUTH-*, SIGN-*, A11Y-* remain defined, unexecuted). Doc-level governance verified. | PR-11, PR-14, PR-24 | AUTH-*, SIGN-* (defined) | TEST_EVIDENCE.md | Deferred to M04+ per accepted disposition | Brian — disposition accepted 2026-12-30 |
+| 5 | Persona-linked testing | **N/A — ACCEPTED by Brian (DEVIN-007)** | All 20 personas defined (U01–U04, P01–P11, V01–V05); app-level persona tests deferred per accepted disposition. | PR-14, PR-24 | SIGN-*, UAT-04 (defined) | TEST_CASES.md | Deferred to M04+ | Brian — accepted 2026-12-30 |
+| 6 | Manual UAT | **N/A — ACCEPTED by Brian (DEVIN-007)** | No application functionality exists in M01; UAT deferred until functionality exists per accepted disposition; UAT_PLAN.md ready. | — | UAT-* | UAT_PLAN.md | Deferred to M04+/M07 | Brian — accepted 2026-12-30 |
 | 7 | Critical defects resolved | PASS | No defects recorded | — | — | ISSUE_LOG.md | None | — |
 | 8 | Risk/decision logs updated | PASS | R-03 downgraded, R-08 resolved; ADR-001 verified; DEVIN-004 updates committed | — | — | PR #8 | None | — |
 | 9 | Roadmap & Project updated | PASS | Project #4 live; issues #1–#7 synced; #7 closed Done; #1 → Brian Review | — | — | Project #4 | None | — |
 | 10 | Post-execution report | PASS | DEVIN-002 report delivered; DEVIN-004 report produced with this update | — | — | PR #8 / session | None | — |
-| 11 | Brian's approval | PENDING | Not yet given | — | — | PR #8 review | Awaiting Brian | **Brian** |
+| 11 | Brian's approval | PARTIAL | Brian approved requirements baseline (PR-01…25), ADR-005 direction, ADR-006 direction, and N/A dispositions on 2026-12-30 (DEVIN-007). **Milestone closure itself still requires explicit confirmation after PR #8 merge + green CI.** | — | — | PR #8, DECISION_LOG | PR #8 merge + CI + explicit closure confirmation | **Brian** |
 
 ### Test IDs and results
 
@@ -76,6 +76,8 @@ None.
 
 ### Brian approval status
 
-**PENDING.** M01 must not be closed until Brian approves via PR
-#8 review or issue comment, and explicitly rules on N/A items
-(6, and app-level portions of 4–5).
+**PARTIAL.** Brian approved the requirements baseline (PR-01…PR-25),
+ADR-005 direction, ADR-006 direction, and N/A dispositions for
+criteria 4–6 on 2026-12-30 (DEVIN-007, recorded in DECISION_LOG).
+M01 must not be closed until PR #8 is merged, the `validate` check
+reports green, and Brian explicitly confirms milestone closure.
