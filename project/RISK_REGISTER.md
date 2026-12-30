@@ -22,6 +22,8 @@ policy-level and remain open until exercised in application code.
 | R-11 | Missing/incomplete SME definitions | Medium | Medium | CLOSED 2026-12-30 (DEVIN-005): 16 senior SMEs (P01–P11, V01–V05) documented in SME_PERSONAS.md | Devin |
 | R-12 | Requirements traceability inconsistencies | Medium | Medium | OPEN — DEVIN-005 review found no duplicate IDs; PR-22 documented as refinement of PR-10; ACC mapping clarified; ongoing D3 enforcement | Devin |
 | R-13 | ODS library compatibility/licensing | Low | Medium | MITIGATED 2026-12-30 (DEVIN-006): ADR-006 corrected — odfpy dual-licensed GPL-2.0+/Apache-2.0, Apache-2.0 elected; ezodf MIT but unmaintained (rejected). Residual: round-trip testing in M03; odfpy low maintenance | Devin |
+| R-14 | PR #8 unmerged — M01 governance baseline not on `main`; CI `validate` queued by Actions incident | High | High | OPEN — Brian closed M01 verbally but merge blocked by required check; docs exist only on branch. Do NOT bypass; monitor incident; merge when check reports | Brian → GitHub |
+| R-15 | M02 planning docs are PROPOSED; ~10 open decisions (Q1–Q10) could stall implementation | Medium | Medium | OPEN — decision package staged for Brian review; ledger tracks each question | Brian |
 
 ## Detailed review
 
