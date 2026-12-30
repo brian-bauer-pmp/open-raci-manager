@@ -42,6 +42,7 @@ REQUIRED_FILES = [
     "docs/governance/BRANCH_POLICY.md",
     "docs/governance/GLOSSARY.md",
     "docs/governance/CONTRIBUTOR_POLICY.md",
+    "docs/governance/MILESTONE_COMPLETION_POLICY.md",
     "docs/requirements/REQUIREMENTS.md",
     "docs/requirements/TRACEABILITY.md",
     "docs/architecture/ARCHITECTURE.md",
@@ -58,6 +59,7 @@ REQUIRED_FILES = [
     "docs/testing/TEST_EVIDENCE.md",
     "docs/testing/PERFORMANCE_TEST_PLAN.md",
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
+    "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
     "roadmap/ROADMAP.md",
     "roadmap/MILESTONES.md",
     "project/ISSUE_LOG.md",
@@ -83,6 +85,8 @@ STATUS_LABELLED = [
     "docs/testing/UAT_PLAN.md",
     "docs/testing/PERFORMANCE_TEST_PLAN.md",
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
+    "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
+    "docs/governance/MILESTONE_COMPLETION_POLICY.md",
     "roadmap/ROADMAP.md",
 ]
 

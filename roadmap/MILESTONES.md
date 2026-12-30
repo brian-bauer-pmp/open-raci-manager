@@ -16,6 +16,10 @@ prioritization. Status mirrors GitHub Milestones where created.
 - Automated repo validation checks.
 
 **Exit criteria:** PR merged by Brian; checks green; tracking live.
+Acceptance evidence tracked in
+`docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md`; completion policy in
+`docs/governance/MILESTONE_COMPLETION_POLICY.md`. M01 remains open
+pending Brian's approval.
 
 ## M02: Architecture and Data Model
 

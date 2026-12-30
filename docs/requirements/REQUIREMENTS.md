@@ -9,10 +9,35 @@
 > as approved requirements until explicitly confirmed.
 >
 > Missing information to be supplied by Brian:
-> - Functional requirements for spreadsheet import formats.
 > - Matching/reconciliation algorithm requirements.
 > - Audit retention and immutability requirements detail.
 > - Non-functional requirements (performance, scale targets).
+
+## Approved product requirements (to preserve)
+
+The following requirements are **preserved product requirements**
+sourced from the approved DEVIN-002 preamble. They are approved
+inputs to the baseline but the overall requirements baseline
+remains DRAFT until Brian approves it (issue #1).
+
+| ID | Requirement | Source |
+|----|-------------|--------|
+| PR-01 | Immutable historical RACI records | DEVIN-002 preamble |
+| PR-02 | Permanent change tracking | DEVIN-002 preamble |
+| PR-03 | Human-confirmed matching (no auto-apply) | DEVIN-002 preamble |
+| PR-04 | Excel XLSX and OpenDocument ODS import support | DEVIN-002 preamble |
+| PR-05 | Timestamped spreadsheet imports | DEVIN-002 preamble |
+| PR-06 | Uploader identity recorded on imports | DEVIN-002 preamble |
+| PR-07 | Locked RACI protection (locked matrices cannot be modified) | DEVIN-002 preamble |
+| PR-08 | Ownership-transfer sign-offs | DEVIN-002 preamble |
+| PR-09 | Secondary signatories for transfers | DEVIN-002 preamble |
+| PR-10 | Controlled administrative reassignment | DEVIN-002 preamble |
+| PR-11 | Server-side authorization | DEVIN-002 preamble |
+| PR-12 | Accessible HTML interface | DEVIN-002 preamble |
+| PR-13 | Configurable themes and font sizes | DEVIN-002 preamble |
+| PR-14 | Persona-linked acceptance testing | DEVIN-002 preamble |
+| PR-15 | Scalable modular architecture | DEVIN-002 preamble |
+| PR-16 | AI readiness with AI disabled by default | DEVIN-002 preamble |
 
 ## Functional requirements (draft)
 
@@ -23,6 +48,8 @@
 - FR-01.2: Assign exactly one Accountable per activity.
 - FR-01.3: Support standard RACI assignments plus explicit
   "Not Responsible" / unassigned states.
+- FR-01.4: Support **locked RACI** state; locked matrices cannot be
+  modified (PR-07). Unlock rules TBD.
 
 ### FR-02: Versioning and immutability
 
@@ -33,17 +60,27 @@
 
 ### FR-03: Spreadsheet import and reconciliation
 
-- FR-03.1: Import RACI data from spreadsheets (format TBD).
-- FR-03.2: Produce suggested matches between imported rows and
+- FR-03.1: Import RACI data from spreadsheets in **XLSX and ODS**
+  formats (PR-04); CSV support TBD.
+- FR-03.2: Every import records a **timestamp** (PR-05) and the
+  **uploader identity** (PR-06).
+- FR-03.3: Produce suggested matches between imported rows and
   existing records.
-- FR-03.3: Require human confirmation of every suggested match.
-- FR-03.4: Support reconciliation of discrepancies.
+- FR-03.4: Require human confirmation of every suggested match
+  (PR-03); no auto-apply.
+- FR-03.5: Support reconciliation of discrepancies.
 
 ### FR-04: Ownership transfer
 
 - FR-04.1: Support ownership transfer workflows.
-- FR-04.2: Require sign-off recorded before a transfer is effective.
-- FR-04.3: AI may never approve ownership changes.
+- FR-04.2: Require sign-off recorded before a transfer is effective
+  (PR-08).
+- FR-04.3: Support **secondary signatories** on transfers (PR-09);
+  quorum rules TBD.
+- FR-04.4: Support **controlled administrative reassignment** of
+  ownership outside the standard transfer flow, with audit
+  recording (PR-10); authorization rules TBD.
+- FR-04.5: AI may never approve ownership changes.
 
 ### FR-05: Audit
 
@@ -65,7 +102,12 @@
 
 ## Non-functional requirements (draft)
 
-- NFR-01: Target WCAG 2.2 Level AA accessibility.
-- NFR-02: Modular monolith architecture with documented boundaries.
+- NFR-01: Target WCAG 2.2 Level AA accessibility (PR-12).
+- NFR-02: Modular monolith architecture with documented boundaries
+  (PR-15).
 - NFR-03: Documented and versioned API contracts.
 - NFR-04: Consistent terminology per `docs/governance/GLOSSARY.md`.
+- NFR-05: HTML interface supports **configurable themes and font
+  sizes** (PR-13).
+- NFR-06: Permanent change tracking / audit history (PR-01, PR-02)
+  — detail TBD.

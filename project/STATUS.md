@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30
+**Last updated:** 2026-12-30 (DEVIN-002)
 **Current milestone:** M01 — Repository Governance
-**Current phase:** Initial governance setup (DEVIN-001)
+**Current phase:** Governance corrections on PR #8; awaiting Brian's review
 
 ## Summary
 
@@ -12,12 +12,16 @@
 - Governance, requirements (draft), architecture (draft), persona,
   testing, roadmap, and log documentation created.
 - GitHub tracking configured: milestones M01–M07 created; issues
-  #1–#7 filed for the initial backlog.
+  #1–#7 filed; **Project #4 "Open RACI Manager"** created with all
+  issues added and Status field set to required workflow statuses
+  (Backlog → Done).
 - Branch protection on `main` configured and verified: PR + 1
   approval required, `validate` status check required, admins
   enforced, no force pushes/deletions (ADR-001).
-- Automated repository validation check added and executed locally
-  (PASSED).
+- DEVIN-002: added milestone completion policy, acceptance ledger,
+  preserved product requirements (PR-01…PR-16), D2/D3 validation
+  script; D1/D2/D3 all PASS locally. CI `validate` still queued.
+- Automated repository validation checks pass locally (D1/D2/D3).
 
 ## Blockers / needs from Brian
 

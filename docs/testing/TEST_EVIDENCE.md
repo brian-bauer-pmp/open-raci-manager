@@ -32,3 +32,48 @@
   https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52837863305
 - Notes: results recorded in PR "DEVIN-001: Initialize Open RACI
   Manager Governance"
+
+### DEVIN-002-D1 — M01 governance corrections
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D1 — repository structure and governance validation
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS** — "VALIDATION PASSED: structure, links, and
+  governance checks OK"
+- Evidence: this file; script `scripts/validate_repo.py`
+
+### DEVIN-002-D2 — markdown & link validation
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D2 — markdown formatting and link validation
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS** — "D2 VALIDATION PASSED"
+- Checks performed: trailing newline, single H1, balanced code
+  fences, no trailing whitespace, internal links resolve.
+- Evidence: this file; script `scripts/validate_docs.py`
+
+### DEVIN-002-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D3 — requirements, personas, traceability consistency
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** — "D3 VALIDATION PASSED"
+- Checks performed: every requirement ID in REQUIREMENTS.md traced
+  in TRACEABILITY.md; personas U01–U04 in PERMISSIONS.md and
+  TRACEABILITY.md; milestones M01–M07 in both roadmap docs; test
+  IDs referenced in TRACEABILITY exist in testing docs.
+- Evidence: this file; script `scripts/validate_docs.py`
+
+### DEVIN-002-CI — PR #8 required check
+- Date: 2026-12-30T21:07Z
+- Workflow: `Repository Validation` (repo-validation.yml)
+- Run: 52839267675 (job `validate`)
+- Result: **PENDING — queued** (GitHub Actions runner has not
+  picked up the job; not a failure). Earlier run 52837863305 also
+  queued. No steps executed; nothing skipped; no conclusion.
+- Evidence: https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52839267675
+- Note: required status check `validate` cannot go green until the
+  runner picks up the job; this is a GitHub-side queue delay.
