@@ -196,3 +196,73 @@
 - Incident: githubstatus.com Actions `degraded_performance`
   persists. Required check `validate` remains enforced; no bypass;
   CI-dependent acceptance item stays OPEN.
+
+### DEVIN-008-D1/D2/D3 — M02 planning validations
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-008-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched.
+- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
+  `bad-test` (PR-99→AUTH-99 untraced ref) **DETECTED**;
+  `bad-persona` (+U09) **DETECTED**; control on live tree **PASS**.
+
+### DEVIN-008-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest run: 52851918640 — **queued**; `gh pr checks 8` reports
+  `validate` pending. githubstatus.com: "Partially Degraded
+  Service" (minor). Incident persists; CI not claimed; protection
+  intact.
+
+### DEVIN-009-D1/D2/D3 — decision-finalization validations
+- Date: 2026-12-30 (UTC ~22:5x)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-009-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched; fixtures in temp dir.
+- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
+  `bad-test` (untraced AUTH-99 ref) **DETECTED**;
+  `bad-persona` (+U09) **DETECTED** (2 findings); live-tree
+  control **PASS**.
+
+### DEVIN-009-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest run for PR #8: 52853372680 — `validate` **pending**
+  (job picked up a runner during the incident tail; conclusion
+  not yet reported). Older runs remain queued/cancelled.
+  CI not claimed; branch protection intact.
+
+### DEVIN-010-D1/D2/D3 — D1–D5 correction validations
+- Date: 2026-12-30 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-010-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### DEVIN-010-CI — GitHub Actions status
+- PR #8 `validate`: pending (run 52855335537) at time of check.
+- PR #24: workflow triggers on all `pull_request` events
+  (`.github/workflows/repo-validation.yml` `on: pull_request:`
+  with no branch filter); checks had not yet reported at commit
+  time — will appear as runs are scheduled post-incident.
+  Not claimed as passing.

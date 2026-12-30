@@ -101,3 +101,53 @@ recommendations:
   or publish versions; server-side enforcement.
 - **Consequences:** `ai-gateway` module; AI-safety test plan applies
   to any enablement PR.
+
+## M02-PLAN: Architecture decision package submitted (PROPOSED)
+
+- **Date:** 2026-12-30
+- **Status:** Pending Brian's review — NOT approved
+- **Context:** DEVIN-008 M02 planning produced 10 PROPOSED docs +
+  M02_DECISION_PACKAGE.md with open questions Q1–Q10.
+- **Decision needed:** approve/amend each proposal; answer Q1–Q10
+  (authn, scoping, signatory delegation, quorum, retention,
+  perf targets, platform, encryption, CSV exclusion, CI checks);
+  then authorize M02 implementation separately.
+
+## M02-Q: Q1–Q10 directional decisions approved (DEVIN-009)
+
+- **Date:** 2026-12-30
+- **Status:** Directional approvals recorded; numeric/policy
+  sub-decisions remain OPEN
+- **Context:** Brian reviewed the DEVIN-008 decision package via
+  Copilot and approved meanings for all ten questions.
+- **Decision:** OIDC-primary authn w/ dev-only local accounts;
+  org/project/RACI scoping; explicit time-limited signatory
+  delegation; configurable quorum + mandatory owner acceptance
+  (numeric default open); configurable retention classes (durations
+  open); provisional perf targets (numbers open); Docker dev +
+  deployment-neutral (platform open); encryption in transit+at rest
+  w/ managed keys; CSV excluded; progressive CI by milestone.
+- **Evidence:** docs/architecture/M02_DECISION_CROSSWALK.md;
+  updated AUTHZ_MODEL, DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
+  AUDIT_RETENTION, SECURITY_SCALABILITY, SPREADSHEET_SPEC,
+  TESTING_ARCHITECTURE, M02_DECISION_PACKAGE, M02_PLANNING_LEDGER.
+- **Branch note:** M02 planning moved to `m02/architecture-planning`;
+  M02 commit reverted from PR #8 (27daf1f) to keep the M01 baseline
+  PR clean.
+
+## M02-D: D1–D5 architecture corrections approved (DEVIN-010)
+
+- **Date:** 2026-12-30
+- **Status:** Approved directions recorded; numeric/policy
+  sub-decisions remain OPEN
+- **Decision:** D1 version-scoped single-Accountable (normalized
+  version tables + atomic publish); D2 mandatory incoming-owner
+  acceptance + configurable quorum + exact-revision signature
+  binding (numeric default open); D3 delegation capped at 90 days
+  default with authorized audited renewal; D4 provider-neutral
+  OIDC/SSO + provider-neutral managed encryption keys, dev-only
+  local accounts; D5 independently approved deletion, append-only
+  audit, integrity verification (hash-chain vs manifest open).
+- **Evidence:** DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
+  AUTHZ_MODEL, AUDIT_RETENTION, SECURITY_SCALABILITY,
+  M02_DECISION_CROSSWALK §D1–D5, M02_PLANNING_LEDGER.

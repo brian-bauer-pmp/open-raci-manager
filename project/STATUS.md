@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-007)
-**Current milestone:** M01 — Repository Governance
-**Current phase:** Merge checkpoint — Brian's decisions recorded; awaiting PR #8 merge + CI green + explicit M01 closure
+**Last updated:** 2026-12-30 (DEVIN-010)
+**Current milestone:** M02 — Architecture and Data Model (PLANNING)
+**Current phase:** Q1–Q10 + D1–D5 approved directions recorded; planning docs updated; PR #8 still unmerged (validate pending); M02 work on `m02/architecture-planning` / PR #24; awaiting Brian's remaining sub-decisions (perf numbers, quorum, retention, vendors) + implementation authorization
 
 ## Summary
 
@@ -42,7 +42,25 @@
   approved (effective on PR #8 merge); ADR-005 direction approved;
   ADR-006 confirmed (odfpy/Apache-2.0); N/A dispositions for
   criteria 4–6 accepted. Issues #2/#9 closed; issue #1 updated.
-  Awaiting PR #8 merge + CI green + explicit M01 closure.
+  Brian declared M01 closed; **PR #8 remains unmerged** (validate
+  check queued — Actions incident); issue #1 closed by Brian.
+- DEVIN-008 (M02 planning only): 10 architecture docs drafted —
+  MODULES, DATA_MODEL_M02, AUTHZ_MODEL, OWNERSHIP_STATE_MACHINE,
+  SPREADSHEET_SPEC (resolves #4 spec-level, moved to M02),
+  API_CONTRACTS, AUDIT_RETENTION, SECURITY_SCALABILITY,
+  TESTING_ARCHITECTURE, M02_DECISION_PACKAGE + planning ledger.
+  All PROPOSED; Q1–Q10 open decisions for Brian; issue #4 → M02,
+  #16 linked. No implementation started.
+- DEVIN-009: Brian's Q1–Q10 directional approvals recorded
+  (M02_DECISION_CROSSWALK.md); AUTHZ_MODEL, DATA_MODEL_M02,
+  OWNERSHIP_STATE_MACHINE (owner-acceptance mandatory), AUDIT_
+  RETENTION, SECURITY_SCALABILITY, SPREADSHEET_SPEC, TESTING_
+  ARCHITECTURE, decision package + ledger updated. DB-integrity
+  review + NA-01…14 negative authz tests documented. M02 work
+  isolated on `m02/architecture-planning`; PR #8 restored to
+  M01-only content via revert 27daf1f. Remaining approvals:
+  retention durations, perf numbers, quorum default, platform,
+  IdP/KMS — see decision package §12.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 
