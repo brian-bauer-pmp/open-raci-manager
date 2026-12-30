@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-002)
+**Last updated:** 2026-12-30 (DEVIN-004)
 **Current milestone:** M01 — Repository Governance
-**Current phase:** Governance corrections on PR #8; awaiting Brian's review
+**Current phase:** M01 closure prep on PR #8; issue #7 closed; #1 in Brian Review; CI blocked by GitHub Actions incident
 
 ## Summary
 

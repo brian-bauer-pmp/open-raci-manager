@@ -38,6 +38,15 @@ remains DRAFT until Brian approves it (issue #1).
 | PR-14 | Persona-linked acceptance testing | DEVIN-002 preamble |
 | PR-15 | Scalable modular architecture | DEVIN-002 preamble |
 | PR-16 | AI readiness with AI disabled by default | DEVIN-002 preamble |
+| PR-17 | XLSX **and ODS import and export** | DEVIN-004 preamble |
+| PR-18 | Downloadable RACI-specific templates | DEVIN-004 preamble |
+| PR-19 | Line-by-line reconciliation | DEVIN-004 preamble |
+| PR-20 | Concurrent-change detection | DEVIN-004 preamble |
+| PR-21 | Timestamped ownership-transfer sign-offs | DEVIN-004 preamble |
+| PR-22 | Independently authorized administrative reassignment | DEVIN-004 preamble |
+| PR-23 | Configurable colors, themes, and font sizes | DEVIN-004 preamble |
+| PR-24 | Application roles separate from signatory authority | DEVIN-004 preamble |
+| PR-25 | Human approval required for AI recommendations | DEVIN-004 preamble |
 
 ## Functional requirements (draft)
 
@@ -61,26 +70,37 @@ remains DRAFT until Brian approves it (issue #1).
 ### FR-03: Spreadsheet import and reconciliation
 
 - FR-03.1: Import RACI data from spreadsheets in **XLSX and ODS**
-  formats (PR-04); CSV support TBD.
-- FR-03.2: Every import records a **timestamp** (PR-05) and the
+  formats (PR-04/PR-17); CSV support TBD.
+- FR-03.2: **Export** RACI data to XLSX and ODS (PR-17).
+- FR-03.3: Provide **downloadable RACI-specific templates** for
+  import (PR-18).
+- FR-03.4: Every import records a **timestamp** (PR-05) and the
   **uploader identity** (PR-06).
-- FR-03.3: Produce suggested matches between imported rows and
+- FR-03.5: Produce suggested matches between imported rows and
   existing records.
-- FR-03.4: Require human confirmation of every suggested match
+- FR-03.6: Require human confirmation of every suggested match
   (PR-03); no auto-apply.
-- FR-03.5: Support reconciliation of discrepancies.
+- FR-03.7: Support **line-by-line reconciliation** of imported data
+  against existing records (PR-19).
+- FR-03.8: Detect **concurrent changes** during import/reconciliation
+  and surface conflicts (PR-20).
 
 ### FR-04: Ownership transfer
 
 - FR-04.1: Support ownership transfer workflows.
 - FR-04.2: Require sign-off recorded before a transfer is effective
-  (PR-08).
+  (PR-08); sign-offs are **timestamped** (PR-21).
 - FR-04.3: Support **secondary signatories** on transfers (PR-09);
   quorum rules TBD.
 - FR-04.4: Support **controlled administrative reassignment** of
   ownership outside the standard transfer flow, with audit
   recording (PR-10); authorization rules TBD.
-- FR-04.5: AI may never approve ownership changes.
+- FR-04.5: Administrative reassignment requires **independent
+  authorization** separate from the initiating actor (PR-22).
+- FR-04.6: Application **roles are separate from signatory
+  authority** — holding a role does not confer sign-off rights;
+  signatory authority is granted explicitly (PR-24).
+- FR-04.7: AI may never approve ownership changes.
 
 ### FR-05: Audit
 
@@ -107,7 +127,9 @@ remains DRAFT until Brian approves it (issue #1).
   (PR-15).
 - NFR-03: Documented and versioned API contracts.
 - NFR-04: Consistent terminology per `docs/governance/GLOSSARY.md`.
-- NFR-05: HTML interface supports **configurable themes and font
-  sizes** (PR-13).
+- NFR-05: HTML interface supports **configurable colors, themes,
+  and font sizes** (PR-13/PR-23).
 - NFR-06: Permanent change tracking / audit history (PR-01, PR-02)
   — detail TBD.
+- NFR-07: Concurrent-change detection on shared records (PR-20) —
+  mechanism TBD (e.g., optimistic concurrency/version checks).

@@ -3,6 +3,7 @@
 > **STATUS: DRAFT** — based on draft requirements pending approval.
 > Updated DEVIN-002: PR-01…PR-16 preserved product requirements
 > from the approved preamble are now mapped.
+> Updated DEVIN-004: PR-17…PR-25 added from the DEVIN-004 preamble.
 
 Traceability links requirements → modules → tests. Update this
 matrix whenever requirements, architecture, or tests change.
@@ -29,6 +30,15 @@ matrix whenever requirements, architecture, or tests change.
 | PR-14 | Persona-linked acceptance testing | testing | UAT | UAT-04, TEST_CASES.md |
 | PR-15 | Scalable modular architecture | all | architecture review | ADR-002 |
 | PR-16 | AI readiness, disabled by default | ai-gateway | T1, T2 + AI-safety | AI-01…07 |
+| PR-17 | XLSX and ODS import **and export** | import | T2, T3 | IMP-01/02 (extend: EXP-*) |
+| PR-18 | Downloadable RACI-specific templates | import, frontend | T2, T3 | IMP-* (add TPL-*) |
+| PR-19 | Line-by-line reconciliation | matching | T2, T3 | MAT-03 (extend: RECON-*) |
+| PR-20 | Concurrent-change detection | raci-core, api | T2 + data-integrity | add CC-* tests |
+| PR-21 | Timestamped transfer sign-offs | ownership, audit | T2 | OWN-02/03 (assert timestamp) |
+| PR-22 | Independently authorized admin reassignment | ownership, authz | T2 + security | AUTH-* (add ADMIN-REASSIGN-*) |
+| PR-23 | Configurable colors/themes/font sizes | frontend | T1, E2E | THM-* (to add) |
+| PR-24 | Roles separate from signatory authority | authz, ownership | T2 + security | PERMISSIONS.md + AUTH-* |
+| PR-25 | Human approval for AI recommendations | ai-gateway | T2 + AI-safety | AI-02/05/06 |
 
 ### Draft functional/non-functional requirements
 
@@ -36,17 +46,18 @@ matrix whenever requirements, architecture, or tests change.
 |--------|----------------------|--------|-----------------|-----------------|
 | FR-01 | RACI matrix management (incl. FR-01.4 lock) | raci-core | T1, T2, T3 | RACI-01/02, LOCK-* |
 | FR-02 | Versioning & immutability | raci-core, audit | T1, T2, T3 + data-integrity | RACI-03/04/05 |
-| FR-03 | Spreadsheet import & reconciliation (XLSX/ODS, timestamp, uploader) | import, matching | T1, T2, T3 | IMP-01/02, MAT-01…03 |
-| FR-04 | Ownership transfer, secondary signatories, admin reassignment | ownership, audit | T1, T2, T3 + security | OWN-01…04, AUTH-* |
+| FR-03 | Spreadsheet import/export & reconciliation (XLSX/ODS, templates, timestamp, uploader, line-by-line, concurrent-change) | import, matching | T1, T2, T3 | IMP-01/02, MAT-01…03, EXP-*/TPL-*/RECON-*/CC-* (to add) |
+| FR-04 | Ownership transfer, sign-offs, secondary signatories, admin reassignment, role/signatory separation | ownership, audit, authz | T1, T2, T3 + security | OWN-01…04, AUTH-* |
 | FR-05 | Audit logging | audit | T1, T2 + data-integrity | AUD-01/02 |
 | FR-06 | Server-side authorization | authz | T1, T2, T3 + security | AUTH-01…07 |
-| FR-07 | AI readiness (disabled by default) | ai-gateway | T1, T2 + AI-safety | AI-01…07 |
+| FR-07 | AI readiness (disabled by default, human approval) | ai-gateway | T1, T2 + AI-safety | AI-01…07 |
 | NFR-01 | WCAG 2.2 AA accessibility | frontend | E2E accessibility | A11Y-01…03 |
 | NFR-02 | Modular monolith | all | architecture review | ADR-002 |
 | NFR-03 | API contracts & versioning | api | T2 contract tests | TBD |
 | NFR-04 | Terminology consistency | docs | D2/D3 | validate_docs.py |
-| NFR-05 | Themes & font sizes | frontend | T1, E2E | THM-* (to add) |
+| NFR-05 | Colors, themes & font sizes | frontend | T1, E2E | THM-* (to add) |
 | NFR-06 | Change tracking | audit | T2 + data-integrity | AUD-01/02 |
+| NFR-07 | Concurrent-change detection | raci-core, api | T2 + data-integrity | CC-* (to add) |
 
 ## Persona → permission → test traceability
 

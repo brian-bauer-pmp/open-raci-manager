@@ -77,3 +77,50 @@
 - Evidence: https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52839267675
 - Note: required status check `validate` cannot go green until the
   runner picks up the job; this is a GitHub-side queue delay.
+
+### DEVIN-004-D1 — repository structure & governance
+- Date: 2026-12-30 (post-DEVIN-002, same branch)
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D1
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS** — "VALIDATION PASSED: structure, links, and
+  governance checks OK"
+
+### DEVIN-004-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D2
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS** — "D2 VALIDATION PASSED"
+
+### DEVIN-004-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D3
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** — "D3 VALIDATION PASSED"
+
+### DEVIN-004-D3-NEG — negative test (validator detection)
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Purpose: prove D3 detects deliberately invalid references
+- Method: appended `AUTH-99` (nonexistent test ID) to
+  TRACEABILITY.md, ran D3, then reverted via `git checkout`.
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **DETECTED — exit 1** with
+  "D3: test ID AUTH-99 referenced in TRACEABILITY.md not found in
+  testing docs". After revert: D3 PASS.
+- Evidence: this entry; no permanent file changes retained.
+
+### DEVIN-004-CI — GitHub Actions incident diagnosis
+- Date: 2026-12-30T21:1xZ
+- Workflow: `Repository Validation` / job `validate`
+- Runs inspected: 52837863305, 52839267675, 52840182868
+- Status: all **queued**; no steps executed, none failed/skipped.
+- GitHub status: https://www.githubstatus.com reports Actions
+  component `degraded_performance` (updated 2026-12-30T20:05:27Z).
+- Actions permissions: enabled=true, allowed_actions=all.
+- Decision: incident is GitHub-side; per DEVIN-004 Task 1, working
+  validation code was NOT modified, required checks NOT disabled,
+  no bypass attempted, no rerun requested. CI-dependent acceptance
+  item remains OPEN.

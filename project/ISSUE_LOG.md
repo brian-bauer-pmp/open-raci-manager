@@ -17,5 +17,5 @@ GitHub Issues.
 | BL-04 | Finalize permission matrix | M02 | High | #3 |
 | BL-05 | Define performance targets | M07 | Medium | #5 |
 | BL-06 | Assign SME participants for UAT | M07 | Medium | #6 |
-| BL-07 | Configure/enforce branch protection | M01 | High | #7 — Done (verified via API) |
+| BL-07 | Configure/enforce branch protection | M01 | High | #7 — CLOSED 2026-12-30 (API-verified) |
 | BL-08 | GitHub Project board | M01 | High | Done — Project #4 created, issues #1–#7 added with workflow statuses |

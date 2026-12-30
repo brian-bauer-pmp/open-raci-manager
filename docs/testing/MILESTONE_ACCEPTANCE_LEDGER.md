@@ -12,45 +12,66 @@ including Brian's approval.
 - **Milestone:** M01 — Repository Governance (GitHub milestone #1)
 - **Status:** IN PROGRESS — NOT COMPLETE (Brian approval pending)
 - **Related PR:** #8 (`setup/initial-governance`)
-- **Last updated:** 2026-12-30
+- **Last updated:** 2026-12-30 (DEVIN-004)
 
 ### Requirement IDs
 
-DEVIN-001 setup scope + DEVIN-002 corrections. Draft requirement
-baseline in `docs/requirements/REQUIREMENTS.md` remains DRAFT
-pending Brian's approval (issue #1). Product requirements to
-preserve are now enumerated in REQUIREMENTS.md §"Approved product
-requirements (to preserve)" sourced from the DEVIN-002 preamble.
+DEVIN-001 setup scope + DEVIN-002/DEVIN-004 corrections. Draft
+requirement baseline in `docs/requirements/REQUIREMENTS.md` remains
+DRAFT pending Brian's approval (issue #1, status: Brian Review).
+Preserved product requirements PR-01…PR-26 are sourced from the
+approved DEVIN-002 and DEVIN-004 preambles.
+
+### Eleven-criteria evaluation (DEVIN-004 Task 4)
+
+| # | Criterion | Status | Evidence | Req | Test | GitHub ref | Blocker | Approval needed |
+|---|-----------|--------|----------|-----|------|------------|---------|-----------------|
+| 1 | Deliverables completed | PARTIAL | All M01 docs/scripts created on PR #8 | — | D1 | PR #8 | PR not merged | Brian merge |
+| 2 | Requirements linked | PARTIAL | TRACEABILITY.md maps PR/FR/NFR→modules→tests | PR-01…26 | D3 | PR #8, issue #1 | Baseline DRAFT | Brian approve #1 |
+| 3 | Three test categories | PARTIAL | D1/D2/D3 PASS locally; CI `validate` PENDING (Actions degraded_performance incident) | — | D1/D2/D3 | runs 52837863305, 52839267675, 52840182868 | GitHub Actions incident | CI green + Brian |
+| 4 | Security/accessibility tests | PARTIAL | Negative authz test cases defined (AUTH-*); D3 negative test executed (AUTH-99 detected); no app code yet so app-level sec/a11y N/A pending Brian N/A acceptance | PR-11, PR-14 | AUTH-*, D3-neg | TEST_EVIDENCE.md | App tests deferred to M04+ | Brian N/A ruling |
+| 5 | Persona-linked testing | PARTIAL | U01–U04 mapped in PERMISSIONS/TRACEABILITY; persona tests are app-level (M04+) | PR-14 | UAT-04 | TEST_CASES.md | No application yet | Brian N/A ruling |
+| 6 | Manual UAT | PENDING | UAT_PLAN.md exists; no M01-applicable UAT scenarios executed | — | UAT-* | UAT_PLAN.md | N/A ruling needed for docs milestone | Brian |
+| 7 | Critical defects resolved | PASS | No defects recorded | — | — | ISSUE_LOG.md | None | — |
+| 8 | Risk/decision logs updated | PASS | R-03 downgraded, R-08 resolved; ADR-001 verified; DEVIN-004 updates committed | — | — | PR #8 | None | — |
+| 9 | Roadmap & Project updated | PASS | Project #4 live; issues #1–#7 synced; #7 closed Done; #1 → Brian Review | — | — | Project #4 | None | — |
+| 10 | Post-execution report | PASS | DEVIN-002 report delivered; DEVIN-004 report produced with this update | — | — | PR #8 / session | None | — |
+| 11 | Brian's approval | PENDING | Not yet given | — | — | PR #8 review | Awaiting Brian | **Brian** |
 
 ### Test IDs and results
 
 | Category | Test | Command | Result | Evidence |
 |----------|------|---------|--------|----------|
-| D1 | Structure & governance validation | `python scripts/validate_repo.py` | PASS (local) | TEST_EVIDENCE.md DEVIN-002 section |
-| D2 | Markdown & link validation | `python scripts/validate_docs.py --category D2` | see TEST_EVIDENCE.md | TEST_EVIDENCE.md |
-| D3 | Requirements/personas/traceability consistency | `python scripts/validate_docs.py --category D3` | see TEST_EVIDENCE.md | TEST_EVIDENCE.md |
-| CI | `Repository Validation / validate` | GitHub Actions run 52839267675 | PENDING (queued) | actions run link |
+| D1 | Structure & governance validation | `python scripts/validate_repo.py` | PASS (local, 2026-12-30T21:1xZ) | TEST_EVIDENCE.md DEVIN-004 |
+| D2 | Markdown & link validation | `python scripts/validate_docs.py --category D2` | PASS | TEST_EVIDENCE.md |
+| D3 | Requirements/personas/traceability consistency | `python scripts/validate_docs.py --category D3` | PASS | TEST_EVIDENCE.md |
+| D3-neg | Negative test: invalid ref `AUTH-99` injected into TRACEABILITY.md | `python scripts/validate_docs.py --category D3` | **DETECTED — exit 1**, reverted, re-PASS | TEST_EVIDENCE.md |
+| CI | `Repository Validation / validate` | GitHub Actions | **PENDING — queued**; GitHub Actions `degraded_performance` incident (githubstatus.com, updated 2026-12-30T20:05Z) | actions runs |
 
 ### Evidence links
 
 - PR #8: https://github.com/brian-bauer-pmp/open-raci-manager/pull/8
-- CI run: https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52839267675
-- Milestones: GitHub milestones 1–7
-- Issues: #1–#7
+- CI runs: 52837863305, 52839267675, 52840182868 (all queued)
+- GitHub status: https://www.githubstatus.com (Actions degraded_performance)
+- Project #4: https://github.com/users/brian-bauer-pmp/projects/4
+- Issues: #1 (Brian Review), #2–#6 open, #7 closed
 
 ### Open defects
 
-None recorded.
+None.
 
 ### Open risks
 
-- R-01: approved requirements baseline still pending (issue #1).
-- R-03: GitHub Actions runner queue delay — required check `validate`
-  pending on PR #8.
-- R-08 (new): GitHub Project board not yet created — permissions
-  under verification; see ISSUE_LOG BL-08.
+- R-01: requirements baseline approval pending (issue #1).
+- R-02: technology stack undecided (issue #2) — blocks M02+.
+- R-06: spreadsheet formats partially resolved — XLSX/ODS now
+  required (PR-04/PR-17); template specs still needed.
+- R-07: immutable-history vs retention conflict — unresolved.
+- R-09 (new): GitHub Actions degraded_performance incident delaying
+  required `validate` check on PR #8.
 
 ### Brian approval status
 
 **PENDING.** M01 must not be closed until Brian approves via PR
-#8 review or issue comment.
+#8 review or issue comment, and explicitly rules on N/A items
+(6, and app-level portions of 4–5).
