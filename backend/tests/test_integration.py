@@ -213,6 +213,16 @@ def test_forged_role_claims_ignored(client, seed):
     assert r.status_code == 403
 
 
+def test_app_role_cannot_bypass_immutability(client, db):
+    """Normal application credentials (raci_app) must NOT be able
+    to disable triggers — proves cleanup bypass is owner-only."""
+    from sqlalchemy import text as sql_text
+    with pytest.raises(DBAPIError):
+        db.execute(sql_text(
+            "SET session_replication_role = 'replica'"))
+    db.rollback()
+
+
 def test_expired_signatory_grant_denied(client, db, seed):
     from datetime import datetime, timedelta, timezone
     from app.models.tables import SignatoryGrant

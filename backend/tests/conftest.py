@@ -23,12 +23,21 @@ OWNER_DB_URL = os.environ.get(
     "postgresql+psycopg://raci_owner:dev-only-not-a-secret@localhost:5432/raci_dev")
 
 
+DISPOSABLE_MARKER_ENV = "RACI_DISPOSABLE_TEST_DB"
+
+
 def _assert_disposable_owner_db(url: str) -> None:
-    """Guard for trigger-bypassing test cleanup: only ever allowed
-    against a LOCAL disposable dev/test database. Refuses remote
-    hosts and non-dev/test database names so the owner credential +
+    """Guard for trigger-bypassing test cleanup. Requires ALL of:
+      1. explicit opt-in env marker RACI_DISPOSABLE_TEST_DB=1,
+      2. owner DB host is local (localhost/127.0.0.1/::1),
+      3. database name contains 'test' or 'dev'.
+    Refuses everything else so the owner credential +
     session_replication_role bypass can never touch a real DB."""
     from sqlalchemy.engine import make_url
+    if os.environ.get(DISPOSABLE_MARKER_ENV) != "1":
+        raise RuntimeError(
+            f"test cleanup refused: set {DISPOSABLE_MARKER_ENV}=1 "
+            "to confirm a disposable test database")
     u = make_url(url)
     host = u.host or ""
     dbname = u.database or ""

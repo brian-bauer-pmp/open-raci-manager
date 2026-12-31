@@ -70,7 +70,7 @@
   one-Accountable enforced at draft + published-version indexes),
   minimal RACI API with scope-filtered visibility, dev-only
   identity refused outside development, React+TS+Vite frontend
-  scaffold (build verified via node:20-alpine), 20 pytest tests
+  scaffold (build verified via node:20-alpine), 26 pytest tests
   all passing against Docker Postgres. P12 addendum applied:
   SME roster now 21 (P01–P12, V01–V05); UI quality gates defined
   for M02/M04/M07; R-16 opened.

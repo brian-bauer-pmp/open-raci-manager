@@ -390,3 +390,38 @@
   **REFUSED** by `_assert_disposable_owner_db` (RuntimeError
   before connect). Evidence: UI_QUALITY_CHECKLIST.md §test-cleanup
   review; risk R-17 MITIGATED.
+
+
+### DEVIN-012-FIX — final corrections (persona reconciliation + cleanup guard)
+- Date: 2026-12-31 (UTC)
+- Executor: Devin — branch `m02/foundation-cycle1`
+
+#### Persona table reconciliation
+- `UI_QUALITY_CHECKLIST.md` review table re-verified: exactly 21
+  data rows, one verdict each. Tally matches: PASS {V01}=1;
+  CONDITIONAL {U01,P01,P02,P03,P06,P07,P08,P09,P10,P11,P12,V02,
+  V03,V04,V05}=15; NOT YET TESTABLE {U02,U03,U04,P04,P05}=5;
+  FAIL=0. Explicit reconciliation note added to the doc.
+
+#### Strengthened cleanup guard
+- `_assert_disposable_owner_db` now requires ALL of:
+  `RACI_DISPOSABLE_TEST_DB=1` (exact) + local host + dev/test DB
+  name, checked before any connection.
+- New `tests/test_cleanup_guard.py` — 5 negative/positive unit
+  tests: no-marker refused, `"true"` refused, remote host refused,
+  non-disposable name refused, local+marker allowed.
+- New integration test `test_app_role_cannot_bypass_immutability`:
+  `raci_app` `SET session_replication_role` → DBAPIError (proves
+  normal app credentials cannot bypass immutability protections).
+
+#### Commands & results
+- `python -m pytest tests/test_cleanup_guard.py -q` → **5 passed**
+- `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q` →
+  **26 passed**
+- `RUN_DB_TESTS=1 pytest tests/test_integration.py::test_health -q`
+  (no marker) → **REFUSED** (RuntimeError before connect) ✓
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
+  `bad-persona` DETECTED (2 findings); control PASS.

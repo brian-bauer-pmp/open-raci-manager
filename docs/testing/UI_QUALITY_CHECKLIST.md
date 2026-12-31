@@ -83,24 +83,34 @@ test rows as `raci_owner` with `SET session_replication_role =
 'replica'` for that session only, because immutability triggers
 (correctly) block `raci_app` DELETEs.
 
-**Isolation evidence (executed 2026-12-31, UTC):**
+**Isolation evidence (executed 2026-12-31, UTC; strengthened same
+day per Brian's final corrections):**
+
+Guard = `backend/tests/conftest.py::_assert_disposable_owner_db`,
+required BEFORE any connection. All three conditions must hold:
+
+1. **Explicit marker:** env `RACI_DISPOSABLE_TEST_DB=1` (exact
+   string `"1"` — `"true"` refused; negative-tested).
+2. **Local host only:** localhost / 127.0.0.1 / ::1.
+3. **Disposable name:** database name contains `test` or `dev`.
 
 | Check | Result |
 |-------|--------|
-| `raci_app` attempts `SET session_replication_role='replica'` | **DENIED** — `ProgrammingError` (not superuser) |
+| `raci_app` attempts `SET session_replication_role='replica'` | **DENIED** — `ProgrammingError`; also enforced as automated test `test_app_role_cannot_bypass_immutability` (26-test suite) |
 | `raci_owner` same statement | Allowed — docker dev container superuser only |
 | Application code path | No app code issues this SET; only `tests/conftest.py` |
-| Production workflows | `session_replication_role` requires superuser; production `raci_app` credential cannot invoke it; migrations run as owner but contain no trigger-disabling statements |
-| Remote/non-disposable target | **Refused** — `_assert_disposable_owner_db()` raises unless owner URL host is localhost/127.0.0.1/::1 AND database name contains `test` or `dev`. Verified: `TEST_MIGRATION_DATABASE_URL=…@db.example.com/prod` → RuntimeError before any connection |
+| Production workflows | `session_replication_role` requires superuser; production `raci_app` credential cannot invoke it; migrations contain no trigger-disabling statements |
+| Missing marker | **REFUSED** — RuntimeError before connect (negative tests `test_refused_without_marker`, `test_marker_must_equal_1`) |
+| Remote host + marker | **REFUSED** — `test_refused_remote_host_even_with_marker` |
+| Non-disposable name + marker | **REFUSED** — `test_refused_non_disposable_name_even_with_marker` |
 | Immutability triggers | **Not weakened** — triggers and revokes unchanged |
 
 **Residual risk:** the bypass exists at all in the test harness —
-mitigated by (a) app-role denial proof, (b) local+disposable-name
-guard, (c) tests gated behind `RUN_DB_TESTS=1`, (d) owner URL
-separate env var. Recorded as R-17 (MITIGATED). Safer long-term
-alternative for M06+: per-test schema/database provisioning or
-fixture-level `DELETE` ordering with a documented owner-only
-teardown script — deferred, not required for Cycle 1.
+mitigated by (a) app-role denial proof + automated test, (b)
+triple guard (marker + local host + disposable name), (c) tests
+gated behind `RUN_DB_TESTS=1`, (d) owner URL separate env var.
+Recorded as R-17 (MITIGATED). Safer long-term alternative for
+M06+: per-test schema/database provisioning — deferred.
 
 ## M02 Cycle-1 simulated review — 21 personas
 
@@ -137,3 +147,11 @@ Cycle-1 foundation deliverables. Evidence refs: `frontend/`,
 FAIL 0. No blanket UI PASS claimed; all UI-01…17 items without
 executed evidence are marked NOT YET TESTABLE or CONDITIONAL with
 named milestones.
+
+**Reconciliation (verified 2026-12-31, UTC — DEVIN-012 final
+corrections):** the table contains exactly **21 data rows — one
+per persona, each with exactly one verdict** — and the tally
+matches: PASS = {V01}; CONDITIONAL = {U01, P01, P02, P03, P06,
+P07, P08, P09, P10, P11, P12, V02, V03, V04, V05} (15);
+NOT YET TESTABLE = {U02, U03, U04, P04, P05} (5); FAIL = {} (0).
+1 + 15 + 5 + 0 = 21. ✓

@@ -127,12 +127,13 @@ spreadsheet processing, GUI workflows, deployment, merges.
   (`src/styles/tokens.css`), typed API client, matrix list shell.
   Build verified via `node:20-alpine` container (tsc + vite build
   PASS); no Node toolchain on host.
-- `backend/tests/` — 20 tests: unit (auth/scope/grants/config) +
-  integration (API flows, single-A enforcement, publish
-  coexistence/supersession, atomic rollback, version immutability,
-  audit append-only, cross-tenant denial, forged-claim rejection,
-  expired grant, unauthenticated 401). **20/20 PASS** against
-  migrated Postgres (`RUN_DB_TESTS=1`).
+- `backend/tests/` — 26 tests: unit (auth/scope/grants/config +
+  cleanup-guard negatives) + integration (API flows, single-A
+  enforcement, publish coexistence/supersession, atomic rollback,
+  version immutability, audit append-only, cross-tenant denial,
+  forged-claim rejection, expired grant, unauthenticated 401,
+  app-role trigger-bypass denial). **26/26 PASS** against migrated
+  Postgres (`RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1`).
 
 ### P12 addendum applied
 
