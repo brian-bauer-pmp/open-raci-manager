@@ -38,7 +38,7 @@ NOT YET REVIEWED at activation; no retroactive PASS.
 | V03 | Senior Application Security Auditor (SME_PERSONAS) | CONDITIONAL | PASS | PASS | PASS | Negative test coverage; +11 negatives C4 |
 | V04 | Senior Accessibility/UX Auditor (SME_PERSONAS) | CONDITIONAL | CONDITIONAL | CONDITIONAL | CONDITIONAL | Accessibility verification owed M04 |
 | V05 | Senior Release Assurance Director (SME_PERSONAS) | CONDITIONAL | CONDITIONAL | CONDITIONAL | CONDITIONAL | Release readiness defined; metrics/thresholds OPEN (R-16); provisional SRE coverage pending X03 reassessment |
-| X02 | Privacy and Data Lifecycle Reviewer (SME_PERSONAS — activated DEVIN-017) | — | — | — | — | NOT YET REVIEWED at activation (2026-12-31); first review gate M03 (import PII); retention durations OPEN (R-07) |
+| X02 | Privacy and Data Lifecycle Reviewer (SME_PERSONAS — activated DEVIN-017) | — | — | — | — | **CONDITIONAL** — first verdict DEVIN-018 governance review (privacy packet delivered; durations OPEN R-07); next gate M03 |
 
 Tally check (Cycle 4): PASS 13 {U01, U02, U03, P01, P02, P03, P07,
 P09, P10, P11, V01, V02, V03} · CONDITIONAL 8 {U04, P04, P05, P06,
@@ -53,6 +53,7 @@ one verdict each — matches UI_QUALITY_CHECKLIST Cycle-4 matrix.
 | DEVIN-016 / 2026-12-31 | All 21 | Cycle-4 verdicts | Documentation review (not a product cycle — no column added) | AGILE_DOCUMENTATION_INVENTORY §21-persona doc review: 10 PASS / 11 CONDITIONAL / 0 FAIL | R-20 (LICENSE), R-21 (doc drift) added; deferred-gap issues filed | CONDITIONALs map to Brian decisions/deferred issues; re-review at M02 closure, M04, M07 | PENDING — awaiting Brian review of DEVIN-016 PR | docs/devin-016-prd-governance / DEVIN-016 PR |
 | DEVIN-016 / 2026-12-31 | Panel (all 21) | 21-persona panel | Panel unchanged — coverage gap analysis only | PERSONA_COVERAGE_GAP_ANALYSIS.md: X01/X04 MERGE, X03 DEFER, X02 ADD recommended (provisional, panel→22 if Brian approves) | Privacy/data-lifecycle gap identified (R-07 adjacent) | Await Brian's panel-expansion decision; historical verdicts untouched | PENDING — Brian alone approves expansion | docs/devin-016-prd-governance / DEVIN-016 PR |
 | DEVIN-017 / 2026-12-31 | Panel | 21 active | **22 active** — X02 activated; X01/X03/X04 archived | Brian's DEVIN-017 written decisions; PR #44 merge 0558c9d; PERSONA_COVERAGE_MATRIX v0.2 (xlsx+MD, parity-tested) | X02 owns privacy/data-lifecycle lane; R-07 remains OPEN | X02 first verdict gate M03; keep historical 21 verdicts immutable | APPROVED — Brian's DEVIN-017 post-merge handoff instructions | docs/devin-017-persona-m02-readiness / DEVIN-017 PR |
+| DEVIN-018 / 2026-12-31 | All 22 (governance review) | Cycle-4 verdicts | Governance-review verdicts (new dimension — product verdicts unchanged) | DEVIN-018_GOVERNANCE_REVIEW.md: 9 PASS / 13 CONDITIONAL / 0 FAIL; X02 first verdict CONDITIONAL | D-01..D-16 all trace to Brian decisions | CONDITIONALs await named Brian decisions; no blanket PASS | PENDING — awaiting Brian review of DEVIN-018 PR | docs/devin-018-m02-governance / DEVIN-018 PR |
 
 Rules: never silently overwrite prior verdicts; append
 cycle-specific decisions; link test evidence; do not invent SME

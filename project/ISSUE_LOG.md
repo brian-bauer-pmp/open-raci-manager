@@ -169,3 +169,14 @@ required.
   DEVIN_INSTRUCTIONS v1.1 preamble/post-report, M02 closure-
   readiness audit (CONDITIONAL GO). New tracking issue filed.
   No issues closed; M02 remains open.
+
+- **DEVIN-018 (2026-12-31):** M02 governance-resolution cycle on
+  `docs/devin-018-m02-governance` (baseline main @ 4edd29c, PR
+  #46 verified merged). Delivered: CI gating proposal (pytest
+  promotion, NOT applied), privacy/retention decision packet
+  (Option A recommended, durations OPEN), >90d signatory-grant
+  approver-roster packet (Option B recommended, fail-closed
+  preserved), DECISION_LEDGER (16 open decisions), retro
+  template + metric candidates (PROPOSED), M02 audit v0.2
+  (CONDITIONAL GO), 22-persona governance review (9P/13C/0F).
+  Docs-only. New tracking issue filed; no closures; M02 open.

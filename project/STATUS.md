@@ -175,3 +175,17 @@
   v1.1 permanent preamble + post-execution template, M02
   closure-readiness audit → CONDITIONAL GO (blockers = Brian
   decisions only). Docs-only. PR pending; M02 NOT closed.
+
+- DEVIN-017 FINAL: PR #46 MERGED by Brian (4edd29c,
+  2026-12-31T16:51:25Z). 22-persona panel + governance
+  baseline now on main.
+
+- DEVIN-018 (M02 governance resolution, authorized post-merge):
+  branch `docs/devin-018-m02-governance`. WP-A pytest CI audit
+  (12/12 green) + promotion proposal (not applied); WP-B privacy/
+  retention packet (Option A rec, durations OPEN); WP-C >90d
+  grant approver packet (Option B rec, fail-closed preserved);
+  WP-D decision ledger + retro template + metric candidates +
+  M02 audit v0.2 CONDITIONAL GO + 22-persona review (9P/13C).
+  All decisions remain Brian's (D-01..D-16). Docs-only. PR
+  pending; M02 NOT closed.
