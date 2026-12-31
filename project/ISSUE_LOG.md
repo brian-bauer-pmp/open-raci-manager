@@ -311,3 +311,10 @@ required.
   B-02; production imports impossible (no entrypoint). Threat
   model update linked to #37 (kept open). 22-persona review:
   10P/8C/4NYT/0F. PR pending; no closures.
+
+- **DEVIN-025 social-preview addendum (2026-12-31):** stage-accurate
+  preview asset created (M03a In Progress, 1280x640) under
+  docs/branding/social-preview/ with provenance README +
+  CURRENT_SOCIAL_PREVIEW.md pointer + recurring checklist gate in
+  MILESTONE_COMPLETION_POLICY. Status: PREPARED, NOT PUBLISHED —
+  Brian uploads via Settings → Social preview.

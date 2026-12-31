@@ -283,3 +283,7 @@
   from main @ 99b6d51. Spreadsheet foundation package + 21 tests
   + threat model + scope map. Docs+code, no schema/API.
   PR pending Brian review.
+
+- DEVIN-025 ADDENDUM: social preview asset prepared
+  (M03a-in-progress.png) — PREPARED NOT PUBLISHED; Brian uploads
+  via repo Settings. Checklist gate added to milestone policy.

@@ -143,3 +143,15 @@ to correct future milestones; (c) decision ledger entries for the
 next milestone enumerated with owners; (d) carryforward register
 updated; (e) no PROPOSED artifact silently treated as approved.
 This checklist is a readiness aid, not a new approval gate.
+
+## Social preview stage-change gate (DEVIN-025 standing addendum)
+
+At each approved milestone/stage transition (and whenever a
+published preview is inaccurate), the milestone checklist must
+include: confirmed stage vs GitHub/control log; new stage image
+generated + dimension/size checked; versioned asset + retained
+history + CURRENT_SOCIAL_PREVIEW.md pointer; persona
+accessibility/branding/truthfulness review; Brian approval +
+Settings upload (or explicit PREPARED NOT PUBLISHED); README/
+roadmap/Project #4 consistency; CONTROL_LOG entry. Cosmetic
+updates never block security fixes or routine PRs.
