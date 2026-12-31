@@ -94,16 +94,28 @@ workflow, or M06 approval workflow is built.
 
 ## Open decisions for Brian (discrete)
 
-| # | Decision | Options | Trade-offs | Devin rec | Deferral consequence |
+**Status update (Brian's DEVIN-024 final corrections,
+2026-12-31):** directions recorded — details remain open where
+marked. Nothing below authorizes implementation or dependency
+installation.
+
+| # | Decision | Options | Trade-offs | Status / direction | Deferral consequence |
 |---|---|---|---|---|---|
-| B-01 | Format scope | XLSX+ODS (rec) / +CSV / XLSX only | CSV cheap to add but spec surface grows | XLSX+ODS per spec | Blocks REQ-01..04 |
-| B-02 | ODS library | ezodf (current dep, check license/maintenance) / odfpy / pandas+odf | ezodf unmaintained risk; odfpy heavier | Evaluate evidence in WP2; recommend odfpy if ezodf stale | Blocks REQ-02/17 |
-| B-03 | File storage | local disk / object storage | platform undecided (D-07) | Local staging dir behind interface | Blocks REQ-23 impl |
-| B-04 | Match-suggestion depth in M03 | records-only (rec) / auto-suggest in M03 | workflow is M05 | Records + contract only | Keeps M03 lean |
-| B-05 | Retention of uploaded source files | per D-02/#51 (OPEN) | legal review pending | Block production imports until #51 | REQ-22 gate |
-| B-06 | Max file size/rows defaults | propose 10MB/50k rows (rec) / Brian sets | security vs usability | Propose defaults; Brian ratifies | REQ-21 |
+| B-01 | Format scope | XLSX+ODS / +CSV / XLSX only | CSV cheap to add but spec surface grows | **APPROVED DIRECTION — XLSX+ODS** import/export/template compatibility; specific versions + fidelity limits still need acceptance evidence | Blocks REQ-01..04 build |
+| B-02 | ODS library | ezodf / odfpy / pandas+odf | license ≠ maintenance; see ADR-006 | **CONDITIONAL DIRECTION — prefer odfpy** pending compatibility/security/license review + round-trip tests; NOT a dependency install approval | Blocks REQ-02/17 final selection |
+| B-03 | File storage | local staging / object storage | platform undecided (D-07) | **APPROVED DIRECTION — controlled temporary staging** w/ minimum-necessary access + cleanup; mechanism/policy details remain design/test decisions | Blocks REQ-23 impl details |
+| B-04 | Match-suggestion depth in M03 | records-only / auto-suggest | workflow is M05 | **APPROVED DIRECTION — records-only** ingestion/mapping interfaces; interactive reconciliation + user-confirmed match workflow stay M05; never auto-accept ambiguous matches | Keeps M03 lean; addresses P02 scope-split concern partially |
+| B-05 | Retention of uploaded source files | per D-02/#51 (OPEN) | legal review pending | **OPEN / BLOCKED FOR PRODUCTION** — fail closed for production imports; synthetic fixture-based design/tests may proceed | REQ-22 production gate |
+| B-06 | Max file size/rows defaults | 10MB/50k rows candidate | security vs usability | **PROPOSED ONLY** — candidate defaults NOT approved enforcement limits; feasibility + threat/resource testing required, Brian final approval before implementation | REQ-21/28 limits |
 
 ## Requirement counts
 
 29 requirements (REQ-01..29) across 8 areas · 0 approved ·
-29 proposed · test mappings to M03_TEST_MATRIX (TBD WP3).
+29 proposed · test mappings to M03_TEST_MATRIX.
+
+**Decision status (2026-12-31, Brian's final corrections):**
+B-01 APPROVED DIRECTION · B-02 CONDITIONAL DIRECTION (prefer
+odfpy) · B-03 APPROVED DIRECTION · B-04 APPROVED DIRECTION ·
+B-05 OPEN/BLOCKED FOR PRODUCTION · B-06 PROPOSED ONLY.
+Directions ≠ requirement approval — all 29 REQs remain PROPOSED
+pending M03 implementation authorization.

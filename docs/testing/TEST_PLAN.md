@@ -298,3 +298,17 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   complete scan, erased-approval scan — all clean).
 - **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
 - **Control IDs:** CTRL-045.
+
+## DEVIN-024 final-corrections record
+
+- **Scope:** license-evidence correction + B-01..B-06 decision
+  recording + persona decision-review + WP0 integrity check.
+- **Categories:** D1 (decision→ledger→requirements→packet
+  traceability, unique IDs), D2 (consistent statuses across docs;
+  correct license citations; inventory counts unchanged), D3
+  (REQ→test mapping intact; persona history append-only),
+  negatives (no GPL-only ezodf claim; no conditional dep marked
+  final; no invented retention; no 10MB/50k marked approved; no
+  M05 functionality marked M03-complete; no persona overwrite).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-046.

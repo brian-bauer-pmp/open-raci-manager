@@ -27,7 +27,10 @@
 
 - ~~Technology stack~~ — RESOLVED: ADR-005 approved direction
   (React+TS, FastAPI, PostgreSQL, Docker, pytest+Playwright,
-  openpyxl+ezodf); implemented in M02 foundation.
+  openpyxl+ODS library); ODS library per ADR-006 = odfpy under
+  Apache-2.0 election (ezodf evaluated and rejected on
+  maintenance grounds — MIT license, unmaintained since ~2015);
+  implemented in M02 foundation.
 - Spreadsheet formats to support (needed by M03).
 - Priority ordering within milestones.
 - Target release timeframe (for planning only).

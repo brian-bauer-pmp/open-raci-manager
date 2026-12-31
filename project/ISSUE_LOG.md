@@ -282,3 +282,11 @@ required.
   Review (only mutation); 3 cosmetic flags (closed #35/#43/#45
   status, #4 Ready vs Backlog, #40 no milestone) left unchanged
   per open-items-only rule. No closures, no milestone changes.
+
+- **DEVIN-024 final corrections (2026-12-31):** Brian recorded
+  M03 directions B-01..B-06 (D-17..D-22): XLSX+ODS scope,
+  conditional odfpy preference, temp-staging direction,
+  records-only matching, retention BLOCKED for production,
+  limits PROPOSED only. ezodf license corrected to MIT
+  (ADR-006); odfpy dual-license nuance preserved. No closures,
+  no new issues, no implementation.

@@ -409,3 +409,4 @@ Use Git history as authoritative version control. Increment document version in 
   (written DEVIN-019); WP2–WP4 IMPLEMENTED awaiting review.
 - **Commit SHA:** DEVIN-019 PR head.
 - **Final disposition:** APPROVED (WP1) / IMPLEMENTED (WP2–4).
+| CTRL-046 | DEVIN-024 final corrections: ezodf/odfpy license evidence corrected per ADR-006 + Brian sources; B-01..B-06 directions recorded (APPROVED×3, CONDITIONAL×1, OPEN/BLOCKED×1, PROPOSED×1); persona decision-review + P02 dissent preservation | IMPLEMENTED — awaiting Brian | Brian (final-corrections instruction) | Brian's written DEVIN-024 Final Corrections doc (2026-12-31) | M03_REQUIREMENTS, M03_ARCHITECTURE §6, DECISION_LEDGER D-17..D-22, M03_ACCEPTANCE_PACKET, TRACEABILITY, ROADMAP, DEVIN-024 review errata, DECISION_LOG GOV-M03-2 | DEVIN-024 PR #57 | 2026-12-31 | No dependency installed; no limits approved; M03 impl still unauthorized |

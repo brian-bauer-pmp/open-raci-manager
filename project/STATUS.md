@@ -265,3 +265,11 @@
   open items reconciled; carryforward register created; 3 cosmetic
   Project #4 flags reported to Brian (no mutations on closed
   items). M02 remains CLOSED. PR #57 → Brian Review.
+
+- DEVIN-024 FINAL CORRECTIONS: license evidence corrected
+  (ezodf MIT/unmaintained per ADR-006; odfpy dual GPL-2.0+/
+  Apache-2.0, Apache-2.0 elected; openpyxl MIT); Brian's six M03
+  directions recorded — B-01/B-03/B-04 APPROVED DIRECTION,
+  B-02 CONDITIONAL (prefer odfpy), B-05 OPEN/BLOCKED FOR
+  PRODUCTION (#51), B-06 PROPOSED ONLY. WP0 reconciliation
+  intact (VC19/CF14/DP5). PR #57 updated; awaiting Brian merge.

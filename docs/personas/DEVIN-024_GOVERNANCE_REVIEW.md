@@ -80,3 +80,34 @@ dispositions). Issue-level consensus per addendum §"personas":
   evidence comment; no orphaned M02 requirement found.
 
 No new FAIL; no historical verdict altered; simulated ≠ UAT.
+
+## ERRATA + decision-specific review (Brian's DEVIN-024 final
+corrections, 2026-12-31)
+
+**Errata:** F2 above incorrectly characterized ezodf as
+"GPL-family." Corrected per Brian: ezodf is MIT (ADR-006;
+rejected on maintenance, not license); odfpy is dual-licensed
+GPL-2.0+/Apache-2.0 with Apache-2.0 elected; openpyxl MIT.
+Original text preserved above for history; verdicts unchanged.
+
+**P02 dissent preserved verbatim:** "P02's split suggestion is
+a genuine disagreement with single-cycle delivery — recorded,
+not resolved (Brian's call)." Brian's B-04 APPROVED DIRECTION
+(records-only M03 scope, workflow stays M05) **reduces** the
+scope-split pressure but does NOT retroactively change P02's
+verdict — the 29-REQ single-cycle question remains Brian's
+sequencing choice at M03 authorization.
+
+**Decision-specific persona review (applicable personas only):**
+
+| Decision | Applicable personas | Verdict | Reason / objection | Risk & mitigation | Test/AC ref |
+|---|---|---|---|---|---|
+| B-01 APPROVED DIRECTION (XLSX+ODS) | P05, P06, V02 | PASS | Format scope matches spec; versions/fidelity limits still need evidence | Mitigate via TPL/FIX/RT golden tests | TPL-01..06, RT-01..09 |
+| B-02 CONDITIONAL (prefer odfpy) | P07, P11, V03 | CONDITIONAL | License corrected; maintenance minimal; ODF 1.3 unsupported | Round-trip fixtures + security review before pin; no install yet | TPL-04..06, RT ODS cases, SEC corpus |
+| B-03 APPROVED DIRECTION (temp staging) | P07, V03, X02 | CONDITIONAL | Direction sound; cleanup guarantees + retention still open (#51) | Min-access + cleanup tests; fail-closed on retention | SEC-12..14, PRIV-01..04 |
+| B-04 APPROVED DIRECTION (records-only) | P05, P09, P02 | PASS (P02: dissent stands, reduced) | Auto-accept forbidden preserved; M05 boundary clean | Contract tests MAT-01..03 | MAT-01..03, VAL-09..12 |
+| B-05 OPEN/BLOCKED (retention) | X02, P07, V03 | CONDITIONAL | Correctly fail-closed; production imports gated on #51+legal | Synthetic fixtures only until durations set | PRIV-01..04 |
+| B-06 PROPOSED ONLY (10MB/50k) | P07, P10, V05 | CONDITIONAL | Candidates not limits; feasibility unproven | Threat/resource tests before Brian ratifies | SEC-09..11, PERF-01..04 |
+
+No CONDITIONAL upgraded to PASS without executed evidence;
+no unanimity claimed; simulated ≠ UAT.

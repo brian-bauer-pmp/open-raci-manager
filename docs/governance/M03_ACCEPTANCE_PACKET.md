@@ -36,14 +36,14 @@ the decisions in §4.
 
 ## 4. Decisions required from Brian (blocking M03 implementation)
 
-| # | Decision | Ledger | Devin rec |
+| # | Decision | Ledger | **Recorded status (Brian, 2026-12-31)** |
 |---|---|---|---|
-| B-01/D-17 | Format scope | XLSX+ODS (rec) / +CSV / XLSX-only | XLSX+ODS per spec |
-| B-02/D-18 | ODS library | ezodf / odfpy / pandas+odf | **odfpy** (Apache-2.0, maintained); ezodf GPL-family + stale — do not adopt |
-| B-03/D-19 | File storage | local staging dir behind interface (rec) | pending D-07 platform |
-| B-04/D-20 | Match depth in M03 | records+contract only (rec) | workflow stays M05 |
-| B-05/D-22 | Source-file retention | inherits D-02/#51 — OPEN | production imports gated |
-| B-06/D-21 | Resource defaults | 10MB / 50k rows proposed | Brian ratifies |
+| B-01/D-17 | Format scope | XLSX+ODS | **APPROVED DIRECTION** — versions/fidelity limits need acceptance evidence |
+| B-02/D-18 | ODS library | prefer odfpy | **CONDITIONAL DIRECTION** — pending compatibility/security/license review + tests; NOT install approval |
+| B-03/D-19 | File storage | controlled temp staging | **APPROVED DIRECTION** — min-access + cleanup; mechanism details open |
+| B-04/D-20 | Match depth | records-only | **APPROVED DIRECTION** — M05 keeps workflow; never auto-accept |
+| B-05/D-22 | Source-file retention | inherits D-02/#51 | **OPEN / BLOCKED FOR PRODUCTION** — fail closed; synthetic tests may proceed |
+| B-06/D-21 | Resource defaults | 10MB/50k rows | **PROPOSED ONLY** — candidates, not approved limits |
 
 Carried open decisions still relevant: #51 retention durations,
 #36 LICENSE, #37 threat-model timing, D-05 metrics, D-06
@@ -69,6 +69,11 @@ round-trip) is Brian's sequencing choice at authorization.
 **WP0 gate status:** M02 carryforward blockers affecting M03 are
 fully documented (B-01..B-06/D-17..D-22, #51 for REQ-22) —
 M03 implementation remains NOT authorized until Brian rules.
+
+**License correction (WP1):** earlier draft wrongly called ezodf
+"GPL-family" — corrected: ezodf is MIT (ADR-006; unmaintained
+~2015, rejected on maintenance); odfpy is dual GPL-2.0+/Apache-2.0
+with Apache-2.0 elected; openpyxl MIT. See M03_ARCHITECTURE §6.
 
 ## 7. Recommended next step
 

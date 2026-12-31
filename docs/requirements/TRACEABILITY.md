@@ -229,7 +229,7 @@ dropped.
 | Artifact | Requirement / decision link | Verification |
 |---|---|---|
 | docs/requirements/M03_REQUIREMENTS.md | M03 scope; B-01..B-06 → ledger D-17..D-21; #4/#16/#17 | 29 unique REQ IDs; all PROPOSED; test IDs ↔ M03_TEST_MATRIX |
-| docs/architecture/M03_ARCHITECTURE.md | M02 module map extension; REQ-08/13 invariants; REQ-20..24 security | Mermaid diagrams; ezodf risk → B-02/odfpy rec |
+| docs/architecture/M03_ARCHITECTURE.md | M02 module map extension; REQ-08/13 invariants; REQ-20..24 security | Mermaid diagrams; dependency assessment corrected per ADR-006 + Brian's final corrections (ezodf MIT/unmaintained; odfpy dual-license, Apache-2.0 elected) → B-02 CONDITIONAL |
 | docs/testing/M03_TEST_MATRIX.md | All 29 REQs → ~120 planned cases (D1/D2/D3); fixture plan | PLANNED vs EXECUTED separation; PRIV gated #51; PERF gated D-06 |
 | docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | GOV PRD FR-07; 22 personas | 8 PASS/14 CONDITIONAL/0 FAIL; historical verdicts preserved |
 | RISK_REGISTER R-22 | M03 risk umbrella | R-M03-01..18 mapped in requirements |

@@ -936,3 +936,16 @@ No code/schema changes; no M03 tests executed (planning only).
 | Count reconciliation | manual + script tally | 40 = 21 closed {18 M02 + #1 + #7 + #53} + 19 open; dispositions VC19/CF14/DP5 sum correctly |
 | Validators | validate_repo; D2; D3; parity | PASS ×4 |
 | Negative fixtures | orphan/unsupported-close/deferred-as-complete/erased-approval scans | none found |
+
+## DEVIN-024 final corrections — evidence (UTC 2026-12-31)
+
+| Check | Method | Result |
+|---|---|---|
+| ezodf license | ADR-006 + github.com/T0ha/ezodf LICENSE.txt | MIT (GPL text in `__init__.py` = unverified caveat, issue #34); unmaintained ~2015 |
+| odfpy license | eea/odfpy README "REDISTRIBUTION LICENSE" | Dual GPL-2.0+ OR Apache-2.0; Apache-2.0 elected (ADR-006) |
+| openpyxl license | krellixlabs/openpyxl LICENCE.rst | MIT |
+| Status consistency | grep audit across ledger/requirements/packet/architecture | B-01..B-06 statuses identical in all four docs |
+| WP0 integrity | reconciliation doc unchanged; counts rechecked | VC19/CF14/DP5 intact; 19 open items retained |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| Negative scans | "GPL-family" ezodf claim; "approved" on B-06; invented durations | all absent post-fix |
+| GitHub CI PR #57 | `gh pr checks 57` | validate + pytest (in report) |

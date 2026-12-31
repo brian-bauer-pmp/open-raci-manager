@@ -92,21 +92,36 @@ suggestion}` — machine-readable (REQ-25).
 - Audit: `import.uploaded/validated/failed/imported/cancelled`
   events with actor + job id.
 
-## 6. Dependency assessment (PROPOSED — evidence needed)
+## 6. Dependency assessment (CORRECTED per ADR-006 + Brian's
+DEVIN-024 final corrections)
 
-| Lib | Use | License | Maintenance evidence | Risk |
+Authoritative prior art: **ADR-006** already evaluated ODS
+libraries — ezodf is **MIT** (LICENSE.txt; residual caveat: GPL
+text reported in `__init__.py`, issue #34, unverified — moot
+unless reconsidered), **unmaintained since ~2015** (last release
+0.3.2) → rejected on maintenance grounds, not license. odfpy is
+**dual-licensed GPL-2.0-or-later OR Apache-2.0** (upstream
+README "REDISTRIBUTION LICENSE"); **Apache-2.0 elected** per
+ADR-006. openpyxl is MIT. License ≠ maintenance — both factors
+assessed separately.
+
+| Lib | Use | License (verified) | Maintenance evidence | Risk |
 |---|---|---|---|---|
 | openpyxl | XLSX read/write | MIT | Active (2.x releases) | low |
-| ezodf | ODS read | GPL-family — **license flag** | stale (~2015-era) | HIGH — recommend replace |
-| odfpy | ODS read/write | Apache-2.0 | maintained | preferred alternative |
+| ezodf 0.3.2 | ODS read | MIT (caveat: GPL text in `__init__.py` unverified, ezodf issue #34) | unmaintained since ~2015 | MEDIUM — rejected on maintenance, not license |
+| odfpy | ODS read/write | **GPL-2.0+ OR Apache-2.0 (dual)** — Apache-2.0 elected | low-but-alive; ODF 1.2 (not 1.3) | MEDIUM — round-trip tests required |
 | pandas | optional tabular | BSD | active | adds weight; optional |
 
-**Decision B-02 for Brian:** recommend `openpyxl` (XLSX) +
-`odfpy` (ODS) — both permissive licenses, maintained.
-ezodf appears in ROADMAP stack note but is absent from
-requirements.txt and carries license/maintenance risk;
-recommend NOT adopting it. **No license claim treated as
-approved — verification required before dependency pin.**
+Sources: github.com/T0ha/ezodf (LICENSE.txt),
+github.com/eea/odfpy README, github.com/krellixlabs/openpyxl
+LICENCE.rst; repo ADR-005/ADR-006.
+
+**Decision B-02/D-18 — Brian's CONDITIONAL DIRECTION (recorded
+2026-12-31):** prefer `odfpy` for ODS evaluation, conditional on
+documented XLSX/ODS compatibility, round-trip fixtures, supported
+Python environment, and security/legal/license review. **This is
+NOT approval to add/install any production dependency, and NOT a
+compatibility claim — no dependency tests have been executed.**
 
 ## 7. Diagrams (version-controlled, Mermaid)
 

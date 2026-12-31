@@ -323,3 +323,12 @@ no unsupported closures, no deferred-as-complete claims. Residual
 risk unchanged: open decisions (#51/#52/#36/#37, D-05/06/07,
 B-01..B-06) remain the only M03 gates. Cosmetic Project #4 status
 staleness on closed items flagged (BI-1) — no risk impact.
+
+### Note (DEVIN-024 final corrections)
+
+R-13 context reaffirmed: ezodf is MIT (not GPL) — rejected on
+maintenance; odfpy dual-licensed, Apache-2.0 elected. B-02
+remains CONDITIONAL pending compatibility/security/license
+review + round-trip tests; no dependency installed. B-05 keeps
+REQ-22 production imports fail-closed on #51. No new risks;
+all M03 risks remain PROPOSED/CONDITIONAL pending evidence.

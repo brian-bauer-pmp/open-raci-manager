@@ -467,3 +467,20 @@ recommendations:
   M03_ARCHITECTURE.md, docs/testing/M03_TEST_MATRIX.md,
   docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md; CONTROL_LOG
   CTRL-042..044.
+
+## GOV-M03-2 — Brian's M03 design directions recorded (2026-12-31)
+- **Decision:** Brian's "DEVIN-024 Final Corrections and M03
+  Decision Recording" authorizes recording six M03 directions:
+  B-01/D-17 APPROVED DIRECTION (XLSX+ODS); B-02/D-18 CONDITIONAL
+  DIRECTION (prefer odfpy — pending compatibility/security/
+  license review, NOT install approval); B-03/D-19 APPROVED
+  DIRECTION (controlled temporary staging, min-access+cleanup);
+  B-04/D-20 APPROVED DIRECTION (records-only M03; workflow M05;
+  never auto-accept); B-05/D-22 OPEN/BLOCKED FOR PRODUCTION
+  (retention → #51, fail closed; synthetic tests may proceed);
+  B-06/D-21 PROPOSED ONLY (10MB/50k candidates, not approved).
+  Also corrects ezodf license record (MIT per ADR-006; rejected
+  on maintenance) and odfpy dual-license nuance.
+- **Evidence:** Brian's written final-corrections instruction;
+  ADR-005/ADR-006; T0ha/ezodf, eea/odfpy, openpyxl upstream
+  license sources; PR #57.
