@@ -869,3 +869,20 @@ CLOSE recommendation only.
 | Issue #53 | `gh issue comment 53` | RESOLVED comment posted; closure recommended to Brian |
 
 D-04 gate satisfied. R-18 mitigation effective.
+
+## DEVIN-022 final verification & corrections (UTC 2026-12-31)
+
+| Check | Command | Result |
+|---|---|---|
+| Required contexts (Step A) | `gh api repos/brian-bauer-pmp/open-raci-manager/branches/main/protection --jq '.required_status_checks.contexts'` | **["validate","pytest"]** — independently VERIFIED (not Brian-confirmed-only) |
+| PR state | `gh pr view 55 --json state,headRefOid` | OPEN @ 5fe4c6d (pre-correction head) |
+| Disposition groups (Step B) | enumerate ratification-packets applied table | ACCEPT AS WRITTEN = {3,10,13,14,15} = 5; ACCEPT WITH CORRECTION = {11,12,18,19,23,42} = 6; DEFER = {20,4,16,17,21} = 5; **16 unique, 0 dupes** — doc table was already correct; errors were in report/STATUS/register/PR-body wording only |
+| #11 placement | packets table + DATA_MODEL.md header | ACCEPT WITH CORRECTION confirmed; SUPERSEDED annotation present |
+| Closure candidates (Step B.5) | enumerate CLOSE-recommendation rows | doc issues = {3,10,11,12,13,14,15,18,19,23,42} = **11 unique**; + #47 (separate, criteria met) = **12 total candidates**; wording corrected to "11 + #47" |
+| Deferred-not-implemented | headers of #20/#4/#16/#17/#21 artifacts | all carry DEFERRED + milestone gate; none marked complete |
+| Validators | validate_repo.py; D2; D3; parity | PASS ×4 |
+| Negative fixtures | duplicate-disposition scan; #11-in-wrong-group scan; 12-vs-11 wording scan; deferred-marked-complete scan | all DETECTED-and-corrected or confirmed absent post-fix |
+| GitHub CI PR #55 | `gh pr checks 55` | validate + pytest PASS on head |
+
+Environment: Windows, gh CLI authed as brian-bauer-pmp,
+repo brian-bauer-pmp/open-raci-manager. No code/schema changes.

@@ -224,7 +224,8 @@
 - DEVIN-022 (ratification implementation): branch
   `docs/devin-022-ratification-implementation`. Applied all
   dispositions to doc headers; CLOSE recommendations for
-  12 issues; packet v0.4 CONDITIONAL GO. Docs-only. PR pending.
+  11 doc issues (#3,#10–#15,#18,#19,#23,#42) + #47 separately
+  = 12 total candidates; packet v0.4 CONDITIONAL GO. Docs-only. PR pending.
   **UPDATE: D-04 VERIFIED APPLIED** — contexts=[validate,pytest]
   on main (Brian applied; #53 closure recommended).
 
