@@ -537,3 +537,48 @@ New/expanded tests in `test_ownership_db.py` (all PASS):
   dev/test name); 5 guard tests still PASS; `raci_app` bypass
   denial test still PASS. No trigger/privilege weakening —
   corrections are test+docs only; zero migration changes.
+
+### DEVIN-014-T — Cycle 3 backend suite (Docker Postgres 16)
+- Date: 2026-12-31 (UTC ~04:20–04:26)
+- Baseline: PR #28 verified MERGED (c67bddf); branch
+  `m02/foundation-cycle3`.
+- Migration: `alembic downgrade base` → `upgrade head` full chain
+  clean; head = `0003` (0003 up/down/up verified separately).
+- Command: `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`
+- Actual: **64 passed, 0 failed** (8.87s) — was 46; +16 admin API
+  tests + 2 OpenAPI contract tests.
+  - `test_admin_api.py` (16): global-U01 user directory, scoped
+    admin boundaries (project-scope grant allowed inside org;
+    global/out-of-coverage/parent-scope denied 403), role-grant
+    409/422/404 paths, forged-header denial, signatory grant
+    create/90-day-cap/>90d-422-BLOCKED/self-grant-403/dup-409
+    (incl. NULL-scope global), revoke/renew lifecycle + self-renew
+    403 + >90d renew 422 + audit events, direct-DB uniqueness
+    (NULLS NOT DISTINCT) + user_roles PK.
+  - `test_openapi_contract.py` (2): deterministic snapshot match +
+    surface properties (v1 prefix, pagination params,
+    expected_version).
+- Found+fixed during Cycle 3: audit `entity_id` NULL on user
+  create (uuid PK unflushed) — flush-before-audit pattern applied.
+
+### DEVIN-014-FE — frontend rebuild (token fix only)
+- tokens.css: added dark-scheme `prefers-contrast: more`
+  overrides (light values previously applied on dark bg).
+- `docker run node:20-alpine "npm ci && tsc --noEmit && vite build"`
+  → **PASS** (143.77 kB JS / 46.32 kB gzip).
+
+### DEVIN-014-D1/D2/D3 + negatives
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures (isolated temp trees, deleted): `bad-req`
+  (FR-99) DETECTED; `bad-test` (AUTH-99) DETECTED; `bad-persona`
+  (U09) DETECTED (2 findings); control on live tree PASS.
+
+### DEVIN-014-CI — non-required backend workflow
+- `.github/workflows/backend-tests.yml` added: postgres:16-alpine
+  service, owner migrations, `RUN_DB_TESTS=1
+  RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`. NON-REQUIRED — not in
+  branch protection per G9; result on PR #29: **PASS** — run 52901324636 (31s), all 64
+tests green in GitHub Actions on first execution. Remains
+NON-REQUIRED; `validate` is still the only required check.

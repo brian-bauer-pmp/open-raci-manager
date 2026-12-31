@@ -58,9 +58,17 @@ signatory_grants(         -- Q3: explicit, scoped, time-limited,
   revoked_at timestamptz NULL,
   revoked_by uuid NULL FK->users,
   revoke_reason text NULL,
+  -- IMPLEMENTED: UNIQUE NULLS NOT DISTINCT (migration 0003) —
+  -- global grants (scope_id NULL) are still unique per user+scope.
   UNIQUE (user_id, scope_type, scope_id)
 )
 ```
+
+> **Implementation note (Cycle 3):** `user_roles` PK is
+> `(user_id, role_code)` in the shipped schema — a user can hold a
+> given role at only ONE scope. Multi-scope same-role grants are a
+> documented M02 limitation; widening requires a schema change under
+> change control.
 
 ### RACI domain
 

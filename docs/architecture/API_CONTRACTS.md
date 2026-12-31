@@ -147,15 +147,41 @@ Implemented and verified (`backend/app/api/`, tests in
 | Publish | `POST /api/v1/matrices/{id}/publish` `{expected_version}` | Implemented (atomic, 409 stale) |
 | GET versions | `GET /matrices/{id}/versions`, `GET /versions/{vid}` | Implemented |
 | GET /audit/events | `GET /api/v1/audit/events` — U01 full, U02 summary (no actor id), filters + pagination | Implemented C2 |
+| GET /users, POST /users, GET/PATCH /users/{id} | `GET/POST /api/v1/users`, `GET/PATCH /api/v1/users/{id}` — global U01 only, paginated, audited | Implemented C3 |
+| POST /users/{id}/roles | `POST /api/v1/users/{id}/roles` — scoped U01 coverage required; no self-escalation beyond grantor coverage | Implemented C3 |
+| GET/POST /signatory-grants, POST .../revoke, .../renew | `GET/POST /api/v1/signatory-grants`, `POST /api/v1/signatory-grants/{id}/revoke|renew` — scoped U01, self-grant/self-renewal denied, 90-day cap, >90d extensions fail CLOSED (approver roster OPEN) | Implemented C3 |
 
-**Documented deviations (Cycle-3 alignment candidates):**
+**Cycle-3 additions:** all mutations emit `audit_events`
+(`user.create`, `user.update`, `user_role.grant`,
+`signatory_grant.create|revoke|renew`) with before/after refs.
+Errors use `ApiError` → `application/problem+json` (`Request failed`
+title; publish errors keep `Publish failed`).
+
+**OpenAPI contract test (T5):** `backend/tests/openapi.snapshot.json`
+is a deterministic (sort_keys) snapshot of `app.openapi()`;
+`test_openapi_contract.py` fails on ANY schema drift. Change
+control: intentional schema changes regenerate the snapshot in the
+same commit and are called out in the PR; breaking changes require
+`/api/v2/` per this document.
+
+**`/drafts` contract decision (T4 — RECOMMENDATION, pending Brian):**
 - Contract models drafts as first-class `/drafts/{did}` resources;
   implementation uses the matrix's live rows as the working draft
   (per DATA_MODEL_M02). Publish path is
   `/matrices/{id}/publish`, not `/drafts/{did}/publish`.
+- **Recommendation (DEVIN-014):** retain the matrix-scoped live
+  draft for M02 — it already provides identity (matrix id),
+  optimistic concurrency (`lock_version`/`expected_version`),
+  atomic publish and immutable versions, and matches
+  DATA_MODEL_M02. Defer first-class `/drafts/{did}` resources to
+  M04 planning, when UI workflow requirements (multiple concurrent
+  drafts, draft templates, transfer-scoped drafts) are known.
+  Non-breaking alignment only: no contract change made; if Brian
+  approves first-class drafts later, `/drafts` can be added as a
+  new resource without breaking existing paths.
 - `POST /matrices` contract allows U04 draft creation; currently
   U01 only (U04 draft-edit scope deferred).
-- Auth (`/auth/*`), users, transfers, imports/exports,
+- Auth (`/auth/*`), transfers, imports/exports,
   reconciliation, reports, preferences endpoints: **not yet
   implemented** (later cycles; entities exist for transfers since
   migration 0002).

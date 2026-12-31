@@ -5,6 +5,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.errors import ApiError
+from app.api.routes_admin import router as admin_router
 from app.api.routes_health import router as health_router
 from app.api.routes_raci import router as raci_router
 from app.config import settings
@@ -54,8 +56,14 @@ def create_app() -> FastAPI:
         return _problem(request, exc.status_code, "Publish failed",
                         exc.detail)
 
+    @app.exception_handler(ApiError)
+    async def api_exc_handler(request: Request, exc: ApiError):
+        return _problem(request, exc.status_code, "Request failed",
+                        exc.detail)
+
     app.include_router(health_router)
     app.include_router(raci_router)
+    app.include_router(admin_router)
     return app
 
 

@@ -102,3 +102,11 @@
   per-field guard freeze tests, supersession binding tests,
   reconciled 21-persona matrix 12P/9C); frontend a11y token
   foundations. Awaiting PR review.
+
+- DEVIN-014 (M02 Cycle 3, authorized by Brian): PR #28 verified
+  merged (c67bddf); branch `m02/foundation-cycle3`. User/role admin
+  APIs + signatory-grant admin APIs under scoped-U01 coverage;
+  migration 0003 closes duplicate-global-grant hole (NULLS NOT
+  DISTINCT); OpenAPI snapshot contract test; non-required backend
+  pytest CI (G9); /drafts decision recommended (defer to M04,
+  pending Brian). 62/64 tests pass. Awaiting PR review.

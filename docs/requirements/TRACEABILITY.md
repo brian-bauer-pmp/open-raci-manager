@@ -87,8 +87,19 @@ matrix whenever requirements, architecture, or tests change.
 | `backend/app/services/publish.py` | FR-02 versioning, PR-01/20 immutability+concurrency | Implemented + tested |
 | `backend/app/auth/` (principal/identity/permissions) | FR-06, PR-11/24, SIGN grant model | Implemented + tested |
 | `backend/app/api/routes_*.py` | API_CONTRACTS implemented subset | Implemented + tested |
-| `backend/tests/` (42 tests) | T1/T2 + authz negatives + DB integrity + concurrency | PASS (local, RUN_DB_TESTS) |
+| `backend/tests/` (64 tests) | T1/T2 + authz negatives + DB integrity + concurrency + admin APIs + OpenAPI snapshot | PASS (local, RUN_DB_TESTS) |
 | `frontend/` scaffold + tokens | NFR-05 themes/fonts foundation | Scaffold; UI tests NOT YET TESTABLE |
+
+## M02 implementation artifacts (DEVIN-014 — Cycle 3)
+
+| Artifact | Covers requirements | Status |
+|----------|--------------------|--------|
+| `backend/alembic/versions/0003_grant_uniqueness.py` | PR-24, D3/G8 — signatory-grant uniqueness incl. NULL (global) scope | Implemented + verified (up/down/up) |
+| `backend/app/api/routes_admin.py` | FR-06, PR-24, AUTHZ_MODEL manage-users/roles + signatory grants; scoped U01 coverage, self-grant/self-renewal denial, 90-day cap, fail-closed >90d | Implemented + tested (16 tests) |
+| `backend/app/auth/scope.py` | Q2 scope-ancestor resolution for admin coverage checks | Implemented + tested |
+| `backend/tests/openapi.snapshot.json` + `test_openapi_contract.py` | NFR-03, API_CONTRACTS §Contract testing — deterministic schema snapshot + drift gate | Implemented + PASS |
+| `.github/workflows/backend-tests.yml` | G9 non-required pytest CI (disposable PG, synthetic data) | Implemented — NON-REQUIRED per G9 |
+| `docs/architecture/API_CONTRACTS.md` §Implementation status | `/drafts` decision recommendation (defer first-class drafts to M04) | RECOMMENDATION — pending Brian |
 
 ## Persona → permission → test traceability
 

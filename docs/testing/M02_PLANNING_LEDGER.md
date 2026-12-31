@@ -187,3 +187,35 @@ transfer workflows, spreadsheet processing, GUI.
   M02-IMPL-3).
 - Frontend: reduced-motion/contrast/forced-colors token
   foundations; build PASS; UI checklist updated honestly.
+
+## DEVIN-014 — Implementation Cycle 3
+
+Authorized scope: user/role administration foundations, signatory
+grant administration foundations, /drafts contract decision,
+OpenAPI snapshot tests, authz/integrity test expansion,
+concurrency/migration safety, non-required CI proposal,
+frontend-token continuity, 21-persona review, tracking.
+NOT authorized: merges, M02 closure, M03–M07, deployment, transfer
+workflow, spreadsheet processing, GUI, AI, Cycle 4.
+
+### Delivered on `m02/foundation-cycle3` (baseline c67bddf)
+
+- `routes_admin.py` + `auth/scope.py`: users CRUD-lite (global U01),
+  role grants with ancestor-scope coverage (no escalation beyond
+  grantor coverage), signatory grants create/list/revoke/renew —
+  self-grant/self-renewal denied, 90-day cap, >90d fail-CLOSED.
+- Migration `0003_grant_uniqueness`: uq_signatory_grant NULLS NOT
+  DISTINCT — duplicate global grants now impossible (verified
+  up/down/up + direct-DB test).
+- `test_admin_api.py`: 16 tests — scoped/global admin boundaries,
+  escalation denial, self-grant/self-renewal, cap enforcement,
+  revoke/renew lifecycle, audit events, direct-DB uniqueness.
+- `test_openapi_contract.py` + `openapi.snapshot.json`: deterministic
+  schema snapshot drift gate + surface property assertions.
+- `.github/workflows/backend-tests.yml`: pytest vs disposable PG
+  service — NON-REQUIRED per G9 (not in branch protection).
+- API_CONTRACTS: Cycle-3 endpoints + /drafts RECOMMENDATION
+  (retain live-draft; defer first-class drafts to M04) — pending
+  Brian ratification. No breaking change made.
+- tokens.css: dark-scheme high-contrast override fix; build PASS.
+- Tests: 64/64 PASS (46 prior + 16 admin).

@@ -179,3 +179,23 @@ All denials on sensitive ops emit audit events (AUDIT_RETENTION.md).
 3. Grant-admin delegation rules beyond U01.
 4. ~~Encryption key management~~ — DECIDED direction (D4):
    provider-neutral managed keys; product open.
+
+## Implementation status (Cycle 3, DEVIN-014)
+
+- `GET/POST /api/v1/users`, `GET/PATCH /api/v1/users/{id}` —
+  global U01 only (user directory is a global resource).
+- `POST /api/v1/users/{id}/roles` — grantor's U01 must COVER the
+  target scope via ancestor resolution (`app/auth/scope.py`);
+  global targets require a global U01 grant, so scoped admins
+  cannot mint global authority. `user_roles` is single-scope per
+  (user, role) — documented limitation.
+- `GET/POST /api/v1/signatory-grants`,
+  `POST .../revoke`, `POST .../renew` — scoped U01 coverage;
+  self-grant and self-renewal denied; 90-day hard cap from
+  `granted_at`; renewals only inside the window; >90-day extensions
+  fail CLOSED (422) pending the independent-approver roster (OPEN).
+  Grant listing is coverage-filtered for scoped admins.
+- All mutations audited (`user.*`, `user_role.grant`,
+  `signatory_grant.*`). Denial auditing on these endpoints is not
+  yet implemented (sensitive-op denial audit currently covers
+  sign/publish/reassign paths — tracked as a gap).
