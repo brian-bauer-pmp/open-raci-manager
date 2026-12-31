@@ -194,3 +194,29 @@ required.
   (8 PASS/8 CONDITIONAL/1 BLOCKED-license/1 DEFERRED-closure).
   WP4: 22-persona review 9P/13C/0F. Docs-only; no closures;
   M02 remains open (deferred per Brian).
+
+- **DEVIN-020 (2026-12-31):** M02 final acceptance + all-issue
+  review on `docs/devin-020-m02-acceptance` (baseline main @
+  b25eae4, PR #49 verified merged). WP1: closure recommendations
+  for all 30 open issues — #35/#43/#45 CLOSE candidates,
+  #22/#47 SPLIT, 13 KEEP OPEN (DRAFT/PROPOSED doc ratification
+  backlog is the dominant M02 gate), 12 DEFER. Addendum:
+  ALL_ISSUE_ACCEPTANCE_REVIEW.md with per-issue applicable
+  persona verdicts; #35/#43/#45/#22 moved to Project #4
+  Brian Review (comments posted, NOT CLOSED). WP2: D-04
+  re-verified APPROVED-not-applied (404 persists). WP3:
+  M02_ACCEPTANCE_PACKET.md — retention duration options table
+  (values unapproved), approver-roster decision form, distinct
+  open decisions, CONDITIONAL GO. WP4: 22-persona review
+  9P/13C/0F. Docs-only; no closures.
+
+- **DEVIN-020 corrections (2026-12-31):** Brian's final-corrections
+  instruction applied on PR #50 branch. Corrected open-issue
+  count 30→**33** (verified `gh issue list`); #23 row added to
+  acceptance review (was missing); #42 explicitly classified
+  KEEP OPEN (D-10 pending); #22 recommendation SPLIT→CLOSE
+  (scope-limited — threat model is separate issue #37);
+  #47 remains SPLIT (deliverable merged; D-02/D-03/D-04 policy
+  specifics pending). Corrected tallies: CLOSE 4 (#22,#35,#43,
+  #45) / SPLIT 1 (#47) / KEEP OPEN 12 / DEFER 16 = 33.
+  No issue states changed; #35/#43/#45/#22 stay Brian Review.

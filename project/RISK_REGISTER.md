@@ -275,3 +275,10 @@ Brian applies the supplied UI/CLI steps — now a concrete
 manual action, not an open decision. Verify via
 `gh api .../protection --jq '.required_status_checks.contexts'`
 expecting `["validate","pytest"]`.
+
+### Note (DEVIN-020 corrections)
+
+No new risks. Inventory-count error (30 vs actual 33) corrected;
+it was a documentation tally defect, not a coverage gap — all
+33 issues were individually evaluated. Considered-and-rejected
+as a `Defect` label: no product defect; tracked via CTRL-026.

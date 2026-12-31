@@ -201,3 +201,19 @@
   unchanged), D-15 M02 closure DEFERRED. Delivered 30-issue
   coverage matrix, audit v0.3 (8P/8C/1B/1D), 22-persona review
   (9P/13C). Docs-only. PR pending; M02 open per Brian's deferral.
+
+- DEVIN-019 FINAL: PR #49 MERGED by Brian (b25eae4,
+  2026-12-31T17:05:40Z).
+
+- DEVIN-020 (M02 final acceptance + all-issue review):
+  branch `docs/devin-020-m02-acceptance`. All 30 open issues
+  evaluated; closure recommendations published; #35/#43/#45/#22
+  → Project #4 Brian Review (awaiting Brian; NOT closed);
+  M02 acceptance packet delivered (CONDITIONAL GO; closure
+  deferred); D-04 still approved-not-applied (Brian action).
+  Docs-only. PR pending.
+
+- DEVIN-020 CORRECTIONS: authoritative inventory corrected to
+  33 open issues (was misstated as 30); #23 added, #42
+  classified KEEP OPEN, #22 → scope-limited CLOSE, #47 SPLIT.
+  Tallies reconcile 4/1/12/16=33. Applied to PR #50; no closures.

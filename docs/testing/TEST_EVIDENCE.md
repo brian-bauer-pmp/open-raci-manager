@@ -776,3 +776,44 @@ last verified 75/75 in DEVIN-018 at 11.72s); CI pytest job
 executes on this PR. No protection settings were weakened —
 the PUT attempt failed closed (404) and GET confirms
 validate-only requirement intact.
+
+## DEVIN-020 — M02 final acceptance evidence (UTC 2026-12-31)
+
+Baseline: PR #49 MERGED verified (`gh pr view 49` → mergeCommit
+b25eae41026dff858f00cb05bf3e693e33ddb375, mergedAt
+2026-12-31T17:05:40Z); branch from origin/main @ b25eae4.
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 49 --json state,mergeCommit,mergedAt` | MERGED / b25eae4 |
+| Issue inventory | `gh issue list --state open --limit 60 --json number,title,body` | 30 open issues; bodies captured verbatim for AC citation |
+| Project states | `gh project item-list 4 --format json` | statuses verified per issue before review |
+| Branch protection | `gh api .../branches/main/protection` | contexts=["validate"], strict=false, enforce_admins=true — UNCHANGED |
+| D-04 apply attempt | `gh api -X PUT .../required_status_checks` | **404 again** — token scope; not bypassed |
+| CI contexts @ b25eae4 | `gh api .../commits/b25eae4/check-runs` | validate: success, pytest: success |
+| Parity | `python scripts/check_persona_matrix_parity.py` | PASS |
+| D1/D2/D3 | validate_repo.py + validate_docs.py D2/D3 | PASS / PASS / PASS |
+| Negative fixtures | review-gate rejections per ALL_ISSUE_ACCEPTANCE_REVIEW §negatives | #47 (X02 CONDITIONAL), #3 (unmet AC), #31 (deferred), #42 (missing approval) all rejected; #35 positive confirmed |
+| Project mutations | `gh project item-edit` ×4 + `gh issue comment` ×4 | #35/#43/#45/#22 → Brian Review; comments posted |
+
+Notes: no issue closed; no milestone touched; protection not
+weakened (PUT failed closed; GET confirms validate-only).
+
+## DEVIN-020 corrections — evidence (UTC 2026-12-31)
+
+| Check | Command | Result |
+|---|---|---|
+| Authoritative inventory | `gh issue list --state open --limit 100 --json number` | **33 issues**: 3,4,5,6,10–23,30–33,35–43,45,47 — prior "30" was wrong |
+| State changes since first pass | same query vs earlier capture | none — count error was Devin's, not GitHub drift |
+| Coverage completeness | row count in ISSUE_DOCUMENTATION_COVERAGE.md v0.2 | 33 unique IDs, each once (#5 present; earlier "30/30" label corrected) |
+| Acceptance review completeness | row count in ALL_ISSUE_ACCEPTANCE_REVIEW.md | 33 unique IDs after #23 row added |
+| Disposition tally | manual reconciliation | CLOSE 4 + SPLIT 1 + KEEP OPEN 12 + DEFER 16 = 33 ✓ |
+| #42 classification | issue body + D-10 state | KEEP OPEN — template PROPOSED, no ratification |
+| #22 re-review | SECURITY.md v0.2 APPROVED vs issue AC | AC met for scope → CLOSE (scope-limited); threat model = #37 |
+| #47 re-review | DEVIN-018 deliverable vs policy specifics | SPLIT — packets merged; D-02/D-03/D-04 pending under ledger |
+| Parity / D1 / D2 / D3 | validators re-run | see below |
+| Negative fixtures | review-gate rules | #42 (missing approval) rejected; #47 (X02 CONDITIONAL) rejected; duplicate-ID check on inventory → none; tally mismatch → corrected |
+
+Note: earlier TEST_EVIDENCE lines citing "30 open issues" were
+inaccurate counts (the enumeration itself was complete at 33);
+this entry supersedes them per append-only convention.

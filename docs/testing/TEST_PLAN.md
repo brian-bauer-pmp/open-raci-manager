@@ -173,3 +173,40 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   75-test suite (not re-run separately this docs-only cycle;
   last full local run 75/75 DEVIN-018).
 - **Control IDs:** CTRL-020, CTRL-021, CTRL-022.
+
+## DEVIN-020 execution record (M02 final acceptance + issue review)
+
+- **Scope:** docs/governance only — WP1 closure recommendations
+  + all-issue acceptance review (30 issues, per-persona
+  applicability/verdicts), WP2 D-04 re-verification, WP3 M02
+  acceptance packet, WP4 22-persona review, Project #4 status
+  mutations (#35/#43/#45/#22 → Brian Review).
+- **Categories:** D1 (issue inventory completeness vs `gh issue
+  list` + Project #4 states, branch-protection state, unique
+  IDs), D2 (acceptance evidence matches deliverables, persona
+  applicability rationale, milestone boundaries), D3
+  (acceptance criterion → evidence → test → decision → PR
+  traceability), negatives (CONDITIONAL-persona issue, unmet-AC
+  issue, deferred milestone, missing approval — all must be
+  rejected from Brian Review; positive fixture must pass).
+- **N/A:** unit/integration/security/concurrency/a11y/perf — no
+  executable change; pytest not re-run locally (docs-only; last
+  75/75 DEVIN-018; CI pytest executes on this PR).
+- **Control IDs:** CTRL-023, CTRL-024, CTRL-025.
+
+## DEVIN-020 corrections record (issue-inventory fixes)
+
+- **Scope:** docs/governance corrections only — recount open
+  issues (33 not 30), add missing #23 row, classify #42,
+  re-decide #22 (scope-limited CLOSE) and #47 (SPLIT), reconcile
+  disposition totals, sync affected docs.
+- **Categories:** D1 (open-issue count = 33, 1:1 ID uniqueness,
+  tally sums, Project statuses unchanged), D2 (acceptance
+  evidence per corrected dispositions, milestone boundaries),
+  D3 (issue→AC→evidence→persona→PR traceability), negatives
+  (duplicate ID, omitted #42, mismatched total, missing
+  evidence, CONDITIONAL→Brian-Review rejection — all must fail;
+  positive fixture passes).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  docs-only corrections; CI pytest executes on PR.
+- **Control ID:** CTRL-026.

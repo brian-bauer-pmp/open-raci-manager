@@ -403,3 +403,19 @@ recommendations:
   platform, UI thresholds remain OPEN.
 - **Evidence:** CONTROL_LOG CTRL-020/021; PR #48 merge
   c431da6e1af9be81484cb76c9d096f1e43940eb0.
+
+## GOV-ACCEPTANCE-1 — DEVIN-020 M02 final acceptance & issue review (2026-12-31)
+- **Decision:** Brian's DEVIN-020 instructions authorize a
+  review-and-recommendation pass only. Devin evaluated all 30
+  open issues against their own authorized scope
+  (ISSUE_CLOSURE_RECOMMENDATIONS.md + ALL_ISSUE_ACCEPTANCE_REVIEW.md):
+  3 CLOSE candidates (#35/#43/#45), 2 SPLIT (#22/#47),
+  13 KEEP OPEN (M02 doc-ratification backlog), 12 DEFER.
+  Four issues (#35, #43, #45, #22) met the eligibility gate and
+  were moved to Project #4 `Brian Review` with
+  "NOT CLOSED; AWAITING BRIAN ACCEPTANCE" comments. D-04
+  re-verified: still APPROVED, still NOT APPLIED (404).
+  M02 verdict remains CONDITIONAL GO; closure deferred per
+  D-15. No closures executed.
+- **Evidence:** PR #49 merge b25eae4; Project #4 mutations;
+  gh api protection re-check; CONTROL_LOG CTRL-023..025.
