@@ -709,6 +709,24 @@ PR #34 head 38c4e7e); CI `pytest` still executes on the PR.
 - X-panel simulated doc reviews: X01 PASS, X02 CONDITIONAL,
   X03 NOT YET TESTABLE, X04 NOT YET TESTABLE — labeled simulated,
   not UAT, not panel verdicts.
+## DEVIN-018 — M02 governance-resolution evidence (UTC 2026-12-31)
+
+Baseline: PR #46 MERGED verified (`gh pr view 46` → mergeCommit
+4edd29c19314601dbf25f0611effd8fc5607dd50, mergedAt
+2026-12-31T16:51:25Z); branch from origin/main @ 4edd29c.
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 46 --json state,mergeCommit,mergedAt` | MERGED / 4edd29c |
+| Test count re-verify | `pytest tests -q` (guard armed, disposable DB) | **75 passed** (11.72s) |
+| CI stability audit | `gh run list --workflow backend-tests.yml --limit 30` | **12/12 success** (entire history) |
+| Branch protection | `gh api repos/.../branches/main/protection` | required: `validate` only; enforce_admins true |
+| Parity | `python scripts/check_persona_matrix_parity.py` | PASS |
+| D1/D2/D3 | validate_repo.py + validate_docs.py D2/D3 | PASS / PASS / PASS |
+| Negatives | isolated fixture: D3 bad-req/bad-persona re-run pattern + parity drift/duplicate/X02-deactivation (DEVIN-017 fixtures re-usable) | DETECTED |
+| Missing-approval convention | manual: every CTRL-016..019 row carries "Pending — proposal only" approval cell; no APPROVED without Brian evidence | VERIFIED by inspection |
+| GitHub CI PR #<DEVIN-018> | `gh pr checks` | validate PASS + pytest PASS (recorded in report) |
+
 - Validators re-run after persona addendum on live tree:
   `validate_repo.py` PASS, D2 PASS, D3 PASS; negative fixtures
   re-executed on isolated tree (FR-99 → DETECTED; U09 → DETECTED

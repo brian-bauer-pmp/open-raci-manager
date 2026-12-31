@@ -195,3 +195,16 @@ panel record: `docs/personas/PERSONA_COVERAGE_MATRIX.md` +
 `.xlsx` (parity-tested by scripts/check_persona_matrix_parity.py).
 Traceability rule: panel changes require CONTROL_LOG entry +
 register update + Brian approval — never silent.
+
+## DEVIN-018 governance-resolution traceability
+
+| Artifact | Requirement / decision link | Verification |
+|---|---|---|
+| docs/governance/CI_GATING_PROPOSAL.md | R-18, G9; D-04 | gh run list 12/12; protection API; proposal only |
+| docs/governance/PRIVACY_RETENTION_PACKET.md | R-07, PRIV-01..04; D-02 | X02 review; data-class inventory vs tables.py (21 tables) |
+| docs/governance/SIGNATORY_GRANT_DECISION_PACKET.md | G8 residual, R-15, PR-24/FR-04.6; D-03 | GRANT-01..03 fail-closed tests in 75/75 |
+| docs/governance/DECISION_LEDGER.md | GOV PRD FR-09; D-01..D-16 | Cross-checked vs ISSUE_LOG/RISK_REGISTER |
+| docs/governance/RETROSPECTIVE_TEMPLATE.md | PMI matrix row 8; D-10/#42 | PROPOSED status |
+| PRODUCT_GOAL.md metric candidates | GOV PRD; D-05 | PROPOSED status |
+| M02_CLOSURE_READINESS_AUDIT.md v0.2 | MILESTONE_COMPLETION_POLICY; D-15 | Per-gate evidence table |
+| DEVIN-018_GOVERNANCE_REVIEW.md | GOV PRD FR-07; 22 personas | 9 PASS/13 CONDITIONAL/0 FAIL |

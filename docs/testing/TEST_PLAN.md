@@ -134,3 +134,23 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
 - **Results:** TEST_EVIDENCE.md DEVIN-017 section.
 - **Control IDs:** CTRL-011, CTRL-012, CTRL-013, CTRL-014,
   CTRL-015.
+
+## DEVIN-018 execution record (M02 governance resolution)
+
+- **Scope:** docs/governance only — CI promotion proposal,
+  privacy/retention packet, >90d grant packet, decision ledger,
+  retro template, metric candidates, M02 audit v0.2, 22-persona
+  governance review. No code/schema/API change.
+- **Categories:** D1 (config/IDs/structure), D2 (doc completeness,
+  CI-claim accuracy, persona count, versions, links), D3
+  (approval→control→issue→test→evidence→persona→risk→PR
+  traceability), negatives (disposable-DB guard re-verified via
+  suite; missing approval reference convention; broken test
+  mapping via D3 fixture).
+- **Re-verified:** pytest 75/75 local (11.72s); CI history audit
+  12/12 green via `gh run list`; branch protection state via
+  `gh api .../protection` (validate only, enforce_admins).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  no executable change; fail-closed grant path re-proven by
+  existing GRANT-01..03 tests within the 75.
+- **Control IDs:** CTRL-016..019.

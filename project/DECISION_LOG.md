@@ -360,3 +360,20 @@ recommendations:
 - **Evidence:** CONTROL_LOG CTRL-011/CTRL-012; PR #44 merge
   0558c9d; PERSONA_COVERAGE_MATRIX v0.2; SME_PERSONAS.md X02;
   PERSONA_REVIEW_REGISTER v0.4.
+
+## GOV-RESOLUTION-1: DEVIN-018 governance-resolution packets
+
+- **Date:** 2026-12-31
+- **Status:** PROPOSED — packets delivered; all underlying
+  decisions remain Brian's (see DECISION_LEDGER.md D-01..D-16)
+- **Decision:** none taken by Devin — this entry records the
+  *delivery* of decision packets, not decisions:
+  (1) CI_GATING_PROPOSAL.md — pytest required-check promotion
+  proposed, NOT applied; (2) PRIVACY_RETENTION_PACKET.md —
+  Option A recommended, durations unset; (3)
+  SIGNATORY_GRANT_DECISION_PACKET.md — Option B recommended,
+  fail-closed preserved; (4) DECISION_LEDGER.md created;
+  RETROSPECTIVE_TEMPLATE.md + PRODUCT_GOAL metric candidates
+  drafted PROPOSED; M02 audit updated to v0.2 CONDITIONAL GO.
+- **Evidence:** CONTROL_LOG CTRL-016..019; PR #46 merge
+  4edd29c baseline; TEST_EVIDENCE DEVIN-018.

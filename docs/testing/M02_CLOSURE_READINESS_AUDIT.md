@@ -1,20 +1,23 @@
 # M02 CLOSURE-READINESS AUDIT — Open RACI Manager
-Version: 0.1 | Status: AUDIT COMPLETE — verdict below |
+Version: 0.2 | Status: AUDIT COMPLETE — verdict below |
 Owner: Brian Bauer | Auditor: Devin (read-only) |
-Date: 2026-12-31 | Baseline: `main` @ 0558c9d (PR #44 merged)
-Scope: DEVIN-017 task E — assessment only. **M02 is NOT closed
-by this document; closure requires Brian's explicit decision.**
-Supersedes/extends the Cycle-4 readiness matrix in
-M02_PLANNING_LEDGER.md §"M02 closure-readiness matrix".
+Date: 2026-12-31 (v0.2 — DEVIN-018 work packages A–D) |
+Baseline: `main` @ 4edd29c (PR #46 merged)
+Scope: read-only assessment. **M02 is NOT closed by this
+document; closure requires Brian's explicit decision.**
+v0.1 was produced under DEVIN-017; v0.2 adds WP-A CI evidence,
+privacy/retention + approver-roster decision packets, decision
+ledger, retro template, metric candidates, and the 22-persona
+simulated review (docs/personas/DEVIN-018_GOVERNANCE_REVIEW.md).
 
-## Verdict: CONDITIONAL GO
+## Verdict: CONDITIONAL GO (v0.2 — unchanged, evidence deepened)
 
-M02's authorized scope (architecture baseline + foundation
-implementation cycles 1–4) is substantially delivered and
-verified. Closure is blocked **only by Brian decisions and
-pending ratifications — no known code defect blocks it**.
-Devin recommends Brian review this audit and issue an explicit
-close / defer decision.
+M02's authorized scope remains substantially delivered and
+verified. DEVIN-018 resolved three previously amorphous blockers
+into concrete decision packets (CI promotion proposal,
+privacy/retention packet, approver-roster packet) and added a
+decision ledger — but **every blocker still requires a Brian
+decision**. No code defect blocks closure.
 
 ## Area-by-area assessment
 
@@ -27,8 +30,8 @@ close / defer decision.
 | Ownership transfers | PARTIAL (entities only) | 0002 tables + DB guards | Full workflow service → M06; `routed_by/routed_at` INSERT-freeze limitation recorded (M02-IMPL-3) |
 | API contracts | STRONG subset | 19 paths, OpenAPI snapshot gate in CI, problem+json, `/me`+prefs, TS type generation | `/drafts` APPROVED (CTRL-005); auth/transfers/reports endpoints later milestones |
 | Frontend | SCAFFOLD + types | design tokens, generated openapi-types.ts, tsc+vite build | UI → M04 (honestly NOT YET TESTABLE) |
-| CI | STRONG | `validate` required + green; `pytest` non-required, 75/75 green incl. GitHub Actions | Required-promotion decision ≥M03 (G9/R-18, Brian) |
-| Governance/docs | STRONG | GOV PRD v1.0, DoD, SECURITY, CODEOWNERS, PMI matrix, inventory, 22-persona panel + parity-tested matrix, CONTROL_LOG v0.5 | This audit + template change await Brian review |
+| CI | STRONG | `validate` required + green; `pytest` non-required — **12/12 consecutive green** (full workflow history), deterministic disposable-DB suite, 75/75 local re-verified | Required-promotion proposal ready (CI_GATING_PROPOSAL.md); Brian decision D-04 |
+| Governance/docs | STRONG | GOV PRD v1.0, DoD, SECURITY, CODEOWNERS, PMI matrix, inventory, 22-persona panel + parity-tested matrix, CONTROL_LOG v0.5, DECISION_LEDGER v0.1 | This audit v0.2 + WP packets await Brian review |
 | Personas | 22 ACTIVE | 21 historical verdicts preserved; X02 activated NOT YET REVIEWED; UI_QUALITY_CHECKLIST C1–C4 matrices | X02 first gate M03; UI-era verdicts await M04 |
 | UI checklist (UI-01..17) | DEFINED, UNMEASURED | Rubric + per-cycle matrices honest about NOT YET TESTABLE | Measurable thresholds OPEN (R-16, Brian, M07) |
 | Risks | MANAGED | R-01..R-21 registered; R-18 pytest-CI MONITORING; R-20 LICENSE OPEN; R-07 retention OPEN | See open decisions |
@@ -40,16 +43,40 @@ migration chain verified; D1/D2/D3 PASS; negative fixtures
 DETECTED; OpenAPI snapshot enforced; parity checker PASS
 (DEVIN-017). Full records: TEST_EVIDENCE.md, TEST_PLAN.md.
 
+## DEVIN-018 work-package results (v0.2)
+
+- **WP-A pytest CI:** audited — 12/12 green, deterministic,
+  least-privilege, no secrets; required-check promotion
+  PROPOSED with exact context `pytest`, rollback steps, and
+  reliability threshold options (docs/governance/
+  CI_GATING_PROPOSAL.md). NOT applied — Brian's call (D-04).
+- **WP-B privacy/retention:** data-class inventory complete
+  (10 classes, 21 tables); retention Option A recommended;
+  durations remain Brian's decision (D-02;
+  PRIVACY_RETENTION_PACKET.md). PRIV-01..04 stay NOT YET
+  TESTABLE.
+- **WP-C >90d grants:** approver-roster options A–D with
+  recommendation B; fail-closed path preserved and re-verified
+  (GRANT-01..03 tests green); decision form supplied (D-03;
+  SIGNATORY_GRANT_DECISION_PACKET.md).
+- **WP-D readiness:** DECISION_LEDGER.md (16 open decisions,
+  owner/date/status), RETROSPECTIVE_TEMPLATE.md (PROPOSED,
+  D-10), PRODUCT_GOAL metric candidates (PROPOSED, D-05).
+- **22-persona simulated review:** docs/personas/
+  DEVIN-018_GOVERNANCE_REVIEW.md — verdicts + deltas recorded.
+
 ## Blockers to closure (all Brian decisions — none code)
 
 1. **Explicit M02 closure authorization** — NOT granted; this
-   audit is readiness evidence only.
-2. pytest-CI required-promotion timing (G9/R-18, ≥M03).
-3. Approver roster for >90-day signatory grants (G8, fail-closed).
-4. Retention durations + legal review (R-07; X02 will own
-   privacy review at M03/M06 gates).
+   audit is readiness evidence only (D-15).
+2. pytest-CI required-promotion timing (D-04; proposal ready).
+3. Approver roster for >90-day signatory grants (D-03;
+   fail-closed meanwhile).
+4. Retention durations + legal review (D-02/R-07; X02 owns
+   privacy lane).
 5. `/drafts/{id}` M04 evaluation reminder (approved deferral).
-6. UI thresholds (R-16) — formally M07, noted for completeness.
+6. UI thresholds (D-06/R-16) — formally M07, noted for
+   completeness.
 
 ## Deferred-to-later-milestones (by design, not gaps)
 

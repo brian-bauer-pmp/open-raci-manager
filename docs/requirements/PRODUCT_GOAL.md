@@ -45,16 +45,17 @@ scope without a new approved milestone.
 
 ## Measurable success metrics
 
-**OPEN — Brian decision required.** Candidate metrics proposed
-for ratification (none are approved targets):
+**OPEN — Brian decision required (D-05).** Structure approved
+(DEVIN-017 decision 5); the specific metrics below are
+**PROPOSED candidates**, not approved targets:
 
-- UAT: all 21 personas complete assigned UAT scenarios with no
-  unresolved severity-1 defects (UAT_PLAN.md).
-- Performance: provisional targets P1–P7 in
-  `docs/architecture/SECURITY_SCALABILITY.md` (DEVIN-011
-  provisional — subject to benchmarking, NOT committed).
-- Quality: zero open severity-1/2 defects at M07; D1/D2/D3 +
-  CI green on release candidate.
-- Adoption/usage metrics: none defined — deferred to post-MVP.
+| Candidate metric | Proposed target | Rationale | Status |
+|---|---|---|---|
+| UAT completion | All 21 historical + X02 personas complete assigned UAT scenarios, zero unresolved sev-1 defects | Direct persona-coverage proof | PROPOSED |
+| Performance (P1–P7) | Meet provisional targets in SECURITY_SCALABILITY.md | Already drafted; needs benchmarking | PROPOSED — provisional |
+| Quality gate | Zero open sev-1/2 defects; D1/D2/D3 + CI green on release candidate | Matches DoD §4 | PROPOSED |
+| Audit completeness | 100% of mutations emit audit_events (verified by test) | Core governance promise | PROPOSED |
+| Adoption/usage | Active matrices, weekly active personas | Post-MVP concern; no instrumentation exists | DEFERRED — needs telemetry decision |
 
-Do not treat provisional targets as committed capacity.
+Do not treat provisional targets as committed capacity. Brian
+selects/approves metrics via D-05; Devin does not set targets.
