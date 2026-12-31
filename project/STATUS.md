@@ -213,6 +213,16 @@
   deferred); D-04 still approved-not-applied (Brian action).
   Docs-only. PR pending.
 
+- DEVIN-020 FINAL: PR #50 MERGED by Brian (e7266a9,
+  2026-12-31T17:27:46Z); issues #22/#35/#43/#45 CLOSED by
+  Brian (verified).
+
+- DEVIN-021 (M02 ratification + final acceptance): branch
+  `docs/devin-021-m02-ratification`. Ratification packets for
+  16 M02 doc issues; #47 residuals → #51/#52/#53; D-04 still
+  not applied (BLOCKED gate, Brian action #53); acceptance
+  packet v0.3 CONDITIONAL GO. Docs-only. PR pending.
+
 - DEVIN-020 CORRECTIONS: authoritative inventory corrected to
   33 open issues (was misstated as 30); #23 added, #42
   classified KEEP OPEN, #22 → scope-limited CLOSE, #47 SPLIT.

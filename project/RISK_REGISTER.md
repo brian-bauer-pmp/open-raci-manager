@@ -282,3 +282,11 @@ No new risks. Inventory-count error (30 vs actual 33) corrected;
 it was a documentation tally defect, not a coverage gap — all
 33 issues were individually evaluated. Considered-and-rejected
 as a `Defect` label: no product defect; tracked via CTRL-026.
+
+### Note (DEVIN-021)
+
+R-18 unchanged: pytest promotion approved but not applied —
+now tracked as dedicated issue #53 (Brian admin action). No
+new risks; ratification packets reduce the doc-approval
+backlog risk by making every remaining M02 doc decision
+explicit and evidence-linked.

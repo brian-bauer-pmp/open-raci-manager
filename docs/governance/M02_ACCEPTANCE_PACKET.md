@@ -1,7 +1,8 @@
 # M02 FINAL ACCEPTANCE PACKET — Open RACI Manager
-Version: 0.2 | Status: PACKET COMPLETE — decision-ready |
+Version: 0.3 | Status: FINAL PACKET — awaiting Brian M02 ruling |
 Owner: Brian Bauer | Prepared by: Devin | Date: 2026-12-31
-Baseline: `main` @ b25eae4 (PR #49 merged)
+Baseline: `main` @ e7266a9 (PR #50 merged 2026-12-31T17:27:46Z;
+#22/#35/#43/#45 verified CLOSED by Brian 17:28–17:29Z)
 Scope: DEVIN-020 WP3. **M02 is NOT closed by this packet.**
 Devin recommends; Brian decides. No future-milestone
 implementation included.
@@ -16,7 +17,9 @@ implementation included.
 | CI | GitHub Actions | `validate` + `pytest` both green on every merge to main (latest run 53005146477/448 @ b25eae4, success) |
 | Migrations/tests | alembic 0001–0004; pytest | 75/75 local; disposable-DB suite green in CI |
 | Risks | `project/RISK_REGISTER.md` R-01..R-21 | All current; open items map to D-ledger |
-| Issue coverage | `ISSUE_DOCUMENTATION_COVERAGE.md` v0.2 | 33/33 open issues documented (count corrected per DEVIN-020 final corrections) |
+| Issue coverage | `ISSUE_DOCUMENTATION_COVERAGE.md` v0.2 + `ISSUE_CLOSURE_RECOMMENDATIONS.md` + `ALL_ISSUE_ACCEPTANCE_REVIEW.md` | 33 issues reviewed; Brian closed #22/#35/#43/#45; 29 open remain |
+| Doc ratification | `M02_DOCUMENT_RATIFICATION_PACKETS.md` | 16 M02 docs/issues packeted: 5 ACCEPT-AS-WRITTEN / 6 ACCEPT-WITH-CORRECTION / 5 DEFER recommendations — Brian decides |
+| #47 residuals | issues #51/#52/#53 | D-02/D-03/D-04 split into narrow tracking issues; #47 stays OPEN |
 
 **Net assessment:** M02's authorized scope is implemented and
 tested. The residual is overwhelmingly *Brian ratification of
@@ -82,16 +85,24 @@ cap remains enforced today (GRANT-01..03 green).
 | D-15 | M02 closure ruling | DEFERRED — this packet is the readiness record |
 | D-16 | Real-UAT participant recruitment | M04/M07 |
 
-## 5. M02 closure verdict
+## 5. M02 closure verdict (v0.3 — final)
 
-**CONDITIONAL GO** — readiness evidence is complete and honest;
-closure remains deferred per Brian's DEVIN-019 D-15 ruling.
-Recommended path to closure: (a) Brian applies D-04, (b) Brian
-completes ratification pass on DRAFT/PROPOSED M02 docs (or
-delegates batch approval), (c) Brian resolves issue
-recommendations (#35/#43/#45 CLOSE; #22/#47 SPLIT decisions),
-(d) Brian issues explicit M02 closure instruction. License,
-retention values, roster names, and future-milestone items do
+**CONDITIONAL GO** — unchanged verdict, narrowed conditions.
+Progress since v0.2: Brian closed #22/#35/#43/#45; ratification
+packets now exist for every remaining M02 doc issue; #47
+residuals split into #51/#52/#53.
+
+Remaining path to closure:
+(a) Brian rules on ratification packets (5 ACCEPT-AS-WRITTEN,
+    6 ACCEPT-WITH-CORRECTION, 5 DEFER) — resolves the doc-
+    ratification backlog;
+(b) Brian applies D-04 pytest promotion (#53) — **BLOCKED
+    gate**: protection still `contexts=["validate"]` only;
+    Devin token 404s; Brian admin action required;
+(c) Brian issues explicit M02 closure instruction (D-15).
+
+License (#36), retention values (#51), roster names (#52),
+metric values (D-05), platform (D-07), UI thresholds (D-06) do
 **not** block M02 closure itself.
 
 ## 6. Confirmation
