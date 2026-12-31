@@ -7,8 +7,8 @@
 
 | ID | Milestone | Scope | Status |
 |----|-----------|-------|--------|
-| M01 | Repository Governance | This setup: policies, docs, tracking, CI checks | In Progress |
-| M02 | Architecture and Data Model | Finalize architecture, data model, API contracts | Not Started |
+| M01 | Repository Governance | This setup: policies, docs, tracking, CI checks | Closed (PR #8, 2026-12-30; see MILESTONES.md) |
+| M02 | Architecture and Data Model | Finalize architecture, data model, API contracts; foundation implementation cycles 1–4 merged (PRs #24–#34) | In Progress — Brian closure audit pending |
 | M03 | Spreadsheet Integration | Import pipeline, formats, ingestion | Not Started |
 | M04 | RACI GUI | Web UI for matrices, personas, accessibility | Not Started |
 | M05 | Matching and Reconciliation | Suggested matches, human confirmation | Not Started |
@@ -25,9 +25,9 @@
 
 ## Open inputs needed from Brian
 
-- Technology stack: ADR-005 proposal ready (React+TS, FastAPI,
-  PostgreSQL, Docker, pytest+Playwright, openpyxl+ezodf) — awaiting
-  Brian's approval (issue #2 / #9).
-- Spreadsheet formats to support.
+- ~~Technology stack~~ — RESOLVED: ADR-005 approved direction
+  (React+TS, FastAPI, PostgreSQL, Docker, pytest+Playwright,
+  openpyxl+ezodf); implemented in M02 foundation.
+- Spreadsheet formats to support (needed by M03).
 - Priority ordering within milestones.
 - Target release timeframe (for planning only).

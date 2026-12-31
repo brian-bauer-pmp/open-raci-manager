@@ -78,3 +78,32 @@ noted; full step detail lives in test docstrings.
 Suite totals: **75 passed / 0 failed** local; `pytest` CI job PASS
 (34s). Regression: all Cycle-1–3 tests re-run unchanged.
 Defects/risks: none opened this cycle; R-18/R-19 recorded.
+
+## DEVIN-016 execution record (documentation/governance)
+
+- **Scope:** docs-only — Governance PRD publication, new
+  governance artifacts, agile inventory, PMI/Agile alignment
+  matrix, drift fixes, tracking sync. No code/schema/API change.
+- **Applicable test categories:** D1 (repo structure/versions/
+  links), D2 (accuracy/PMI alignment), D3 (requirements→tests→
+  decisions traceability), negative fixtures for validators.
+  Unit/integration/security/concurrency/a11y/perf categories:
+  **NOT APPLICABLE** — no executable code changed (documented
+  per GOV PRD FR-04 N/A rule).
+- **Results:** recorded in TEST_EVIDENCE.md DEVIN-016 section —
+  D1/D2/D3 PASS, negative fixtures DETECTED.
+- **Control IDs:** CTRL-007, CTRL-008, CTRL-009.
+- **Test IDs:** no new TEST_CASES IDs (no product behavior
+  changed); doc-review verdicts in AGILE_DOCUMENTATION_INVENTORY.
+
+### DEVIN-016 persona-expansion addendum
+
+- **Scope:** documentation-only coverage analysis; no code, no
+  activated personas.
+- **Categories:** D1 (unique IDs/document consistency), D2
+  (persona scope/overlap, acceptance completeness), D3
+  (requirements→tests→risk→approval traceability), negative
+  fixtures (duplicate persona IDs, missing test mappings).
+- **Results:** TEST_EVIDENCE.md DEVIN-016 — validators PASS;
+  X-panel simulated reviews recorded as NOT-YET-REVIEWED→
+  simulated verdicts, explicitly not UAT.

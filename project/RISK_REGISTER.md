@@ -28,6 +28,8 @@ policy-level and remain open until exercised in application code.
 | R-17 | Test-teardown disables immutability triggers via owner role | Low | Medium | MITIGATED 2026-12-31 (DEVIN-012 addendum + corrections): `raci_app` proven denied (test-enforced); cleanup requires `RACI_DISPOSABLE_TEST_DB=1` marker + local host + dev/test name (5 negative tests); triggers unweakened | Devin |
 | R-18 | Non-required pytest CI may mask regressions until promotion | Medium | Medium | MONITORING — 4/4 green runs; timeout+concurrency hardened C4; promotion decision deferred to ≥M03 per G9 (Brian) | Devin → Brian |
 | R-19 | Migration 0004 downgrade fails loudly if multi-scope grants exist | Low | Low | MITIGATED — by design (loud failure, not silent privilege change); documented in migration + DATA_MODEL_M02 | Devin |
+| R-20 | Public repo has no LICENSE — default copyright = all rights reserved; unclear reuse/contribution terms | Medium | Medium | OPEN — legal decision reserved to Brian; issue filed (DEVIN-016); Devin must not choose a license | Brian |
+| R-21 | Documentation drift (stale statuses, missing index entries, unrecorded approvals) | Medium | Medium | MONITORING — first instance found+fixed in DEVIN-016 (ROADMAP M01/M02 statuses, ADR-005 open-input); mitigated by AGILE_DOCUMENTATION_INVENTORY + per-cycle sync rule | Devin → Brian |
 
 ## Detailed review
 
@@ -233,3 +235,34 @@ policy-level and remain open until exercised in application code.
 - **Evidence:** alembic/versions/0004_multi_scope_roles.py,
   DATA_MODEL_M02.md implementation note.
 - **Recommendation:** keep MITIGATED; no action.
+
+### R-20 — Public repository has no LICENSE
+
+- **Mitigation exists:** partial — issue filed for Brian's legal
+  decision; repository is public so default copyright applies
+  (all rights reserved) until a license is chosen.
+- **Mitigation tested:** n/a — policy/legal decision, not code.
+- **Residual risk:** Medium — contributors/reusers lack clear
+  terms; may deter adoption or create license ambiguity. Devin
+  must not select a license unilaterally.
+- **Evidence:** repo root listing (no LICENSE file), DEVIN-016
+  inventory §8, GitHub issue (see ISSUE_LOG).
+- **Recommendation:** Brian selects license (e.g., MIT/Apache-2.0
+  common for open source) before public launch/M07.
+
+### R-21 — Documentation drift
+
+- **Mitigation exists:** yes — AGILE_DOCUMENTATION_INVENTORY.md
+  (DEVIN-016) is the authoritative existence/classification
+  record; GOVERNANCE_PRD FR-06 mandates same-PR doc sync;
+  CONTROL_LOG tracks every change.
+- **Mitigation tested:** partially — drift detected in this very
+  audit (ROADMAP showed M01 "In Progress"/M02 "Not Started"
+  while MILESTONES.md recorded M01 CLOSED and M02 cycles merged;
+  ADR-005 listed as awaiting approval though approved).
+  Corrected in DEVIN-016.
+- **Residual risk:** Medium — drift recurs without enforcement;
+  validators check structure/links, not semantic freshness.
+- **Evidence:** ROADMAP.md diff in DEVIN-016 PR; inventory §12.
+- **Recommendation:** MONITORING — review inventory at each
+  milestone gate; consider automating status sync later.
