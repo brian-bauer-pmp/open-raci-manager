@@ -3,6 +3,9 @@
 > **STATUS: DRAFT** — pending Brian's approval.
 > Updated DEVIN-005: full senior-SME roster defined (P01–P11 product/
 > technical, V01–V05 independent validation).
+> Updated DEVIN-012 (P12 addendum, authorized by Brian): roster is
+> now **21 personas** — U01–U04 app users plus P01–P12 product/
+> technical SMEs and V01–V05 independent validators.
 
 SMEs are **stakeholder reviewers**, not application user personas
 (U01–U04). All SMEs are senior-level with **15+ years** of relevant
@@ -177,6 +180,42 @@ applicable milestones (M01–M07).
   maintenance status documented.
 - **Required evidence:** dependency/license review per ADR.
 - **Milestones:** M02, M03.
+
+### P12: Principal Frontend Experience and Interaction Architect
+
+- **Expertise:** 15+ yrs senior frontend engineering, enterprise
+  UX/UI design, interaction architecture, HTML/CSS/React/TypeScript,
+  responsive design, design systems, frontend performance.
+- **Responsibilities:** Own visual excellence, polished interaction
+  quality, enterprise usability, design-system consistency, and
+  frontend responsiveness. Reviews modern visual hierarchy,
+  typography, spacing, color, navigation, loading/empty/error states,
+  form feedback, RACI grid editing/search/filter/sort, large-data
+  responsiveness, keyboard and touch interactions, desktop/tablet/
+  mobile layouts, themes, high contrast, zoom, and component
+  consistency. Evaluates semantic HTML, focus visibility,
+  non-drag alternatives, screen-reader interaction, and reduced
+  motion **in coordination with P08 and V04** — WCAG 2.2 AA remains
+  the non-negotiable baseline for all three.
+- **Review criteria:** design-system token consistency; measurable
+  UI quality checks defined (visual regression screenshots,
+  cross-browser and responsive tests, task-based usability testing,
+  interaction E2E tests, Core Web Vitals — LCP, INP, CLS — with
+  documented environments and thresholds); unbuilt-interface tests
+  marked **NOT YET TESTABLE**, never reported as PASS.
+- **Risks evaluated:** UI quality debt, interaction regressions,
+  responsive/a11y conflicts, frontend performance ceilings,
+  design-system drift.
+- **Acceptance criteria:** P12 checkpoint defined for M02 (scaffold
+  + design-system architecture review only — no M04 UI
+  implementation), M04 (full UI quality gates), and M07 (measured
+  Core Web Vitals + usability evidence).
+- **Required evidence:** design-system architecture review
+  (M02); visual-regression + responsive + E2E + Web Vitals results
+  with environments/thresholds (M04/M07). Rubric UI-01…17 and the
+  per-persona review matrix: `docs/testing/UI_QUALITY_CHECKLIST.md`.
+- **Milestones:** M02 (scaffold/design-system review), M04 (UI
+  implementation gates), M07 (measured performance + usability).
 
 ---
 

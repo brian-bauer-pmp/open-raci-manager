@@ -102,9 +102,14 @@ matrix whenever requirements, architecture, or tests change.
 
 Acceptance criteria (ACCs) are defined per test case in
 `docs/testing/TEST_CASES.md`, per UAT scenario in
-`UAT_PLAN.md`, and per SME persona in `SME_PERSONAS.md`. There are
+`UAT_PLAN.md`, and per SME persona in `SME_PERSONAS.md`. The SME
+review roster is **21 personas** (U01–U04 app users; P01–P12,
+V01–V05 reviewers — P12 Principal Frontend Experience and
+Interaction Architect added by the DEVIN-012 addendum). There are
 no standalone ACC-* requirement IDs; ACCs attach to PR/FR/NFR rows
-above via their test references.
+above via their test references. UI acceptance criteria UI-01…17
+and the 21-persona review matrix are defined in
+`docs/testing/UI_QUALITY_CHECKLIST.md`.
 
 ## Governance rule traceability
 

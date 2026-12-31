@@ -25,14 +25,18 @@ Brian 2026-12-30; verified merged 2026-12-31.
 
 ## M02: Architecture and Data Model
 
-**Goal:** Finalize approved architecture and data model.
+**Goal:** Finalize approved architecture and data model; deliver
+foundation implementation Cycle 1.
 
-**Status:** PLANNING — Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9
-approved by Brian (DEVIN-009/010/011); full planning package on
-`main` via PR #8 (merge 9c355b5). Remaining open: retention
-durations (+legal review), production platform (M07), IdP/KMS
-vendors, approver rosters. Awaiting Brian's M02 planning
-acceptance; implementation NOT authorized.
+**Status:** PLANNING COMPLETE + IMPLEMENTATION CYCLE 1 IN PROGRESS
+— Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved by Brian
+(DEVIN-009/010/011); baseline on `main` (PR #8, merge 9c355b5).
+DEVIN-012 authorized Cycle 1 implementation on
+`m02/foundation-cycle1` (backend skeleton, migrations, atomic
+publish, roles/grants, foundation APIs, tests, frontend scaffold).
+Remaining open: retention durations (+legal review), production
+platform (M07), IdP/KMS vendors, approver rosters, later
+implementation cycles.
 
 **Deliverables:** approved ARCHITECTURE.md, DATA_MODEL.md,
 API_STANDARDS.md; ADRs; stack decision (ADR-005 proposed).
@@ -52,7 +56,9 @@ error reporting.
 **Goal:** Usable web UI for matrix management per persona.
 
 **Deliverables:** frontend + API for CRUD, versioning, persona
-authorization, WCAG 2.2 AA conformance.
+authorization, WCAG 2.2 AA conformance, P12 UI quality gates
+(visual regression, responsive/cross-browser, interaction E2E,
+design-system consistency — see TESTING_ARCHITECTURE.md).
 
 ## M05: Matching and Reconciliation
 
@@ -73,4 +79,6 @@ enforcement, audit query UI/API.
 **Goal:** Integrated, tested, UAT-approved MVP.
 
 **Deliverables:** integrated build, full T1–T3 + UAT evidence,
-release notes, Brian sign-off.
+release notes, Brian sign-off, measured Core Web Vitals (LCP/INP/
+CLS) against approved thresholds + task-based usability evidence
+(P12).

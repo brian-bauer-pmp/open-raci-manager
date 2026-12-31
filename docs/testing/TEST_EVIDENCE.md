@@ -310,3 +310,118 @@
 - PR #8 merge run 52860017474: `validate` **PASS** (5s).
 - PR #26 `validate`: **PASS** (run 52875136830).
 - GitHub Actions incident resolved.
+
+
+### DEVIN-012-T1 — backend unit tests (no DB)
+- Date: 2026-12-31 (UTC)
+- Executor: Devin — Environment: Windows, Python 3.12.1,
+  branch `m02/foundation-cycle1`
+- Command: `cd backend && python -m pytest tests -q`
+- Actual: **9 passed** (auth config guard, identity providers,
+  scope_allows, signatory grant expiry/revocation, require_role,
+  require_signatory)
+
+### DEVIN-012-T2 — backend integration tests (Docker Postgres 16)
+- Date: 2026-12-31 (UTC)
+- Setup: `docker compose up -d db`; `alembic upgrade head`;
+  `alembic downgrade base` + `upgrade head` (rollback verified);
+  `RUN_DB_TESTS=1 python -m pytest tests -q`
+- Actual: **20 passed, 0 failed** — covers health/ready, U01
+  enforcement (403 problem+json), unauthenticated 401, single
+  Accountable per row (409 on second 'A'), publish stale-version
+  409, publish v1→v2 coexistence/supersession, atomic rollback on
+  missing Accountable (no version rows, lock_version unchanged),
+  published-version immutability (trigger + privilege), audit
+  append-only (UPDATE denied), cross-tenant 404/no-list-leak,
+  forged role-header claims ignored, expired signatory grant.
+- Note: test cleanup runs as `raci_owner` with
+  `session_replication_role=replica` because immutability
+  triggers correctly block `raci_app` deletes — the safeguard
+  works as designed.
+
+### DEVIN-012-T3 — frontend scaffold build
+- Date: 2026-12-31 (UTC)
+- Command: `docker run --rm -v <frontend>:/app -w /app
+  node:20-alpine sh -c "npm install && npx tsc --noEmit &&
+  npm run build"`
+- Actual: **PASS** — tsc clean, vite build OK
+  (dist ~144 kB JS / 46 kB gzip). No Node toolchain on host;
+  containerized verification used. `package-lock.json` committed.
+
+### DEVIN-012-D1/D2/D3 — documentation validation
+- Date: 2026-12-31 (UTC ~01:44)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+- Note: validators updated to exclude `node_modules` from markdown
+  scans (frontend dependency READMEs are not project docs).
+
+### DEVIN-012-NEG — isolated-fixture negative tests
+- Method: temp fixture trees (10 required doc files) via
+  `DEVIN_REPO_ROOT`; real files untouched.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99
+  untraced) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+
+### DEVIN-012-ADD2-D1/D2/D3 — UI checklist addendum validation
+- Date: 2026-12-31 (UTC ~01:5x)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+- `UI_QUALITY_CHECKLIST.md` added to REQUIRED_FILES +
+  STATUS_LABELLED in validate_repo.py.
+
+### DEVIN-012-ADD2-NEG — isolated-fixture negative tests
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99)
+  **DETECTED**; `bad-persona` (+U09) **DETECTED** (2 findings);
+  live-tree control **PASS**.
+
+### DEVIN-012-ADD2-T — regression + cleanup-isolation checks
+- `RUN_DB_TESTS=1 pytest tests -q`: **20 passed** (conftest guard
+  added; suite still green).
+- `raci_app` `SET session_replication_role='replica'`: **DENIED**
+  (ProgrammingError). `raci_owner`: allowed (dev superuser).
+- `TEST_MIGRATION_DATABASE_URL=…@db.example.com/prod` cleanup:
+  **REFUSED** by `_assert_disposable_owner_db` (RuntimeError
+  before connect). Evidence: UI_QUALITY_CHECKLIST.md §test-cleanup
+  review; risk R-17 MITIGATED.
+
+
+### DEVIN-012-FIX — final corrections (persona reconciliation + cleanup guard)
+- Date: 2026-12-31 (UTC)
+- Executor: Devin — branch `m02/foundation-cycle1`
+
+#### Persona table reconciliation
+- `UI_QUALITY_CHECKLIST.md` review table re-verified: exactly 21
+  data rows, one verdict each. Tally matches: PASS {V01}=1;
+  CONDITIONAL {U01,P01,P02,P03,P06,P07,P08,P09,P10,P11,P12,V02,
+  V03,V04,V05}=15; NOT YET TESTABLE {U02,U03,U04,P04,P05}=5;
+  FAIL=0. Explicit reconciliation note added to the doc.
+
+#### Strengthened cleanup guard
+- `_assert_disposable_owner_db` now requires ALL of:
+  `RACI_DISPOSABLE_TEST_DB=1` (exact) + local host + dev/test DB
+  name, checked before any connection.
+- New `tests/test_cleanup_guard.py` — 5 negative/positive unit
+  tests: no-marker refused, `"true"` refused, remote host refused,
+  non-disposable name refused, local+marker allowed.
+- New integration test `test_app_role_cannot_bypass_immutability`:
+  `raci_app` `SET session_replication_role` → DBAPIError (proves
+  normal app credentials cannot bypass immutability protections).
+
+#### Commands & results
+- `python -m pytest tests/test_cleanup_guard.py -q` → **5 passed**
+- `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q` →
+  **26 passed**
+- `RUN_DB_TESTS=1 pytest tests/test_integration.py::test_health -q`
+  (no marker) → **REFUSED** (RuntimeError before connect) ✓
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
+  `bad-persona` DETECTED (2 findings); control PASS.

@@ -72,6 +72,7 @@ REQUIRED_FILES = [
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
     "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
     "docs/testing/M02_PLANNING_LEDGER.md",
+    "docs/testing/UI_QUALITY_CHECKLIST.md",
     "roadmap/ROADMAP.md",
     "roadmap/MILESTONES.md",
     "project/ISSUE_LOG.md",
@@ -110,6 +111,7 @@ STATUS_LABELLED = [
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
     "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
     "docs/testing/M02_PLANNING_LEDGER.md",
+    "docs/testing/UI_QUALITY_CHECKLIST.md",
     "docs/governance/MILESTONE_COMPLETION_POLICY.md",
     "roadmap/ROADMAP.md",
 ]
@@ -128,7 +130,7 @@ def check_paths(failures):
 
 def check_links(failures):
     for md in ROOT.rglob("*.md"):
-        if ".git" in md.parts:
+        if ".git" in md.parts or "node_modules" in md.parts:
             continue
         text = md.read_text(encoding="utf-8", errors="replace")
         for target in LINK_RE.findall(text):

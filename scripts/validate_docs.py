@@ -29,7 +29,8 @@ TEST_ID_RE = re.compile(r"\b([A-Z]{2,}-(?:\d+))\b")
 
 
 def markdown_files():
-    return [p for p in ROOT.rglob("*.md") if ".git" not in p.parts]
+    return [p for p in ROOT.rglob("*.md")
+            if ".git" not in p.parts and "node_modules" not in p.parts]
 
 
 def read(rel):

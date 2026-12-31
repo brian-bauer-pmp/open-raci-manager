@@ -186,3 +186,53 @@ recommendations:
   and M02 planning documentation merged to `main` together via
   PR #8 (9c355b5). Recorded as an explicit exception to strict
   milestone separation, limited to planning artifacts.
+
+## M02-IMPL-1: Foundation implementation Cycle 1 authorized (DEVIN-012)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian (DEVIN-012 assignment)
+- **Decision:** Authorize M02 implementation Cycle 1 on branch
+  `m02/foundation-cycle1`: modular-monolith skeleton (FastAPI +
+  React/TS), Docker dev setup, foundational Alembic migrations
+  with safe run/rollback, one-Accountable-per-row-and-version
+  enforcement, atomic publish + immutable history, 4 roles +
+  scoped signatory grants, dev-only identity refused in deployed
+  mode, minimal foundation APIs, tests (D1/D2/D3 + negatives +
+  unit/integration/authz + smoke). Explicitly NOT authorized:
+  M03–M07 features, spreadsheet processing, GUI workflows,
+  deployment, merges.
+- **Evidence:** DEVIN-012 assignment; M02_PLANNING_LEDGER
+  §DEVIN-012.
+
+## P12-ADD: Principal Frontend Experience and Interaction Architect added (DEVIN-012 addendum)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian (addendum to DEVIN-012)
+- **Decision:** Expand simulated review roster from 20 to **21
+  personas** — add P12 (15+ yrs frontend engineering, enterprise
+  UX/UI, interaction architecture, React/TS, design systems,
+  frontend performance). P12 owns visual excellence, interaction
+  quality, design-system consistency, frontend responsiveness;
+  coordinates with P08/V04 on accessibility — WCAG 2.2 AA remains
+  the baseline. M02 scope limited to scaffold + design-system
+  review; UI tests marked NOT YET TESTABLE until M04; measurable
+  UI checks (visual regression, responsive/cross-browser,
+  interaction E2E, Core Web Vitals LCP/INP/CLS) defined for
+  M04/M07 with thresholds/environments still OPEN.
+- **Evidence:** SME_PERSONAS.md §P12; TESTING_ARCHITECTURE.md
+  §Frontend experience quality gates; MILESTONES.md M02/M04/M07.
+
+## UIQ-1: UI quality rubric UI-01…17 + 21-persona review canonicalized (DEVIN-012 addendum)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian (addendum to DEVIN-012)
+- **Decision:** Canonical UI acceptance rubric (17 dimensions,
+  milestone gates M02/M03–M05/M04/M06/M07) and per-persona review
+  matrix recorded in `docs/testing/UI_QUALITY_CHECKLIST.md`;
+  linked from TESTING_ARCHITECTURE, TRACEABILITY, SME_PERSONAS,
+  M02 ledger. Verdicts limited to PASS/CONDITIONAL/FAIL/NOT YET
+  TESTABLE with evidence required for PASS. Test-cleanup
+  privilege bypass reviewed and guarded (R-17 MITIGATED).
+- **Evidence:** docs/testing/UI_QUALITY_CHECKLIST.md;
+  backend/tests/conftest.py guard; executed denial/remote-refusal
+  checks 2026-12-31.
