@@ -210,6 +210,20 @@ required.
   open decisions, CONDITIONAL GO. WP4: 22-persona review
   9P/13C/0F. Docs-only; no closures.
 
+- **DEVIN-021 (2026-12-31):** M02 doc ratification + final
+  acceptance on `docs/devin-021-m02-ratification` (baseline
+  main @ e7266a9; PR #50 merged verified; #22/#35/#43/#45
+  CLOSED by Brian verified). WP1: M02_DOCUMENT_RATIFICATION_
+  PACKETS.md — 16 M02 doc issues packeted (5 ACCEPT-AS-WRITTEN,
+  6 ACCEPT-WITH-CORRECTION, 5 DEFER); #42 retro v0.2
+  ratification-ready proposal. WP2: #47 residuals split → new
+  issues #51 (D-02 durations), #52 (D-03 roster), #53 (D-04
+  pytest check); #47 stays OPEN. WP3: protection still
+  validate-only — BLOCKED gate, Brian steps in
+  CI_GATING_PROPOSAL.md. WP4: acceptance packet v0.3 —
+  CONDITIONAL GO, M02 not closed. WP5: 22-persona 9P/13C/0F.
+  Docs/governance only.
+
 - **DEVIN-020 corrections (2026-12-31):** Brian's final-corrections
   instruction applied on PR #50 branch. Corrected open-issue
   count 30→**33** (verified `gh issue list`); #23 row added to

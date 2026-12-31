@@ -817,3 +817,25 @@ weakened (PUT failed closed; GET confirms validate-only).
 Note: earlier TEST_EVIDENCE lines citing "30 open issues" were
 inaccurate counts (the enumeration itself was complete at 33);
 this entry supersedes them per append-only convention.
+
+## DEVIN-021 — M02 ratification evidence (UTC 2026-12-31)
+
+Baseline: PR #50 MERGED verified (`gh pr view 50` → mergeCommit
+e7266a9c4520ac11b038b01e4efec5286e251e8b, mergedAt
+2026-12-31T17:27:46Z). Issues #22/#35/#43/#45 verified CLOSED
+(closedAt 17:28:56–17:29:42Z). Open issues now 29 (+3 new
+residual issues #51–#53 created this cycle → 32 tracked items;
+open count re-verified below).
+
+| Check | Command | Result |
+|---|---|---|
+| Merge/close proof | `gh pr view 50` + `gh issue view` ×4 | MERGED e7266a9; all 4 issues CLOSED |
+| Open inventory | `gh issue list --state open` | 29 pre-existing + #51/#52/#53 created = 32 open |
+| Branch protection | `gh api .../branches/main/protection` | contexts=["validate"] — pytest STILL not required; BLOCKED gate stands (#53) |
+| Validators | validate_repo.py; validate_docs.py D2/D3; parity | PASS / PASS / PASS / PASS |
+| Negative fixtures | unapproved-DRAFT-as-accepted check on packets | all packet recs are recommendations; headers unchanged; no ACCEPT recorded as Brian approval |
+| GitHub CI PR #<DEVIN-021> | `gh pr checks` | validate + pytest (recorded in report) |
+
+Notes: no protection weakening attempted this cycle (prior 404
+documented); no issue closed by Devin; #47 left OPEN with
+split comment.

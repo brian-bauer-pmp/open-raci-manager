@@ -210,3 +210,23 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
 - **N/A:** unit/integration/security/concurrency/a11y/perf —
   docs-only corrections; CI pytest executes on PR.
 - **Control ID:** CTRL-026.
+
+## DEVIN-021 execution record (M02 ratification + final acceptance)
+
+- **Scope:** docs/governance only — WP1 ratification packets
+  (16 M02 doc issues), #42 retro v0.2 proposal, WP2 #47 split
+  (issues #51–#53 created, #47 commented, not closed), WP3
+  protection verification, WP4 acceptance packet v0.3, WP5
+  22-persona review.
+- **Categories:** D1 (merge/close baseline proof, doc paths/
+  versions, unique IDs, issue states, CI protection state),
+  D2 (architecture/code/doc accuracy, approved-vs-proposed,
+  milestone boundaries), D3 (req→control→issue→test→evidence→
+  persona→risk→approval→PR), negatives (false-closed baseline,
+  unapproved DRAFT marked accepted, missing test evidence,
+  duplicate persona ID, missing required CI check — all must
+  be detected; positive fixture passes).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  docs-only; backend suite unchanged (75/75 last verified
+  DEVIN-018); CI pytest executes on this PR.
+- **Control IDs:** CTRL-027..031.
