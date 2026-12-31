@@ -8,6 +8,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.api.errors import ApiError
 from app.api.routes_admin import router as admin_router
 from app.api.routes_health import router as health_router
+from app.api.routes_me import router as me_router
 from app.api.routes_raci import router as raci_router
 from app.config import settings
 from app.services.publish import PublishError
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(raci_router)
     app.include_router(admin_router)
+    app.include_router(me_router)
     return app
 
 

@@ -132,7 +132,7 @@ Problem details: `type`, `title`, `status`, `detail`,
 OpenAPI 3.1 spec generated from FastAPI; schema snapshot tests
 (contract tests, T2) in CI; breaking changes require `/api/v2/`.
 
-## Implementation status (DEVIN-013 / Cycle 2)
+## Implementation status (DEVIN-015 / Cycle 4)
 
 Implemented and verified (`backend/app/api/`, tests in
 `backend/tests/`):
@@ -150,12 +150,35 @@ Implemented and verified (`backend/app/api/`, tests in
 | GET /users, POST /users, GET/PATCH /users/{id} | `GET/POST /api/v1/users`, `GET/PATCH /api/v1/users/{id}` — global U01 only, paginated, audited | Implemented C3 |
 | POST /users/{id}/roles | `POST /api/v1/users/{id}/roles` — scoped U01 coverage required; no self-escalation beyond grantor coverage | Implemented C3 |
 | GET/POST /signatory-grants, POST .../revoke, .../renew | `GET/POST /api/v1/signatory-grants`, `POST /api/v1/signatory-grants/{id}/revoke|renew` — scoped U01, self-grant/self-renewal denied, 90-day cap, >90d extensions fail CLOSED (approver roster OPEN) | Implemented C3 |
+| GET /me | `GET /api/v1/me` — principal identity, roles, signatory grants, preferences | Implemented C4 |
+| GET/PUT /me/preferences | `GET/PUT /api/v1/me/preferences` — own prefs only, partial upsert, `font_size` CHECK-validated, audited | Implemented C4 |
+| PATCH /matrices/{id} | `PATCH /api/v1/matrices/{id}` — draft-only name edit | Implemented C4 |
 
 **Cycle-3 additions:** all mutations emit `audit_events`
 (`user.create`, `user.update`, `user_role.grant`,
 `signatory_grant.create|revoke|renew`) with before/after refs.
 Errors use `ApiError` → `application/problem+json` (`Request failed`
 title; publish errors keep `Publish failed`).
+
+**Cycle-4 additions (DEVIN-015):**
+- `user_roles` multi-scope grants (migration `0004`): surrogate
+  `id` PK + `UNIQUE NULLS NOT DISTINCT (user_id, role_code,
+  scope_type, scope_id)` + `ck_user_role_scope_pair` — same role
+  allowed at distinct scopes; exact duplicates (incl. global)
+  still 409. Cycle-3 single-scope limitation removed.
+- **Denial auditing:** authorization/policy denials on admin
+  endpoints (`user.*`, `user_role.grant`, `signatory_grant.*`)
+  write `<action>.denied` audit events (committed before the
+  error is raised; actor_role records the real caller).
+- **U04 draft-edit (T4):** `POST /matrices`, row create,
+  assignment PUT and `PATCH /matrices/{id}` now allow U04 holding
+  a scope grant covering the target — U04 must have created the
+  matrix (`created_by`) and it must be `status='draft'`; publish
+  remains U01-only (NA-02). Non-covered/invisible matrices →
+  404 no-leak; visible-but-not-editable → 403.
+- `scripts/generate_ts_types.py` generates
+  `frontend/src/api/openapi-types.ts` from the OpenAPI snapshot —
+  regenerate in the same commit as any intentional API change.
 
 **OpenAPI contract test (T5):** `backend/tests/openapi.snapshot.json`
 is a deterministic (sort_keys) snapshot of `app.openapi()`;
@@ -179,12 +202,13 @@ same commit and are called out in the PR; breaking changes require
   Non-breaking alignment only: no contract change made; if Brian
   approves first-class drafts later, `/drafts` can be added as a
   new resource without breaking existing paths.
-- `POST /matrices` contract allows U04 draft creation; currently
-  U01 only (U04 draft-edit scope deferred).
-- Auth (`/auth/*`), transfers, imports/exports,
-  reconciliation, reports, preferences endpoints: **not yet
-  implemented** (later cycles; entities exist for transfers since
-  migration 0002).
+- `POST /matrices` contract allows U04 draft creation — **implemented
+  C4** (own-draft, scope-covered, draft-status only; see Cycle-4
+  additions above).
+- Auth (`/auth/*` — login/logout/session), transfers,
+  imports/exports, reconciliation, reports: **not yet implemented**
+  (later cycles; entities exist for transfers since migration
+  0002). `/me` + `/me/preferences` implemented C4.
 
 **Error model:** all errors return `application/problem+json`
 with `type/title/status/detail/request_id`; `X-Request-Id` header

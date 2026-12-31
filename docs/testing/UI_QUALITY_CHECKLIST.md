@@ -231,3 +231,42 @@ UI-dependent obligations remain governed by the Cycle-1 matrix.
 P11, V01, V02, V03} · CONDITIONAL 8 {U04, P04, P05, P06, P08, P12,
 V04, V05} · NOT YET TESTABLE 0 · FAIL 0. 13 + 8 = 21 ✓
 Each persona appears exactly once.
+
+## M02 Cycle-4 simulated review (DEVIN-015, 2026-12-31)
+
+SIMULATED persona review — backend/API scope only; no UAT claims.
+Cycle-4 deltas: multi-scope role grants (0004), admin denial
+auditing, U04 own-draft scoped editing + PATCH /matrices/{id},
+/me + /me/preferences, OpenAPI→TS types, CI reliability eval,
+governance/label/project reconciliation.
+
+| Persona | Focus | Verdict | Evidence | Residual gap | Severity | Mitigation | Milestone |
+|---------|-------|---------|----------|--------------|----------|------------|-----------|
+| U01 Admin | Admin paths + audit | PASS | Denial auditing added; 75 tests | — | — | — | — |
+| U02 Executive | Audit summary | PASS | Unchanged; prefs endpoint added | — | — | — | — |
+| U03 Reader | Cross-tenant isolation | PASS | No-leak 404s preserved under new edit paths | — | — | — | — |
+| U04 Contributor | Draft-edit authz | CONDITIONAL | Own-draft+scope+draft-status enforced; publish 403 (NA-02); 4 tests | Draft-edit UX/workflow still absent (M04) | Medium | M04 UI | M04 |
+| P01 Product Owner | Governance/scope | PASS | Cycle-4 scope honored; no unauthorized work | — | — | — | — |
+| P02 Enterprise Architect | Architecture integrity | PASS | 0004 schema change clean; module boundaries held | — | — | — | — |
+| P03 Engineering Manager | Schema/API quality | PASS | 0004 verified up/down/up; scope module unchanged; ApiError separation kept | — | Low | Schema change under control | M04+ |
+| P04 PMO | Approval entities | CONDITIONAL | Unchanged | Approver roster OPEN; quorum M06 | Medium | M06 | M06 |
+| P05 Data Migration | Import readiness | CONDITIONAL | Unchanged | — | — | M03–M05 | M03–M05 |
+| P06 Business Analyst | Error contract | CONDITIONAL | problem+json + request_id consistent; *.denied events | Form UX absent | Low | M04 | M04 |
+| P07 Security Architect | Authz/DB guards | PASS | Denial-audit gap CLOSED; multi-scope grants can't widen (scope checks unchanged); half-scope CHECK | — | — | — | — |
+| P08 UX/A11y | Tokens | CONDITIONAL | Unchanged | WCAG AA unmeasured | High | axe+AT M04 | M04 |
+| P09 AI Architect | AI boundary | PASS | No AI surface | — | — | — | — |
+| P10 DevSecOps | CI/ops | PASS | pytest CI reliability evaluated (4/4 green); timeout+concurrency hardening; still non-required per G9 | Required-promotion decision ≥M03 | Medium | Brian approval M03 | M03 |
+| P11 OSS Maintainer | Deps | PASS | No new runtime deps; generator is stdlib-only | — | — | — | — |
+| P12 Frontend Architect | Token/type foundations | CONDITIONAL | openapi-types.ts generated + tsc PASS | Measurable UI gates M04/M07 | Medium | M04/M07 | M04/M07 |
+| V01 TPM Auditor | Evidence honesty | PASS | Actual commands/counts; migration syntax iteration recorded honestly | — | — | — | — |
+| V02 Data Integrity | DB enforcement | PASS | 0004 NULLS NOT DISTINCT + CHECK proven; 75 tests | — | — | — | — |
+| V03 Security Auditor | Negative coverage | PASS | New negatives: multi-scope dup, half-scope, U04 others'-draft/out-of-scope/locked/publish, denial audit | — | — | — | — |
+| V04 A11y/UX Auditor | A11y | CONDITIONAL | Unchanged | Independent audit owed M04 | High | M04 | M04 |
+| V05 Release Assurance | Gates | CONDITIONAL | Cycle-4 evidence complete | UI thresholds OPEN | Medium | Brian thresholds + M07 | M07 |
+
+**Tally:** PASS 13 {U01, U02, U03, P01, P02, P03, P07, P09, P10,
+P11, V01, V02, V03} · CONDITIONAL 8 {U04, P04, P05, P06, P08, P12,
+V04, V05} · NOT YET TESTABLE 0 · FAIL 0. 13 + 8 = 21 ✓
+Each persona appears exactly once. U04 stays CONDITIONAL — draft-edit
+*authorization* is implemented and tested, but the contributor UX
+workflow remains M04 scope; no inflation claimed.

@@ -190,10 +190,14 @@ def test_cross_tenant_denial(client, db, seed):
     m2 = RaciMatrix(id=uuid.uuid4(), project_id=proj2.id, name="Secret",
                     created_by=seed["admin"].id)
     db.add(m2); db.commit()
-    # give reader a U03 grant scoped to org1 only
-    ur = UserRole(user_id=seed["reader"].id, role_code="U03",
-                  scope_type="org", scope_id=seed["org"].id)
-    db.merge(ur); db.commit()
+    # give reader a U03 grant scoped to org1 only — replace the
+    # seed's global grant (migration 0004 allows multiple scoped
+    # grants per role, so the old row must be removed explicitly)
+    db.query(UserRole).filter(
+        UserRole.user_id == seed["reader"].id).delete()
+    db.add(UserRole(user_id=seed["reader"].id, role_code="U03",
+                    scope_type="org", scope_id=seed["org"].id))
+    db.commit()
     r = client.get(f"/api/v1/matrices/{m2.id}",
                    headers=_hdr(client, client.reader_id))
     assert r.status_code == 404  # no existence leak
@@ -291,4 +295,95 @@ def test_expired_signatory_grant_denied(client, db, seed):
     r = client.post(f"/api/v1/matrices/{mid}/publish",
                     json={"expected_version": 1},
                     headers=_hdr(client, client.reader_id))
+    assert r.status_code == 403
+
+
+# ------------------------------------------------- U04 draft-edit (C4)
+
+def _mk_u04(db, scope_type="project", scope_id=None, org_id=None):
+    u = User(id=uuid.uuid4(),
+             email=f"u04-{uuid.uuid4().hex[:8]}@example.test",
+             display_name="Contributor")
+    db.add(u); db.flush()
+    db.add(UserRole(user_id=u.id, role_code="U04",
+                    scope_type=scope_type, scope_id=scope_id))
+    db.commit()
+    return u
+
+
+def test_u04_draft_edit_lifecycle(client, db, seed):
+    """U04 with project-scoped grant: create draft, add row,
+    assignment, rename — all allowed on OWN draft in scope."""
+    u4 = _mk_u04(db, "project", seed["project"].id)
+    h = _hdr(client, str(u4.id))
+    r = client.post("/api/v1/matrices",
+                    json={"project_id": str(seed["project"].id),
+                          "name": "U04 draft"},
+                    headers=h)
+    assert r.status_code == 201, r.text
+    mid = r.json()["id"]
+    r = client.post(f"/api/v1/matrices/{mid}/rows",
+                    json={"seq": 1, "name": "Act"}, headers=h)
+    assert r.status_code == 201, r.text
+    rid = r.json()["id"]
+    r = client.put(f"/api/v1/rows/{rid}/assignments",
+                   json={"person_id": str(seed["p1"].id),
+                         "raci_value": "A"}, headers=h)
+    assert r.status_code in (200, 201), r.text
+    r = client.patch(f"/api/v1/matrices/{mid}",
+                     json={"name": "Renamed"}, headers=h)
+    assert r.status_code == 200 and r.json()["name"] == "Renamed"
+    # U04 still cannot publish (NA-02) even on own draft
+    r = client.post(f"/api/v1/matrices/{mid}/publish",
+                    json={"expected_version": 1}, headers=h)
+    assert r.status_code == 403
+
+
+def test_u04_cannot_edit_others_draft(client, db, seed):
+    u4 = _mk_u04(db, "project", seed["project"].id)
+    h = _hdr(client, str(u4.id))
+    mid, rid = _full_draft(client, seed)  # created_by admin
+    r = client.post(f"/api/v1/matrices/{mid}/rows",
+                    json={"seq": 9, "name": "X"}, headers=h)
+    assert r.status_code == 403
+    r = client.put(f"/api/v1/rows/{rid}/assignments",
+                   json={"person_id": str(seed["p2"].id),
+                         "raci_value": "C"}, headers=h)
+    assert r.status_code == 403
+    r = client.patch(f"/api/v1/matrices/{mid}",
+                     json={"name": "Hijack"}, headers=h)
+    assert r.status_code == 403
+
+
+def test_u04_out_of_scope_denied(client, db, seed):
+    other_org = Organization(id=uuid.uuid4(), name="Elsewhere")
+    db.add(other_org); db.flush()
+    other_proj = Project(id=uuid.uuid4(), org_id=other_org.id,
+                         name="OP")
+    db.add(other_proj); db.commit()
+    u4 = _mk_u04(db, "project", other_proj.id)
+    h = _hdr(client, str(u4.id))
+    # cannot create in seed project (outside U04 coverage)
+    r = client.post("/api/v1/matrices",
+                    json={"project_id": str(seed["project"].id),
+                          "name": "X"}, headers=h)
+    assert r.status_code == 403
+    # and cannot even see admin's matrix there (no-leak 404)
+    mid, _ = _full_draft(client, seed)
+    r = client.get(f"/api/v1/matrices/{mid}", headers=h)
+    assert r.status_code == 404
+
+
+def test_u04_locked_matrix_not_editable(client, db, seed):
+    u4 = _mk_u04(db, "project", seed["project"].id)
+    h = _hdr(client, str(u4.id))
+    r = client.post("/api/v1/matrices",
+                    json={"project_id": str(seed["project"].id),
+                          "name": "Lock test"}, headers=h)
+    mid = r.json()["id"]
+    m = db.get(RaciMatrix, uuid.UUID(mid))
+    m.status = "locked"
+    db.commit()
+    r = client.post(f"/api/v1/matrices/{mid}/rows",
+                    json={"seq": 1, "name": "X"}, headers=h)
     assert r.status_code == 403

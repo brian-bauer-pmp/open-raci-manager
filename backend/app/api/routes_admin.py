@@ -27,7 +27,6 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_principal
 from app.api.errors import ApiError
-from app.auth.permissions import require_role
 from app.auth.principal import Principal
 from app.auth.scope import covered_by_u01, scope_exists
 from app.models.tables import (
@@ -41,14 +40,47 @@ VALID_STATUSES = ("active", "suspended", "disabled")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
+def _actor_role(principal: Principal) -> str | None:
+    codes = sorted({r.code for r in principal.roles})
+    return ",".join(codes) if codes else None
+
+
 def _audit(db: Session, principal: Principal, action: str,
            entity_type: str, entity_id: uuid.UUID,
            before: dict | None = None,
            after: dict | None = None) -> None:
     db.add(AuditEvent(
         actor_user_id=principal.user_id,
-        actor_role="U01", action=action, entity_type=entity_type,
-        entity_id=entity_id, before_ref=before, after_ref=after))
+        actor_role=_actor_role(principal), action=action,
+        entity_type=entity_type, entity_id=entity_id,
+        before_ref=before, after_ref=after))
+
+
+def _audit_denied(db: Session, principal: Principal,
+                  attempted: str, entity_type: str,
+                  entity_id: uuid.UUID, reason: str) -> None:
+    """Record a denied privileged attempt, then let caller raise.
+    Committed immediately so the denial survives the exception;
+    entity_id is the target resource when known, else the actor
+    (entity_type='access' marks endpoint-level denials)."""
+    db.add(AuditEvent(
+        actor_user_id=principal.user_id,
+        actor_role=_actor_role(principal),
+        action=f"{attempted}.denied", entity_type=entity_type,
+        entity_id=entity_id,
+        after_ref={"reason": reason}))
+    db.commit()
+
+
+def _deny(db: Session, principal: Principal, attempted: str,
+          entity_type: str, entity_id: uuid.UUID, reason: str,
+          status: int = 403) -> None:
+    _audit_denied(db, principal, attempted, entity_type, entity_id,
+                  reason)
+    if status == 403:
+        from app.auth.permissions import Forbidden
+        raise Forbidden(reason)
+    raise ApiError(status, reason)
 
 
 def _user_out(db: Session, u: User) -> dict:
@@ -63,21 +95,33 @@ def _user_out(db: Session, u: User) -> dict:
                       for r in roles]}
 
 
-def _require_global_u01(principal: Principal) -> None:
-    require_role(principal, "U01")  # global (unscoped) grant only
+def _has_global_u01(principal: Principal) -> bool:
+    return any(r.code == "U01" and r.scope_type is None
+               for r in principal.roles)
+
+
+def _require_global_u01(principal: Principal, db: Session,
+                        attempted: str, entity_type: str,
+                        entity_id: uuid.UUID) -> None:
+    if not _has_global_u01(principal):
+        _deny(db, principal, attempted, entity_type, entity_id,
+              "Requires global role U01")
 
 
 def _require_scope_admin(principal: Principal, db: Session,
                          scope_type: str | None,
-                         scope_id: uuid.UUID | None) -> None:
+                         scope_id: uuid.UUID | None,
+                         attempted: str, entity_type: str,
+                         entity_id: uuid.UUID) -> None:
     """Caller must hold U01 covering the administered scope.
     'global'/None targets require a global U01 grant."""
     if scope_type in (None, "global"):
-        _require_global_u01(principal)
+        _require_global_u01(principal, db, attempted,
+                            entity_type, entity_id)
         return
     if not covered_by_u01(principal, db, scope_type, scope_id):
-        from app.auth.permissions import Forbidden
-        raise Forbidden("U01 grant does not cover target scope")
+        _deny(db, principal, attempted, entity_type, entity_id,
+              "U01 grant does not cover target scope")
 
 
 # ---------------------------------------------------------------- users
@@ -106,7 +150,8 @@ def list_users(principal: Principal = Depends(get_principal),
                limit: int = Query(50, ge=1, le=200),
                offset: int = Query(0, ge=0)) -> dict:
     """User directory is a global resource -> global U01 only."""
-    _require_global_u01(principal)
+    _require_global_u01(principal, db, "user.list", "access",
+                        principal.user_id)
     users = db.scalars(
         select(User).order_by(User.email)
         .offset(offset).limit(limit)).all()
@@ -119,7 +164,8 @@ def list_users(principal: Principal = Depends(get_principal),
 def create_user(body: UserCreate,
                 principal: Principal = Depends(get_principal),
                 db: Session = Depends(get_db)) -> dict:
-    _require_global_u01(principal)
+    _require_global_u01(principal, db, "user.create", "access",
+                        principal.user_id)
     email = body.email.strip().lower()
     if not EMAIL_RE.match(email):
         raise ApiError(422, "Invalid email address")
@@ -143,7 +189,7 @@ def create_user(body: UserCreate,
 def get_user(user_id: uuid.UUID,
              principal: Principal = Depends(get_principal),
              db: Session = Depends(get_db)) -> dict:
-    _require_global_u01(principal)
+    _require_global_u01(principal, db, "user.get", "user", user_id)
     u = db.get(User, user_id)
     if u is None:
         raise ApiError(404, "User not found")
@@ -154,7 +200,8 @@ def get_user(user_id: uuid.UUID,
 def patch_user(user_id: uuid.UUID, body: UserPatch,
                principal: Principal = Depends(get_principal),
                db: Session = Depends(get_db)) -> dict:
-    _require_global_u01(principal)
+    _require_global_u01(principal, db, "user.update", "user",
+                        user_id)
     u = db.get(User, user_id)
     if u is None:
         raise ApiError(404, "User not found")
@@ -200,10 +247,11 @@ def grant_role(user_id: uuid.UUID, body: RoleGrantBody,
             raise ApiError(422, "scope_id required for scoped grant")
         if not scope_exists(db, scope_type, scope_id):
             raise ApiError(404, "Scope target not found")
-    _require_scope_admin(principal, db, scope_type, scope_id)
-    # user_roles PK is (user_id, role_code): one grant per role per
-    # user — multi-scope same-role grants are a documented M02
-    # limitation, not silently allowed.
+    _require_scope_admin(principal, db, scope_type, scope_id,
+                         "user_role.grant", "user", user_id)
+    # Migration 0004 allows the same role at multiple distinct
+    # scopes; uq_user_role_scope NULLS NOT DISTINCT still rejects
+    # exact duplicates (incl. duplicate global grants).
     gr = UserRole(user_id=user_id, role_code=body.role_code,
                   scope_type=scope_type, scope_id=scope_id,
                   granted_by=principal.user_id)
@@ -264,9 +312,9 @@ def list_grants(principal: Principal = Depends(get_principal),
                 offset: int = Query(0, ge=0)) -> dict:
     """U01 sees only grants inside their own coverage — a scoped
     admin cannot enumerate authority outside their scope."""
-    from app.auth.permissions import Forbidden
     if not any(r.code == "U01" for r in principal.roles):
-        raise Forbidden("Requires role U01")
+        _deny(db, principal, "signatory_grant.list", "access",
+              principal.user_id, "Requires role U01")
     q = select(SignatoryGrant).order_by(SignatoryGrant.granted_at)
     if user_id:
         q = q.where(SignatoryGrant.user_id == user_id)
@@ -287,7 +335,8 @@ def create_grant(body: GrantCreate,
     if target is None:
         raise ApiError(404, "User not found")
     if body.user_id == principal.user_id:
-        raise ApiError(403, "Self-grant prohibited (D3/G8)")
+        _deny(db, principal, "signatory_grant.create", "user",
+              body.user_id, "Self-grant prohibited (D3/G8)")
     st = None if body.scope_type == "global" else body.scope_type
     sid = None if body.scope_type == "global" else body.scope_id
     if st is not None:
@@ -295,7 +344,9 @@ def create_grant(body: GrantCreate,
             raise ApiError(422, "scope_id required for scoped grant")
         if not scope_exists(db, st, sid):
             raise ApiError(404, "Scope target not found")
-    _require_scope_admin(principal, db, st, sid)
+    _require_scope_admin(principal, db, st, sid,
+                         "signatory_grant.create", "user",
+                         body.user_id)
     now = datetime.now(timezone.utc)
     cap = now + timedelta(days=MAX_GRANT_DAYS)
     valid_until = body.valid_until or cap
@@ -306,10 +357,12 @@ def create_grant(body: GrantCreate,
     if valid_until > cap:
         # G8: >90-day validity requires independent authorization;
         # approver roster is OPEN -> fail closed, do not invent one.
-        raise ApiError(
-            422, "Grant exceeds the 90-day cap; extensions beyond "
-                 "90 days require independent authorization — "
-                 "approver roster unresolved (BLOCKED)")
+        _deny(db, principal, "signatory_grant.create", "user",
+              body.user_id,
+              "Grant exceeds the 90-day cap; extensions beyond "
+              "90 days require independent authorization — "
+              "approver roster unresolved (BLOCKED)",
+              status=422)
     g = SignatoryGrant(user_id=body.user_id,
                        scope_type=body.scope_type, scope_id=sid,
                        granted_by=principal.user_id,
@@ -338,8 +391,9 @@ def revoke_grant(grant_id: uuid.UUID, body: RevokeBody,
     if g.revoked_at is not None:
         raise ApiError(409, "Grant already revoked")
     if not _grant_covered(principal, db, g):
-        from app.auth.permissions import Forbidden
-        raise Forbidden("U01 grant does not cover grant scope")
+        _deny(db, principal, "signatory_grant.revoke",
+              "signatory_grant", g.id,
+              "U01 grant does not cover grant scope")
     before = _grant_out(g)
     g.revoked_at = datetime.now(timezone.utc)
     g.revoked_by = principal.user_id
@@ -364,20 +418,25 @@ def renew_grant(grant_id: uuid.UUID,
     if g.revoked_at is not None:
         raise ApiError(409, "Cannot renew a revoked grant")
     if g.user_id == principal.user_id:
-        raise ApiError(403, "Self-renewal prohibited (D3/G8)")
+        _deny(db, principal, "signatory_grant.renew",
+              "signatory_grant", g.id,
+              "Self-renewal prohibited (D3/G8)")
     if not _grant_covered(principal, db, g):
-        from app.auth.permissions import Forbidden
-        raise Forbidden("U01 grant does not cover grant scope")
+        _deny(db, principal, "signatory_grant.renew",
+              "signatory_grant", g.id,
+              "U01 grant does not cover grant scope")
     now = datetime.now(timezone.utc)
     granted_at = g.granted_at
     if granted_at.tzinfo is None:
         granted_at = granted_at.replace(tzinfo=timezone.utc)
     cap = granted_at + timedelta(days=MAX_GRANT_DAYS)
     if now >= cap:
-        raise ApiError(
-            422, "Grant is beyond the 90-day window; extensions "
-                 "require independent authorization — approver "
-                 "roster unresolved (BLOCKED)")
+        _deny(db, principal, "signatory_grant.renew",
+              "signatory_grant", g.id,
+              "Grant is beyond the 90-day window; extensions "
+              "require independent authorization — approver "
+              "roster unresolved (BLOCKED)",
+              status=422)
     new_until = min(now + timedelta(days=MAX_GRANT_DAYS), cap)
     if new_until <= g.valid_until:
         raise ApiError(409, "Renewal would not extend validity")

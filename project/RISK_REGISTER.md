@@ -26,6 +26,8 @@ policy-level and remain open until exercised in application code.
 | R-15 | M02 planning docs are PROPOSED; ~10 open decisions (Q1–Q10) could stall implementation | Medium | Medium | MITIGATED 2026-12-30 (DEVIN-009): Brian approved all ten directional choices (crosswalk doc). Residual OPEN sub-decisions: retention durations, perf numbers, quorum default, production platform, IdP/KMS products — tracked in M02_DECISION_PACKAGE §12 | Brian |
 | R-16 | Frontend UI quality/performance unmeasured; scaffold-only in Cycle 1 | Medium | Medium | OPEN — P12 addendum (DEVIN-012): UI tests honestly marked NOT YET TESTABLE until M04; Core Web Vitals thresholds/environments still OPEN for M07 | Devin → Brian (thresholds) |
 | R-17 | Test-teardown disables immutability triggers via owner role | Low | Medium | MITIGATED 2026-12-31 (DEVIN-012 addendum + corrections): `raci_app` proven denied (test-enforced); cleanup requires `RACI_DISPOSABLE_TEST_DB=1` marker + local host + dev/test name (5 negative tests); triggers unweakened | Devin |
+| R-18 | Non-required pytest CI may mask regressions until promotion | Medium | Medium | MONITORING — 4/4 green runs; timeout+concurrency hardened C4; promotion decision deferred to ≥M03 per G9 (Brian) | Devin → Brian |
+| R-19 | Migration 0004 downgrade fails loudly if multi-scope grants exist | Low | Low | MITIGATED — by design (loud failure, not silent privilege change); documented in migration + DATA_MODEL_M02 | Devin |
 
 ## Detailed review
 
@@ -203,3 +205,31 @@ policy-level and remain open until exercised in application code.
   double-guarded; revisit with per-test schema provisioning at M06+.
 - **Recommendation:** keep guard; never reuse owner credentials
   outside disposable local dev/test databases.
+
+### R-18 — Non-required pytest CI
+
+- **Mitigation exists:** yes — workflow runs on every PR/push to
+  main (non-blocking); validate remains required; G9 gates
+  promotion to ≥M03 with Brian approval.
+- **Mitigation tested:** 4/4 green executions (runs 52901308319,
+  52901324636, 52901433385, 52906386847); timeout-minutes +
+  concurrency added C4.
+- **Residual risk:** Medium — a red pytest run does not block
+  merge while non-required; regressions could land if reviewers
+  ignore the check.
+- **Evidence:** .github/workflows/backend-tests.yml,
+  TEST_EVIDENCE.md DEVIN-015.
+- **Recommendation:** keep MONITORING; revisit at M03 planning.
+
+### R-19 — Migration 0004 downgrade limitation
+
+- **Mitigation exists:** yes — documented loud-failure semantics;
+  downgrade only intended for pre-Cycle-4 data.
+- **Tested:** downgrade -1 + upgrade head verified on disposable
+  dev DB (no multi-scope rows present).
+- **Residual risk:** Low — operational surprise only if rollback
+  attempted after multi-scope grants exist; correct behavior is
+  refusal, not data loss.
+- **Evidence:** alembic/versions/0004_multi_scope_roles.py,
+  DATA_MODEL_M02.md implementation note.
+- **Recommendation:** keep MITIGATED; no action.

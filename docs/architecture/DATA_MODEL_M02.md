@@ -27,12 +27,15 @@ app_roles(
 )
 
 user_roles(
+  id uuid PK,               -- surrogate PK (migration 0004)
   user_id uuid FK->users,
   role_code text FK->app_roles,
-  scope_org_id uuid NULL,     -- optional org scoping
+  scope_type text NULL,     -- 'org'|'project'|'matrix'; NULL=global
+  scope_id uuid NULL,
   granted_by uuid FK->users,
   granted_at timestamptz,
-  PRIMARY KEY (user_id, role_code, scope_org_id)
+  UNIQUE NULLS NOT DISTINCT (user_id, role_code, scope_type, scope_id),
+  CHECK ((scope_type IS NULL) = (scope_id IS NULL))
 )
 
 sessions(
@@ -64,11 +67,14 @@ signatory_grants(         -- Q3: explicit, scoped, time-limited,
 )
 ```
 
-> **Implementation note (Cycle 3):** `user_roles` PK is
-> `(user_id, role_code)` in the shipped schema — a user can hold a
-> given role at only ONE scope. Multi-scope same-role grants are a
-> documented M02 limitation; widening requires a schema change under
-> change control.
+> **Implementation note (Cycle 4):** migration `0004` replaced the
+> Cycle-3 `(user_id, role_code)` PK with a surrogate `id` PK plus
+> `UNIQUE NULLS NOT DISTINCT (user_id, role_code, scope_type,
+> scope_id)` and `ck_user_role_scope_pair` (scope pair must be both
+> NULL or both set). Same role may now be held at multiple distinct
+> scopes; exact duplicates — including duplicate global grants —
+> are still rejected. Downgrade restores the Cycle-3 PK and fails
+> loudly if multi-scope rows exist (by design).
 
 ### RACI domain
 

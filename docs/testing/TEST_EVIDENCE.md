@@ -582,3 +582,67 @@ New/expanded tests in `test_ownership_db.py` (all PASS):
   branch protection per G9; result on PR #29: **PASS** — run 52901324636 (31s), all 64
 tests green in GitHub Actions on first execution. Remains
 NON-REQUIRED; `validate` is still the only required check.
+
+## DEVIN-015 — M02 Foundation Implementation, Cycle 4 (2026-12-31 UTC)
+
+Authorized scope: multi-scope role grants, admin denial auditing,
+U04 draft-edit authorization, /me + preferences endpoints,
+OpenAPI-generated TS types, pytest CI reliability evaluation,
+M02 closure-readiness matrix, GitHub Project/labels/issue-log
+reconciliation (addenda). NOT authorized: merge, M02 closure,
+M03–M07, transfer workflows, Cycle 5.
+
+### Code + migration evidence
+- Migration `0004_multi_scope_roles`: surrogate `id` PK +
+  `UNIQUE NULLS NOT DISTINCT (user_id, role_code, scope_type,
+  scope_id)` + `ck_user_role_scope_pair`. `alembic upgrade head` /
+  `downgrade -1` / `upgrade head` → clean; head = 0004.
+- Iteration note: initial PK-based approach was impossible
+  (PK columns cannot be NULL) — corrected to surrogate PK before
+  commit; `PRIMARY KEY ... NULLS NOT DISTINCT` is not valid
+  PostgreSQL syntax (verified against PG 16.16).
+- `test_admin_api.py` +3: same-role multi-scope grants coexist
+  (project×2 + org + global), exact dup → 409 incl. duplicate
+  global (NULLS NOT DISTINCT), half-scope pair rejected at DB
+  (ck_user_role_scope_pair), denial auditing (`*.denied` events,
+  real actor_role).
+- `test_integration.py` +4: U04 project-scoped draft lifecycle
+  (create/row/assignment/rename), cannot edit others' drafts
+  (403), out-of-scope create 403 + invisible matrix 404, locked
+  matrix not editable; U04 publish still 403 (NA-02).
+- `test_me.py` (new, 4): /me principal payload, 401 unauth,
+  preferences roundtrip + per-user isolation + font_size 422 +
+  audit event, /me embeds prefs.
+- `test_openapi_contract.py`: snapshot REGENERATED for new
+  endpoints (PATCH /matrices/{id}, /me, /me/preferences) —
+  intentional change, same commit, per change control.
+
+### Test runs (UTC 2026-12-31)
+- `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`
+  → **75 passed / 0 failed** (10.64s) — up from 64.
+- `pytest tests/test_admin_api.py` → 19 passed; `test_me.py` →
+  4 passed; `test_integration.py` → 19 passed.
+- Frontend `tsc --noEmit` (node:20-alpine container) → PASS with
+  generated `openapi-types.ts`.
+
+### CI reliability evaluation (T7)
+- `backend-tests.yml` history: 4/4 green runs (runs 52901308319,
+  52901324636, 52901433385, 52906386847), ~31s each.
+- Hardening added: `timeout-minutes: 15`, PR-scoped
+  `concurrency.cancel-in-progress`. Still NON-REQUIRED per G9 —
+  promotion to required deferred to ≥M03 with Brian's approval.
+- Residual: mutable `postgres:16-alpine` tag; no test retries;
+  single-job suite. Recorded as R-18.
+
+### GitHub governance (addenda)
+- Labels created/verified: `Defect`, `document`, `MVP`
+  (`enhancement` reused — exact match already existed).
+- Open issues classified: #3–#6, #10–#23 → `MVP` (+`document`
+  on doc-producing items); #30–#33 milestone tracking issues
+  created for M03–M06 (previously no issues) → `MVP`+`document`.
+- Project #4: issues #30–#33 added (Backlog); #1 → Done (closed);
+  #11/#12/#14/#15/#18/#23 → In Progress (active Cycle evidence);
+  PRs #27/#28/#29 added as Done items.
+- `project/ISSUE_LOG.md` + `project/RISK_REGISTER.md` updated;
+  R-18 (non-required pytest CI) + R-19 (0004 downgrade loud-fail)
+  added.

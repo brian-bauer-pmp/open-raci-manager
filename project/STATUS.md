@@ -110,3 +110,15 @@
   DISTINCT); OpenAPI snapshot contract test; non-required backend
   pytest CI (G9); /drafts decision recommended (defer to M04,
   pending Brian). 62/64 tests pass. Awaiting PR review.
+
+- DEVIN-015 (M02 Cycle 4, authorized by Brian + Project/labels
+  addenda): PR #29 verified merged (98866b4); branch
+  `m02/foundation-cycle4`. Multi-scope role grants (migration
+  0004, UNIQUE NULLS NOT DISTINCT); admin denial auditing
+  (`*.denied` events); U04 own-draft scoped editing + PATCH
+  /matrices/{id}; /me + /me/preferences; OpenAPI→TS type
+  generation; pytest CI timeout/concurrency hardening (still
+  non-required); closure-readiness matrix. 75/75 tests pass.
+  Governance: labels Defect/document/MVP created + issues
+  classified; milestone tracking issues #30–#33 filed for
+  M03–M06; Project #4 statuses synced. Awaiting PR review.

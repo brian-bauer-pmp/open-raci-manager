@@ -77,19 +77,35 @@ class AppRole(Base):
 
 
 class UserRole(Base):
-    """Role grant with optional scope narrowing (Q2/D-series):
-    scope_type 'org'|'project'|'matrix' + scope_id; NULL = global."""
+    """Role grant with optional scope narrowing (Q2/D-series/A2):
+    scope_type 'org'|'project'|'matrix' + scope_id; NULL pair =
+    global. Surrogate PK `id` + UNIQUE NULLS NOT DISTINCT on
+    (user, role, scope_type, scope_id) — same role allowed at
+    multiple distinct scopes, duplicates (incl. global) rejected
+    (migration 0004; NULLS NOT DISTINCT not expressible in
+    SQLAlchemy 2.0 — migrations remain the schema source of truth)."""
     __tablename__ = "user_roles"
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid, ForeignKey("users.id"), primary_key=True)
+        Uuid, ForeignKey("users.id"), nullable=False)
     role_code: Mapped[str] = mapped_column(
-        Text, ForeignKey("app_roles.code"), primary_key=True)
+        Text, ForeignKey("app_roles.code"), nullable=False)
     scope_type: Mapped[str | None] = mapped_column(Text, nullable=True)
     scope_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
     granted_by: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("users.id"), nullable=True)
     granted_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now())
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "role_code", "scope_type", "scope_id",
+            name="uq_user_role_scope"),
+        CheckConstraint(
+            "(scope_type IS NULL AND scope_id IS NULL) OR "
+            "(scope_type IS NOT NULL AND scope_id IS NOT NULL)",
+            name="ck_user_role_scope_pair"),
+    )
 
     user: Mapped[User] = relationship(
         back_populates="roles", foreign_keys=[user_id])
