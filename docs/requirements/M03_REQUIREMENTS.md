@@ -119,3 +119,34 @@ odfpy) · B-03 APPROVED DIRECTION · B-04 APPROVED DIRECTION ·
 B-05 OPEN/BLOCKED FOR PRODUCTION · B-06 PROPOSED ONLY.
 Directions ≠ requirement approval — all 29 REQs remain PROPOSED
 pending M03 implementation authorization.
+
+## M03a implementation status (DEVIN-025, 2026-12-31)
+
+Internal split per Brian's R-05 acceptance: **M03a** = parsing,
+validation, templates, ephemeral staging (implemented, tests
+executed); **M03b** = export, round-trip, production entrypoints,
+persistence (NOT authorized). REQ-level mapping:
+
+- REQ-01/02 templates: PARTIAL — generators implemented
+  (XLSX+ODS); download endpoint is M03b.
+- REQ-03 boundaries: PARTIAL — documented in scope map; full
+  SPREADSHEET_SPEC update pending M03b.
+- REQ-04 fixtures: PARTIAL — synthetic in-test fixtures; versioned
+  corpus pending.
+- REQ-05/06/07 mapping/validation/ambiguity: PARTIAL — engine +
+  tests done; directory lookup is injectable stub (real matching M05).
+- REQ-08 safe rejection: PARTIAL — in-memory staging, no partial
+  persistence proven; durable job state is M03b+schema.
+- REQ-09 job lifecycle: PARTIAL — ImportSession state machine
+  (in-memory); persistence/events M03b.
+- REQ-10/14 audit: NOT STARTED — no persistence by design (M03b/M06).
+- REQ-11/12 matching/review contracts: NOT STARTED (M05/M04).
+- REQ-13/15 immutability/ownership: INHERITED — M03a writes nothing.
+- REQ-16..19 export/round-trip: NOT STARTED (M03b).
+- REQ-20/21/23 security/limits/path: PARTIAL — guards + tests;
+  limits provisional (B-06); production upload path M03b.
+- REQ-22 retention: BLOCKED — #51 (unchanged).
+- REQ-24 import permissions: NOT STARTED — no endpoint exists.
+- REQ-25 error payloads: PARTIAL — machine-readable implemented.
+- REQ-26 progress/cancel: PARTIAL — session states only.
+- REQ-27/28/29 a11y/perf: NOT STARTED / gated (M04/D-06).

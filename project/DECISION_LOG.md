@@ -498,3 +498,17 @@ recommendations:
   DEVIN-024_FULL_PERSONA_REVIEW.md,
   RECOMMENDATION_DISPOSITION_REGISTER.md, M03_M07_REBASELINE.md;
   PR #57.
+
+## GOV-M03-4 — DEVIN-025 M03a implementation authorization (2026-12-31)
+- **Decision:** Brian confirmed PR #57 MERGED (99b6d51), accepted
+  R-02/R-05/R-07 records, and authorized limited M03a
+  implementation: safe spreadsheet parsing, validation,
+  standardized templates, controlled ephemeral staging, automated
+  tests with synthetic fixtures. M03b export/integration,
+  production imports, persistent storage, GUI, reconciliation,
+  approvals, M04–M07 remain unauthorized. B-02 stays CONDITIONAL
+  (odfpy NOT installed); B-05/#51 fail-closed; B-06 limits are
+  provisional test guards only.
+- **Evidence:** Brian's written DEVIN-025 instructions;
+  backend/app/spreadsheet/*; 21 tests; M03A_SCOPE_MAP.md;
+  M03A_THREAT_MODEL.md; PR #57 merge verification.

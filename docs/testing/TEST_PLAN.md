@@ -326,3 +326,20 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   all 15).
 - **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
 - **Control IDs:** CTRL-047.
+
+## DEVIN-025 execution record (M03a implementation)
+
+- **Scope:** WP1 scope map, WP2 bounded components, WP3 threat
+  model, WP4 D1/D2/D3 tests, WP5 persona review, WP6 sync.
+- **Categories:** D1 (template/example import clean both formats,
+  Unicode preservation, deterministic re-import, cleanup),
+  D2 (missing headers, invalid role, duplicates, multi-A,
+  corrupt/unsupported/oversized/macro/DTD files, ambiguity
+  never-auto-accept, machine-readable payloads), D3 (no
+  filesystem writes, state-machine legality, context-manager
+  cleanup, provisional-limit labeling, existing suite regression).
+- **Executed:** `pytest tests/test_spreadsheet_m03a.py` = 21/21
+  PASS local; full suite 38 pass + 58 DB-skipped local (CI runs
+  DB tests); validators PASS ×4.
+- **N/A:** UAT (no UI), perf thresholds (D-06 open), a11y (M04).
+- **Control IDs:** CTRL-048.

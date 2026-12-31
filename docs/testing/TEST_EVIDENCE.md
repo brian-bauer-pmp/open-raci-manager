@@ -960,3 +960,16 @@ No code/schema changes; no M03 tests executed (planning only).
 | APPLY NOW edits | file diffs | policy checklist, arch §2a+§7.2, PERF-01..04, UAT-M03-01..06, ROADMAP input |
 | Validators | validate_repo; D2; D3; parity | PASS ×4 |
 | CI PR #57 | gh pr checks | validate + pytest (in report) |
+
+## DEVIN-025 — M03a evidence (UTC 2026-12-31)
+
+| Check | Command | Result |
+|---|---|---|
+| Baseline | `gh pr view 57` | MERGED 99b6d51 @ 19:01:48Z; head e6a7f28 |
+| Protection | `gh api .../protection` | ["validate","pytest"] |
+| M03a tests | `pytest tests/test_spreadsheet_m03a.py -q` | **21 passed** (0.88s) |
+| Full suite (local) | `pytest tests -q` | 38 passed, 58 skipped (DB tests need RUN_DB_TESTS+Postgres; CI authoritative) |
+| Smoke round-trip | import_bytes on generated XLSX+ODS examples | ok / 4 staged rows / 0 issues each |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| Negatives | corrupt/macro/DTD/oversized/dup/multi-A/ambiguity | all DETECTED as designed |
+| GitHub CI | `gh pr checks <PR>` | validate + pytest (in report) |
