@@ -31,6 +31,9 @@
   Apache-2.0 election (ezodf evaluated and rejected on
   maintenance grounds — MIT license, unmaintained since ~2015);
   implemented in M02 foundation.
-- Spreadsheet formats to support (needed by M03).
+- ~~Spreadsheet formats~~ — DIRECTION RECORDED (B-01/D-17,
+  2026-12-31): XLSX+ODS import/export/template; versions +
+  fidelity limits still need acceptance evidence. See
+  docs/governance/M03_M07_REBASELINE.md for revised M03–M07 plan.
 - Priority ordering within milestones.
 - Target release timeframe (for planning only).

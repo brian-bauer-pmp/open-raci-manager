@@ -332,3 +332,10 @@ remains CONDITIONAL pending compatibility/security/license
 review + round-trip tests; no dependency installed. B-05 keeps
 REQ-22 production imports fail-closed on #51. No new risks;
 all M03 risks remain PROPOSED/CONDITIONAL pending evidence.
+
+### Note (DEVIN-024 persona/roadmap addendum)
+
+No new risks. Review confirmed critical path = decisions, not
+code: B-02 dep, B-05/#51, B-06, D-05/06/07, #36, P02 split. Person/
+role resolution semantics (P05) and loss-manifest rubric (V02)
+were real planning gaps — now drafted, pending ratification.

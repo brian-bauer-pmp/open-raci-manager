@@ -50,6 +50,23 @@ CanonicalRow (PROPOSED fields): `sheet`, `row_number`,
 (R/A/C/I), `notes`, `raw_cells[]`, `source_location`.
 Unknown/extra columns preserved in `raw_cells` for round-trip.
 
+### 2a. Person/role resolution rules (added DEVIN-024 full review, R-06/P05)
+
+PROPOSED semantics for mapping spreadsheet `person_ref`/`role_code`
+to canonical entities — to be ratified with REQ-05..07:
+
+- **Exact match first:** normalized (case/whitespace/diacritic-
+  folded) equality against persons/roles tables.
+- **Ambiguous (2+ candidates):** emit MatchSuggestion record;
+  NEVER auto-accept (REQ-07/B-04).
+- **No match:** row flagged `IMP-REF-*`; optional "create-new"
+  flag per mapping contract creates a *draft* person/role only —
+  never silently.
+- **Role codes:** strict enum R/A/C/I; synonyms rejected unless
+  mapping spec defines them.
+- **Activity names:** duplicate detection within file + against
+  target matrix scope; duplicates → warning, never merge.
+
 ## 3. Import pipeline states (extends ImportJob)
 
 ```
@@ -146,6 +163,21 @@ flowchart LR
   CMP -->|match| OK[round-trip PASS]
   CMP -->|diff| LOSS[loss manifest entry]
 ```
+
+**Loss-manifest acceptance rubric (added DEVIN-024 full review,
+R-10/V02 — PROPOSED, needs V02 sign-off):**
+
+| Loss class | Acceptable? | Manifest entry required |
+|---|---|---|
+| RACI semantics (roles, assignments, activity names) | NEVER lossy — diff must be empty | n/a (FAIL if lost) |
+| Unicode text | NEVER lossy | n/a (FAIL if lost) |
+| Formatting/styles (fonts, colors, col widths) | Best-effort; documented | yes, per-feature |
+| Formulas | Values preserved + warning | yes, per-cell |
+| Merged cells / hidden rows | Structure note | yes, per-region |
+| Document metadata (author, dates) | Stripped on export (privacy) | summary entry |
+| Macros / external links | Never preserved; file rejected if dangerous | rejection reason |
+
+Any UNDOCUMENTED difference = round-trip FAIL.
 
 Preservation rules (PROPOSED): RACI semantics 100%; Unicode
 names 100%; formatting/styles best-effort→documented loss;

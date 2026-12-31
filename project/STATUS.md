@@ -273,3 +273,8 @@
   B-02 CONDITIONAL (prefer odfpy), B-05 OPEN/BLOCKED FOR
   PRODUCTION (#51), B-06 PROPOSED ONLY. WP0 reconciliation
   intact (VC19/CF14/DP5). PR #57 updated; awaiting Brian merge.
+
+- DEVIN-024 ADDENDUM (persona/roadmap): completed-vs-remaining
+  matrix + full 22-persona M01–M07 review + disposition register
+  + M03–M07 rebaseline on PR #57 (head pending). M02 baseline
+  preserved (VC19/CF14/DP5). Awaiting Brian merge + decisions.

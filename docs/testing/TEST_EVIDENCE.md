@@ -949,3 +949,14 @@ No code/schema changes; no M03 tests executed (planning only).
 | Validators | validate_repo; D2; D3; parity | PASS ×4 |
 | Negative scans | "GPL-family" ezodf claim; "approved" on B-06; invented durations | all absent post-fix |
 | GitHub CI PR #57 | `gh pr checks 57` | validate + pytest (in report) |
+
+## DEVIN-024 persona/roadmap addendum — evidence (UTC 2026-12-31)
+
+| Check | Method | Result |
+|---|---|---|
+| Baseline counts | gh issue list + milestone API + project item-list | 40 issues (21 closed/19 open); M02 18/18 closed; 53 project items |
+| Persona register | SME/USER_PERSONAS titles | 22 active, no missing/dup; V04/V05 titles verified |
+| Recommendation coverage | register vs review findings | 15 unique recs, all dispositioned |
+| APPLY NOW edits | file diffs | policy checklist, arch §2a+§7.2, PERF-01..04, UAT-M03-01..06, ROADMAP input |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| CI PR #57 | gh pr checks | validate + pytest (in report) |

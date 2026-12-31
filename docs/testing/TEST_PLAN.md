@@ -312,3 +312,17 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   M05 functionality marked M03-complete; no persona overwrite).
 - **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
 - **Control IDs:** CTRL-046.
+
+## DEVIN-024 persona/roadmap addendum record
+
+- **Scope:** WP1 completion matrix, WP2 22-persona review, WP3
+  disposition register, WP4 rebaseline, WP5 test/UAT improvements,
+  WP6 sync.
+- **Categories:** D1 (baseline counts, traceability, unique IDs),
+  D2 (status consistency, decision labels, inventory parity),
+  D3 (rec→disposition→file traceability; persona history
+  append-only), negatives (no simulated-UAT-as-real, no planned-
+  as-executed, no dropped recommendation — register accounts for
+  all 15).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-047.

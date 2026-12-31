@@ -234,3 +234,7 @@ dropped.
 | docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | GOV PRD FR-07; 22 personas | 8 PASS/14 CONDITIONAL/0 FAIL; historical verdicts preserved |
 | RISK_REGISTER R-22 | M03 risk umbrella | R-M03-01..18 mapped in requirements |
 | docs/governance/M02_POST_CLOSURE_RECONCILIATION.md | M02 closure carryforward; all open-issue dispositions; D-01..D-22 | 40-issue inventory; counts reconcile; 0 unapproved mutations |
+| docs/governance/COMPLETED_VS_REMAINING.md | WP1 baseline matrix M01–M07 | DV/DD/PA/PL/BL/DF/NYT per item; counts reconcile |
+| docs/personas/DEVIN-024_FULL_PERSONA_REVIEW.md | WP2 22-persona roadmap review | per-persona workstream verdicts; dissent preserved |
+| docs/governance/RECOMMENDATION_DISPOSITION_REGISTER.md | WP3 rec triage | 15 unique recs, 5 dispositions, none unaddressed |
+| docs/governance/M03_M07_REBASELINE.md | WP4 revised plan | gates/critical path; no boundary changes |

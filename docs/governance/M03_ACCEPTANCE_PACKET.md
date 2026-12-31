@@ -20,6 +20,10 @@ the decisions in §4.
 | docs/testing/M03_TEST_MATRIX.md | ~120 PLANNED test cases (D1/D2/D3), fixture corpus plan, EXECUTED-evidence section separated | PLANNED |
 | docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | 22-persona independent review + WP0 issue-level consensus | 8 PASS / 14 CONDITIONAL / 0 FAIL |
 | docs/governance/M02_POST_CLOSURE_RECONCILIATION.md | WP0 addendum: full M02 inventory, dispositions, carryforward register | VC19/CF14/DP5 reconciled; 0 unapproved mutations |
+| docs/governance/COMPLETED_VS_REMAINING.md | Addendum WP1: M01–M07 completion matrix | DV/DD/PA/PL/BL/DF/NYT per item |
+| docs/personas/DEVIN-024_FULL_PERSONA_REVIEW.md | Addendum WP2: 22-persona roadmap review | per-workstream verdicts; dissent preserved |
+| docs/governance/RECOMMENDATION_DISPOSITION_REGISTER.md | Addendum WP3: rec triage | 15 recs, 5 dispositions |
+| docs/governance/M03_M07_REBASELINE.md | Addendum WP4: revised plan | gates + critical path; no boundary changes |
 | project/CONTROL_LOG.md CTRL-042..044 | Change records | IMPLEMENTED |
 | GitHub comments | #4, #16, #17 updated in place — no duplicate issues | DONE |
 

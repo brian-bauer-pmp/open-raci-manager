@@ -484,3 +484,17 @@ recommendations:
 - **Evidence:** Brian's written final-corrections instruction;
   ADR-005/ADR-006; T0ha/ezodf, eea/odfpy, openpyxl upstream
   license sources; PR #57.
+
+## GOV-M03-3 — DEVIN-024 full persona & roadmap review (2026-12-31)
+- **Decision:** Brian's addendum authorized a full 22-persona
+  review of completed-vs-remaining work across M01–M07 plus
+  roadmap rebaseline, within planning scope only. Devin
+  delivered: completion matrix, per-persona workstream review,
+  15-recommendation disposition register (4 applied, 3 proposed
+  for Brian, 5 carried, 2 rejected, 1 blocked), M03–M07
+  rebaseline, expanded test matrix + UAT scripts. P02 dissent
+  preserved; no verdict retroactively changed.
+- **Evidence:** COMPLETED_VS_REMAINING.md,
+  DEVIN-024_FULL_PERSONA_REVIEW.md,
+  RECOMMENDATION_DISPOSITION_REGISTER.md, M03_M07_REBASELINE.md;
+  PR #57.

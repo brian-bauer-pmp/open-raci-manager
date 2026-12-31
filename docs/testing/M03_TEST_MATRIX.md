@@ -71,7 +71,10 @@ security · **D3** regression/governance.
 |---|---|---|---|---|---|---|
 | UX-01..03 | REQ-25 | D1 | error payload sample | structured JSON + codes for every error class | pytest schema check | PLANNED |
 | A11Y-01 | REQ-27 | D3 | contract review | M03 outputs don't preclude WCAG AA | design review | PLANNED |
-| PERF-01..04 | REQ-28/29 | D1 | large fixture (10k+ rows) | async job completes within provisional targets | pytest + timing | PLANNED — thresholds D-06 OPEN |
+| PERF-01 | REQ-28 | D1 | 10k-row valid XLSX+ODS fixtures | async job; progress events emitted; no request blocking | pytest + timing | PLANNED — thresholds D-06 OPEN |
+| PERF-02 | REQ-28 | D2 | 50k-row stress fixture (candidate B-06 limit) | graceful handling; timeout → FAILED not hang | pytest + timing | PLANNED — limits PROPOSED ONLY |
+| PERF-03 | REQ-28 | D2 | concurrent 3× import jobs | queueing/isolation; no cross-job state bleed | pytest | PLANNED |
+| PERF-04 | REQ-29 | D1 | measure import/export duration vs provisional P-targets | numbers recorded as evidence; NO pass/fail until D-06 thresholds set | pytest + timing log | PLANNED — thresholds D-06 OPEN |
 
 ## Test data plan
 
@@ -99,3 +102,17 @@ security · **D3** regression/governance.
 0 M03 tests executed (planning only) · gaps: none mapped;
 PRIV-01..04 explicitly gated on #51; PERF thresholds gated
 on D-06.
+
+## Persona acceptance scripts (manual UAT — PLANNED, post-M04)
+
+Simulated persona PASS never substitutes for these; they require
+the M04 GUI (or API-equivalent manual steps) and real users.
+
+| Script ID | Persona | Scenario | Steps (manual) | Pass criteria | Status |
+|---|---|---|---|---|---|
+| UAT-M03-01 | U01 admin | Download template, fill, import | 1. Download XLSX template 2. Enter 20 RACI rows 3. Upload 4. Review errors | Clean import to review queue; zero silent drops | PLANNED |
+| UAT-M03-02 | U04 contributor | Unauthorized import attempt | Attempt import with contributor role | 403 + denial audit event; no partial state | PLANNED |
+| UAT-M03-03 | U03 reader | Export published RACI | Export to XLSX + ODS, reopen in spreadsheet app | Semantics intact; loss manifest matches doc | PLANNED |
+| UAT-M03-04 | X02/privacy | Inspect stored import file | Locate staged file; check metadata/retention flags | Metadata stripped/flagged; retention per #51 policy | PLANNED — gated #51 |
+| UAT-M03-05 | P08/V04 | Keyboard-only error review | Navigate error report keyboard-only, screen reader | All errors reachable; codes announced | PLANNED — M04 |
+| UAT-M03-06 | V02 | Round-trip fidelity check | Export→import same matrix twice; diff | Semantic diff empty; losses in manifest | PLANNED |

@@ -290,3 +290,12 @@ required.
   limits PROPOSED only. ezodf license corrected to MIT
   (ADR-006); odfpy dual-license nuance preserved. No closures,
   no new issues, no implementation.
+
+- **DEVIN-024 persona/roadmap addendum (2026-12-31):** full
+  M01–M07 completed-vs-remaining matrix + 22-persona review +
+  recommendation register + M03–M07 rebaseline delivered on PR
+  #57. 4 planning-scope recommendations applied (milestone
+  checklist, person/role resolution rules, PERF expansion,
+  loss-manifest rubric); 3 proposed for Brian (priority order,
+  M03a/M03b split, #37 timing); 5 carried; 2 rejected; 1 blocked
+  (cosmetic Project flags). No closures, no new issues.
