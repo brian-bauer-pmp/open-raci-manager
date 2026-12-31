@@ -299,3 +299,15 @@ required.
   loss-manifest rubric); 3 proposed for Brian (priority order,
   M03a/M03b split, #37 timing); 5 carried; 2 rejected; 1 blocked
   (cosmetic Project flags). No closures, no new issues.
+
+- **DEVIN-025 (2026-12-31):** M03a spreadsheet foundation
+  implemented on `feat/m03a-spreadsheet-foundation` (baseline
+  main @ 99b6d51; PR #57 merge verified). New package
+  backend/app/spreadsheet/ — canonical model, XLSX (openpyxl
+  3.1.5, MIT, pinned) + ODS (stdlib guarded) adapters,
+  IMP-* validation, in-memory staging with deterministic
+  cleanup, template generators. 21 new tests EXECUTED (21/21
+  local PASS); no schema/API/persistence; odfpy deferred per
+  B-02; production imports impossible (no entrypoint). Threat
+  model update linked to #37 (kept open). 22-persona review:
+  10P/8C/4NYT/0F. PR pending; no closures.

@@ -238,3 +238,6 @@ dropped.
 | docs/personas/DEVIN-024_FULL_PERSONA_REVIEW.md | WP2 22-persona roadmap review | per-persona workstream verdicts; dissent preserved |
 | docs/governance/RECOMMENDATION_DISPOSITION_REGISTER.md | WP3 rec triage | 15 unique recs, 5 dispositions, none unaddressed |
 | docs/governance/M03_M07_REBASELINE.md | WP4 revised plan | gates/critical path; no boundary changes |
+| backend/app/spreadsheet/* (M03a impl) | M03-REQ-01/02/03/05/06/07/08/20/21/23/25 partial | 21 tests EXECUTED; scope map M03A_SCOPE_MAP.md |
+| docs/architecture/M03A_THREAT_MODEL.md | #37 carryforward; REQ-20/21 | mitigations + negative tests mapped |
+| docs/personas/DEVIN-025_PERSONA_REVIEW.md | GOV PRD FR-07 | 10P/8C/4NYT/0F |

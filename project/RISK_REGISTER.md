@@ -339,3 +339,13 @@ No new risks. Review confirmed critical path = decisions, not
 code: B-02 dep, B-05/#51, B-06, D-05/06/07, #36, P02 split. Person/
 role resolution semantics (P05) and loss-manifest rubric (V02)
 were real planning gaps — now drafted, pending ratification.
+
+### Note (DEVIN-025)
+
+M03a introduces first application code for spreadsheet parsing.
+New risks mitigated in-code: decompression/entity/macro/path/
+resource guards + ephemeral staging; documented in
+M03A_THREAT_MODEL.md. Residual: stdlib ODS parser limitations
+(nested tables) — production parser decision remains B-02;
+provisional limits await B-06. No new OPEN risks beyond tracked
+items.

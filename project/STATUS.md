@@ -278,3 +278,8 @@
   matrix + full 22-persona M01–M07 review + disposition register
   + M03–M07 rebaseline on PR #57 (head pending). M02 baseline
   preserved (VC19/CF14/DP5). Awaiting Brian merge + decisions.
+
+- DEVIN-025 (M03a impl): branch `feat/m03a-spreadsheet-foundation`
+  from main @ 99b6d51. Spreadsheet foundation package + 21 tests
+  + threat model + scope map. Docs+code, no schema/API.
+  PR pending Brian review.
