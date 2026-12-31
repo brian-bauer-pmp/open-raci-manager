@@ -8,7 +8,7 @@
 | ID | Milestone | Scope | Status |
 |----|-----------|-------|--------|
 | M01 | Repository Governance | This setup: policies, docs, tracking, CI checks | Closed (PR #8, 2026-12-30; see MILESTONES.md) |
-| M02 | Architecture and Data Model | Finalize architecture, data model, API contracts; foundation implementation cycles 1–4 merged (PRs #24–#34) | In Progress — Brian closure audit pending |
+| M02 | Architecture and Data Model | Finalize architecture, data model, API contracts; foundation implementation cycles 1–4 merged (PRs #24–#34); all 16 doc dispositions ratified (DEVIN-022); 13 issues closed (DEVIN-023) | **Closed 2026-12-31** — milestone #2, Brian-authorized (DEVIN-023); see MILESTONES.md + project/RETROSPECTIVES.md RETRO-001 |
 | M03 | Spreadsheet Integration | Import pipeline, formats, ingestion | Not Started |
 | M04 | RACI GUI | Web UI for matrices, personas, accessibility | Not Started |
 | M05 | Matching and Reconciliation | Suggested matches, human confirmation | Not Started |

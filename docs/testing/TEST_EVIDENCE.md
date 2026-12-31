@@ -886,3 +886,22 @@ D-04 gate satisfied. R-18 mitigation effective.
 
 Environment: Windows, gh CLI authed as brian-bauer-pmp,
 repo brian-bauer-pmp/open-raci-manager. No code/schema changes.
+
+## DEVIN-023 — M02 closure evidence (UTC 2026-12-31)
+
+Baseline: PR #55 MERGED verified (`gh pr view 55` → mergeCommit
+9f3e7ba9e511c5ada6126ddb038523a3ad89c216, mergedAt
+2026-12-31T18:29:38Z; head 969de70 included).
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 55` | MERGED / 9f3e7ba |
+| Required checks | `gh api .../protection --jq '.required_status_checks.contexts'` | ["validate","pytest"] — both REQUIRED |
+| Issue closures | `gh issue close` ×13 after per-issue comments | #3,#10,#11,#12,#13,#14,#15,#18,#19,#23,#42,#47,#53 all CLOSED; comment URLs on each |
+| Deferred retarget | `gh issue edit --milestone` ×5 | #4/#16→M03, #17/#20→M05, #21→M04 |
+| Milestone closure | `gh api -X PATCH .../milestones/2 -f state=closed` | M02 CLOSED — 18 closed / 0 open |
+| Open inventory | `gh issue list --state open` | 19 open (future milestones + open decisions only) |
+| Project #4 | `gh project item-edit` ×13 → Done | all 13 synced |
+| Validators | validate_repo.py; D2; D3; parity | PASS ×4 |
+| Negative fixtures | closure-gate audit: every closed issue had AC evidence + comment before close; deferred issues untouched | PASS — 0 exceptions |
+| GitHub CI PR #<DEVIN-023> | `gh pr checks` | validate + pytest (in report) |

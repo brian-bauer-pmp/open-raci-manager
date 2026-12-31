@@ -298,3 +298,11 @@ dispositions applied with evidence links. **R-18 UPDATE:**
 pytest promotion VERIFIED APPLIED 2026-12-31 —
 contexts=[validate,pytest] on main; merge-gate risk resolved
 (promotion was the mitigation; #53 tracks closure). No new risks.
+
+### Note (DEVIN-023)
+
+**R-18 CLOSED** — pytest promotion verified required on main
+(["validate","pytest"]); #53 closed with evidence. M02 closure
+reduces documentation-drift risk; remaining risks are the
+standing open decisions (#51/#52/#36/#37, D-05/06/07) — all
+tracked, none hidden.
