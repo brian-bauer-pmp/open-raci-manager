@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 0.4 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 0.5 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -19,7 +19,12 @@ Version: 0.4 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 | CTRL-007 | Publish Governance PRD v1.0 (docx + Markdown companion) per DEVIN-016 | APPROVED — published under Brian's written DEVIN-016 instructions | Brian (DEVIN-016) | Brian's written DEVIN-016 tasking + PMBOK/Agile addendum (2026-12-31) | docs/requirements/Open_RACI_Manager_Governance_PRD.docx, GOVERNANCE_PRD.md | DEVIN-016 PR | 2026-12-31 | FR-01..09/NFR-01..04/AC-01..06 parity with source docx |
 | CTRL-008 | Create missing governance artifacts: PRODUCT_GOAL, DEFINITION_OF_DONE, SECURITY.md, CODEOWNERS | PROPOSED — awaiting Brian review via PR | Devin (DEVIN-016 inventory gap-fill) | Pending — artifacts marked PROPOSED | docs/requirements/PRODUCT_GOAL.md, docs/governance/DEFINITION_OF_DONE.md, SECURITY.md, CODEOWNERS | DEVIN-016 PR | 2026-12-31 | All carry version/status/owner headers; metrics marked OPEN |
 | CTRL-009 | Agile documentation inventory + PMI/Agile alignment matrix + ROADMAP status sync + 21-persona doc review | PROPOSED — awaiting Brian review via PR | Devin (DEVIN-016 + PMBOK addendum) | Pending | docs/governance/AGILE_DOCUMENTATION_INVENTORY.md, PMI_AGILE_ALIGNMENT_MATRIX.md, roadmap/ROADMAP.md, README.md, project/RISK_REGISTER.md | DEVIN-016 PR | 2026-12-31 | Doc review: 10 PASS / 11 CONDITIONAL / 0 FAIL — conditions map to tracked issues/decisions |
-| CTRL-010 | Persona coverage gap analysis: X01–X04 evaluated; recommend ADD X02 (privacy/data lifecycle) only → proposed panel 22; X01/X04 MERGE, X03 DEFER | PROPOSED — awaiting Brian approval; panel unchanged at 21 | Devin (DEVIN-016 persona expansion addendum) | Pending — Brian alone approves panel expansion | docs/personas/PERSONA_COVERAGE_GAP_ANALYSIS.md | DEVIN-016 PR | 2026-12-31 | Historical 21-persona verdicts preserved; no activation without approval |
+| CTRL-010 | Persona coverage gap analysis: X01–X04 evaluated; recommend ADD X02 (privacy/data lifecycle) only → proposed panel 22; X01/X04 MERGE, X03 DEFER | APPROVED — Brian's DEVIN-017 written decisions (2026-12-31): X02 activated as 22nd persona; X01→P04, X04→P05 merges; X03 deferred | Brian (DEVIN-016 persona expansion addendum → DEVIN-017 approval) | Brian's written DEVIN-017 post-merge handoff instructions, decisions 2–3 | docs/personas/PERSONA_COVERAGE_GAP_ANALYSIS.md, SME_PERSONAS.md, PERSONA_REVIEW_REGISTER.md, PERSONA_COVERAGE_MATRIX.* | PR #44 (merged 0558c9d) + DEVIN-017 PR | 2026-12-31 | Panel now 22 active; historical 21 verdicts preserved; X02 starts NOT YET REVIEWED |
+| CTRL-011 | Brian approval of DEVIN-016 governance baseline: Governance PRD v1.0, DEFINITION_OF_DONE, SECURITY.md, CODEOWNERS, PMI/Agile alignment matrix | APPROVED — as initial governance baseline | Brian (DEVIN-017 decision 1) | Brian's written DEVIN-017 instructions decision 1; PR #44 merged 0558c9d | PRODUCT_GOAL.md (structure only — metrics remain OPEN), DEFINITION_OF_DONE.md, SECURITY.md, CODEOWNERS, PMI_AGILE_ALIGNMENT_MATRIX.md | PR #44 merge 0558c9d + DEVIN-017 PR | 2026-12-31 | No false compliance claims; open decisions preserved |
+| CTRL-012 | Milestone-gated agile delivery approved (no formal Scrum sprints); finance/budget N/A absent funded resources | APPROVED | Brian (DEVIN-017 decision 4) | Brian's written DEVIN-017 instructions decision 4 | PMI_AGILE_ALIGNMENT_MATRIX.md, ROADMAP.md | DEVIN-017 PR | 2026-12-31 | No invented cost estimates |
+| CTRL-013 | PERSONA_COVERAGE_MATRIX.xlsx + Markdown companion + parity test (`scripts/check_persona_matrix_parity.py`) | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-017 task B + preamble addendum) | n/a (execution of approved task) | docs/personas/PERSONA_COVERAGE_MATRIX.xlsx, .md, scripts/check_persona_matrix_parity.py | DEVIN-017 PR | 2026-12-31 | Parity PASS; panel rules enforced (22 active, X02 active, X01/X03/X04 not active) |
+| CTRL-014 | Permanent preamble + post-execution template update in DEVIN_INSTRUCTIONS.md | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-017 task C + preamble addendum) | Template change flagged for Brian review per addendum | docs/governance/DEVIN_INSTRUCTIONS.md | DEVIN-017 PR | 2026-12-31 | Six-point preamble + 10-point post-report added; persona count updated to 22 |
+| CTRL-015 | M02 closure-readiness audit (read-only) | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-017 task E) | n/a | docs/testing/M02_CLOSURE_READINESS_AUDIT.md | DEVIN-017 PR | 2026-12-31 | Verdict CONDITIONAL GO — blockers are Brian decisions, not code |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.
@@ -212,3 +217,94 @@ Use Git history as authoritative version control. Increment document version in 
   approves panel expansion and merges.
 - **Commit SHA:** this commit (DEVIN-016 PR head).
 - **Final disposition:** PROPOSED — awaiting Brian review.
+
+### CTRL-011 — Brian approval of DEVIN-016 governance baseline
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** record Brian's written approval of the
+  Governance PRD v1.0, DEFINITION_OF_DONE, SECURITY.md,
+  CODEOWNERS and PMI/Agile alignment as the initial governance
+  baseline, following PR #44 merge (0558c9d, 2026-12-31T05:47:22Z).
+- **Requirement IDs:** GOV PRD FR-01..09; NFR-03.
+- **GitHub issue/PR:** issue #35; PR #44 (merged) + DEVIN-017 PR.
+- **Files/components:** docs/requirements/{GOVERNANCE_PRD.md,
+  PRODUCT_GOAL.md}, docs/governance/{DEFINITION_OF_DONE.md,
+  PMI_AGILE_ALIGNMENT_MATRIX.md}, SECURITY.md, CODEOWNERS —
+  status headers updated PROPOSED→APPROVED where approved.
+- **Previous/new behavior:** artifacts PROPOSED → APPROVED
+  baseline. PRODUCT_GOAL structure approved; measurable success
+  metrics remain OPEN (Brian decision 5). LICENSE (#36),
+  approver roster, retention periods, UI thresholds, platform,
+  retrospective format, threat-model timing remain OPEN.
+- **Risk/security impact:** positive — governance baseline
+  ratified; no invariant changed.
+- **Affected personas:** all 22 — doc-level approval only.
+- **Tests added/modified:** none.
+- **Test results:** validators PASS (see TEST_EVIDENCE).
+- **Devin recommendation:** treat listed artifacts as approved
+  baseline; keep open decisions visible.
+- **Brian approval status/evidence:** APPROVED — Brian's written
+  DEVIN-017 post-merge handoff instructions, decision 1
+  (2026-12-31).
+- **Commit SHA:** DEVIN-017 PR head.
+- **Final disposition:** APPROVED — effective on DEVIN-017 PR
+  merge; PR #44 merge 0558c9d already on main.
+
+### CTRL-012 — Persona panel expansion: X02 activated
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** record Brian's approval of X02 Privacy
+  and Data Lifecycle Reviewer as the active 22nd persona, X01
+  scope merged into P04, X04 into P05, X03 deferred pending
+  platform decision; milestone-gated agile flow approved;
+  finance/budget N/A.
+- **Requirement IDs:** GOV PRD FR-07 (persona maintenance).
+- **GitHub issue/PR:** issue #43 (resolved by this decision);
+  DEVIN-017 PR.
+- **Files/components:** docs/personas/SME_PERSONAS.md (X02
+  definition), PERSONA_REVIEW_REGISTER.md v0.4,
+  PERSONA_COVERAGE_MATRIX.xlsx/.md v0.2,
+  PERSONA_COVERAGE_GAP_ANALYSIS.md v0.2, PERMISSIONS.md note,
+  TRACEABILITY.md.
+- **Previous/new behavior:** 21 active personas → 22 active
+  (X02, verdict NOT YET REVIEWED); X01/X03/X04 candidate/archive.
+- **Risk/security impact:** closes privacy/data-lifecycle
+  review-lane gap; R-07 remains OPEN (retention durations).
+- **Affected personas:** panel-level; X02 first gate M03.
+- **Tests added/modified:** scripts/check_persona_matrix_parity.py
+  (new); panel-rule checks inside it.
+- **Test results:** PARITY PASS; D1/D2/D3 PASS; negatives DETECTED.
+- **Devin recommendation:** none — decision recorded as given.
+- **Brian approval status/evidence:** APPROVED — Brian's written
+  DEVIN-017 instructions decisions 2–4 (2026-12-31).
+- **Commit SHA:** DEVIN-017 PR head.
+- **Final disposition:** APPROVED — effective on DEVIN-017 PR
+  merge.
+
+### CTRL-013/014/015 — Matrix, instructions template, M02 audit
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** DEVIN-017 tasks B/C/E executed:
+  persona coverage matrix workbook+companion+parity test;
+  permanent preamble/post-report template in
+  DEVIN_INSTRUCTIONS.md; read-only M02 closure-readiness audit.
+- **Requirement IDs:** GOV PRD FR-06/FR-07/FR-09.
+- **GitHub issue/PR:** DEVIN-017 tracking issue; DEVIN-017 PR.
+- **Files/components:** docs/personas/PERSONA_COVERAGE_MATRIX.*,
+  scripts/check_persona_matrix_parity.py,
+  docs/governance/DEVIN_INSTRUCTIONS.md,
+  docs/testing/M02_CLOSURE_READINESS_AUDIT.md.
+- **Previous/new behavior:** no matrix/parity test → created;
+  instructions lacked bundled preamble → added (flagged for
+  Brian review as template change); readiness matrix existed in
+  M02_PLANNING_LEDGER → fresh audit doc produced.
+- **Risk/security impact:** none negative; audit is read-only.
+- **Affected personas:** all 22 (matrix/audit coverage).
+- **Tests added/modified:** parity checker; D-category re-run.
+- **Test results:** PARITY PASS; D1/D2/D3 PASS; negatives DETECTED.
+- **Devin recommendation:** Brian review template change and
+  audit verdict (CONDITIONAL GO).
+- **Brian approval status/evidence:** PENDING — implementation
+  of approved tasks; artifacts await PR review.
+- **Commit SHA:** DEVIN-017 PR head.
+- **Final disposition:** IMPLEMENTED — awaiting Brian review.

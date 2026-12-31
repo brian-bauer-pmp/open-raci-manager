@@ -15,7 +15,7 @@ policy-level and remain open until exercised in application code.
 | R-04 | Scope creep from unapproved requirements | Medium | High | OPEN — policy mitigation only; enforce via PR review | Devin |
 | R-05 | AI features violate governance when enabled | Low | High | OPEN — design mitigation (flags, server-side denial, AI-safety tests); untested until M05+ | Devin |
 | R-06 | Spreadsheet formats unknown → import rework | Medium | Medium | PARTIAL — XLSX/ODS now mandated (PR-04/PR-17); column/template specs still needed (issue #4) | Brian |
-| R-07 | Immutable history vs deletion/GDPR conflict | Low | Medium | OPEN — needs Brian ruling; propose archive/soft-delete ADR | Brian |
+| R-07 | Immutable history vs deletion/GDPR conflict | Low | Medium | OPEN — needs Brian ruling; X02 Privacy/Data-Lifecycle Reviewer activated (DEVIN-017) to own privacy review; retention durations still OPEN | Brian + X02 |
 | R-08 | GitHub Project board unavailable | Low | Low | CLOSED — Project #4 created, populated, statuses verified 2026-12-30 | Devin |
 | R-09 | GitHub Actions degraded_performance blocks required `validate` check | Medium | Medium | OPEN — external dependency; incident reference: githubstatus.com Actions degraded_performance (2026-12-30T20:05Z); runs 52837863305/52839267675/52840182868/52842629950 queued | Devin → GitHub |
 | R-10 | Incorrect signatory permission (Contributor barred from signing) | Medium | High | CLOSED 2026-12-30 (DEVIN-005): corrected — designated signatories from any role may sign; self-approval prohibited; SIGN-01…08 tests added | Devin |

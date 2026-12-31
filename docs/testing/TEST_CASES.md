@@ -98,3 +98,19 @@ changes — M04), accessibility automated scans (no UI), performance
 (load testing deferred — PERF plan M07), AI safety (no AI surface).
 Concurrence/regression: existing deterministic concurrency and
 immutability suites re-run unchanged (75/75 PASS).
+
+## DEVIN-017 additions — persona/privacy test mapping
+
+No new executable test cases (docs-only cycle). X02's future
+acceptance tests are provisionally mapped and remain NOT YET
+TESTABLE until their milestones:
+
+| Proposed ID | Persona | Requirement | Objective | Status |
+|---|---|---|---|---|
+| PRIV-01 | X02 | R-07 / retention policy | Retention-deletion vs immutable-history coherence evidence | NOT YET TESTABLE — M06 |
+| PRIV-02 | X02 | data minimization | Personal-data inventory completeness review | NOT YET TESTABLE — M03/M06 |
+| PRIV-03 | X02 | export control | Export authorization negative tests | NOT YET TESTABLE — M05/M06 |
+| PRIV-04 | X02 | AI boundaries | No unreviewed PII path to AI features | NOT YET TESTABLE — M05/M07 |
+
+These IDs are reserved placeholders; promote to full test-case
+definitions when their milestone scope is authorized.

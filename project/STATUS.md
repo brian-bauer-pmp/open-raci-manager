@@ -158,3 +158,20 @@
   a11y UAT participant noted for M04/M07. Panel remains 21;
   all historical verdicts preserved. Issue filed for Brian's
   expansion decision.
+
+- DEVIN-016 FINAL: PR #44 MERGED by Brian (0558c9d,
+  2026-12-31T05:47:22Z). Governance PRD v1.0 + documentation
+  baseline now on main.
+
+- DEVIN-017 (post-merge governance/persona/M02-readiness,
+  authorized by Brian's handoff bundle): branch
+  `docs/devin-017-persona-m02-readiness`. Recorded approvals:
+  governance baseline (CTRL-011), X02 activated as 22nd persona
+  / X01→P04 / X04→P05 / X03 deferred (CTRL-012), milestone-
+  gated flow + finance N/A (CTRL-012), PRODUCT_GOAL structure
+  (metrics OPEN). Delivered PERSONA_COVERAGE_MATRIX
+  xlsx+parity-tested MD companion, X02 definition in
+  SME_PERSONAS, register v0.4 (22 active), DEVIN_INSTRUCTIONS
+  v1.1 permanent preamble + post-execution template, M02
+  closure-readiness audit → CONDITIONAL GO (blockers = Brian
+  decisions only). Docs-only. PR pending; M02 NOT closed.

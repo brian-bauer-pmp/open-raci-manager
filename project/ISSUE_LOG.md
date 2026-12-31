@@ -156,3 +156,16 @@ required.
   X01/X04 scopes into P04/P05, defer X03 to platform decision.
   Active panel unchanged at 21 pending Brian. New issue filed
   for the expansion decision; labels document+MVP; Project #4.
+
+- **DEVIN-017 (2026-12-31):** post-merge governance/persona/
+  M02-readiness cycle on `docs/devin-017-persona-m02-readiness`.
+  PR #44 verified MERGED (0558c9d). Brian's DEVIN-017 decisions
+  recorded: governance baseline approved (CTRL-011), X02
+  activated as 22nd persona + X01/X04 merges + X03 defer
+  (CTRL-012, resolves issue #43's decision request), milestone-
+  gated flow approved, finance N/A, PRODUCT_GOAL structure
+  approved (metrics OPEN). Delivered: PERSONA_COVERAGE_MATRIX
+  xlsx+MD v0.2 + parity checker, X02 definition, register v0.4,
+  DEVIN_INSTRUCTIONS v1.1 preamble/post-report, M02 closure-
+  readiness audit (CONDITIONAL GO). New tracking issue filed.
+  No issues closed; M02 remains open.

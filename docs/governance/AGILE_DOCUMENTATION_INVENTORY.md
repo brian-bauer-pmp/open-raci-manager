@@ -1,5 +1,6 @@
 # AGILE DOCUMENTATION INVENTORY — Open RACI Manager
-Version: 0.1 | Status: COMPLETE — pending Brian approval |
+Version: 0.2 | Status: BASELINE — accepted via PR #44 merge
+(0558c9d); maintained per cycle |
 Owner: Brian Bauer | Maintainer: Devin | Last review: 2026-12-31
 Source of truth for "what documentation exists": this file.
 Linked requirements: GOVERNANCE_PRD FR-06/FR-09, DEVIN-016.

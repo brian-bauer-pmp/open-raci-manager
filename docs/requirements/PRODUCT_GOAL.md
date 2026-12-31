@@ -1,5 +1,7 @@
 # PRODUCT GOAL — Open RACI Manager
-Version: 0.1 | Status: PROPOSED — pending Brian approval |
+Version: 0.2 | Status: APPROVED (structure) — Brian's DEVIN-017
+decision 1 (2026-12-31); measurable success metrics remain OPEN
+for separate Brian decision |
 Owner: Brian Bauer | Maintainer: Devin | Audience: Brian, Devin,
 contributors, reviewers | Last review: 2026-12-31 (creation)
 Source of truth: this file | Linked requirements: GOVERNANCE_PRD,
