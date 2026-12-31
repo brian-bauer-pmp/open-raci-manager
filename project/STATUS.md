@@ -217,6 +217,18 @@
   2026-12-31T17:27:46Z); issues #22/#35/#43/#45 CLOSED by
   Brian (verified).
 
+- DEVIN-021 FINAL: PR #54 MERGED by Brian (c80fe58,
+  2026-12-31T17:44:49Z); all 16 dispositions + #47 split
+  approved.
+
+- DEVIN-022 (ratification implementation): branch
+  `docs/devin-022-ratification-implementation`. Applied all
+  dispositions to doc headers; CLOSE recommendations for
+  11 doc issues (#3,#10–#15,#18,#19,#23,#42) + #47 separately
+  = 12 total candidates; packet v0.4 CONDITIONAL GO. Docs-only. PR pending.
+  **UPDATE: D-04 VERIFIED APPLIED** — contexts=[validate,pytest]
+  on main (Brian applied; #53 closure recommended).
+
 - DEVIN-021 (M02 ratification + final acceptance): branch
   `docs/devin-021-m02-ratification`. Ratification packets for
   16 M02 doc issues; #47 residuals → #51/#52/#53; D-04 still

@@ -1,7 +1,9 @@
 # AUTHENTICATION & AUTHORIZATION MODEL — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q1–Q3 directionally approved by Brian
-> (DEVIN-009, 2026-12-30); remaining details pending approval.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #12; Q1–Q3 originally
+> directional DEVIN-009).** **Deferred details (not M02 gaps):**
+> sign-in/session flow → M04; approval workflow integration →
+> M06. Correction per ratification packet #12.
 > Implements PR-11 (server-side authz), PR-24 (roles ≠ signatory
 > authority), FR-04.6–04.9.
 

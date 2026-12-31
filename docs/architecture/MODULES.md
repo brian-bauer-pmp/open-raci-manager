@@ -1,6 +1,6 @@
 # MODULES — Open RACI Manager (M02 Planning)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #10).**
 > Implements ADR-005 stack direction. No code in M01/M02-planning.
 
 ## Module map

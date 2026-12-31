@@ -210,6 +210,24 @@ required.
   open decisions, CONDITIONAL GO. WP4: 22-persona review
   9P/13C/0F. Docs-only; no closures.
 
+- **DEVIN-022 corrections (2026-12-31):** Brian's final-
+  verification instruction: disposition groups confirmed
+  5/6/5=16 unique (#11 correctly under ACCEPT WITH
+  CORRECTION); closure candidates enumerated = 11 doc issues
+  + #47 = 12 total; report wording corrected in STATUS,
+  register, PR body. D-04 independently re-verified
+  [validate,pytest]. No decisions changed; no closures.
+
+- **DEVIN-022 (2026-12-31):** M02 ratification implementation
+  on `docs/devin-022-ratification-implementation` (baseline main
+  @ c80fe58; PR #54 merged verified). Applied Brian's 16
+  dispositions: 5 APPROVED as written, 6 APPROVED w/
+  corrections, 5 DEFERRED; retro template v0.2 ratified (D-10
+  resolved). CLOSE recommendations issued for #3,#10–#15,#18,
+  #19,#23,#42 + #47 (all await Brian). D-04 4th verification:
+  still validate-only (#53). Packet v0.4 CONDITIONAL GO.
+  Docs-only; no closures.
+
 - **DEVIN-021 (2026-12-31):** M02 doc ratification + final
   acceptance on `docs/devin-021-m02-ratification` (baseline
   main @ e7266a9; PR #50 merged verified; #22/#35/#43/#45

@@ -1,6 +1,7 @@
 # UI QUALITY CHECKLIST — Open RACI Manager
 
-> **STATUS: DRAFT** — rubric authorized by Brian via DEVIN-012
+> **STATUS: DEFERRED — M04 gate (issue #21, Brian's DEVIN-022
+> ratification).** Rubric authorized by Brian via DEVIN-012
 > addendum (UI Quality Checklist and 21-Persona Review).
 > Canonical home for UI-01…UI-17 acceptance criteria, milestone
 > gates, and simulated persona reviews. Simulated reviews are

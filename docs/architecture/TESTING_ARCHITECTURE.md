@@ -1,8 +1,10 @@
 # TESTING ARCHITECTURE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q10 directionally approved by Brian
-> (DEVIN-009): progressive CI by milestone approved; which checks
-> become *required* protection contexts still needs Brian.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #23; Q10 originally
+> directional DEVIN-009).** Approach + tooling ratified as
+> implemented. **Residual:** `pytest` required-check promotion
+> remains APPROVED-but-NOT-APPLIED — tracked as issue #53 /
+> D-04; Brian admin action required.
 > Preserves all testing obligations deferred from M01 (N/A
 > dispositions were app-level only).
 

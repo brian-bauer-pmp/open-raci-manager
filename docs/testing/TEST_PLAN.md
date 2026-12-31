@@ -230,3 +230,23 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   docs-only; backend suite unchanged (75/75 last verified
   DEVIN-018); CI pytest executes on this PR.
 - **Control IDs:** CTRL-027..031.
+
+## DEVIN-022 execution record (ratification implementation)
+
+- **Scope:** docs/governance only — WP1 applied 16 Brian-approved
+  dispositions to document headers (5 APPROVED / 6 APPROVED w/
+  corrections / 5 DEFERRED), retro template v0.2, per-issue
+  closure recommendations; WP2 D-04 re-verification (404);
+  WP3 #47 CLOSE recommendation comment; WP4 packet v0.4;
+  WP5 22-persona review.
+- **Categories:** D1 (merge baseline proof, doc version/header
+  integrity, issue states, protection state), D2 (approved/
+  proposed/deferred labeling accuracy, code-doc consistency,
+  milestone boundaries), D3 (disposition→doc change→issue→
+  evidence→persona→PR traceability), negatives (wrong approval
+  status, missing supersession annotation, deferred marked
+  complete, missing required pytest, missing test mapping,
+  duplicate persona ID — all must be detected; positive control).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  docs-only; CI pytest executes on this PR.
+- **Control IDs:** CTRL-032..035.

@@ -1,7 +1,7 @@
 # ARCHITECTURE — Open RACI Manager
 
-> **STATUS: DRAFT** — initial architecture proposal pending Brian's
-> approval. See `docs/decisions/` for ADRs.
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #10).** See `docs/decisions/`
+> for ADRs.
 
 ## Overview
 

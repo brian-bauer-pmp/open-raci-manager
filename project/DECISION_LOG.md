@@ -404,6 +404,23 @@ recommendations:
 - **Evidence:** CONTROL_LOG CTRL-020/021; PR #48 merge
   c431da6e1af9be81484cb76c9d096f1e43940eb0.
 
+## GOV-RATIFICATION-1 — DEVIN-022 M02 ratification implementation (2026-12-31)
+- **Decision:** Brian approved all 16 DEVIN-021 ratification
+  dispositions and the #47 split via written DEVIN-022
+  instructions. Devin applied them: 5 docs APPROVED as written
+  (#3 PERMISSIONS, #10 ARCHITECTURE+MODULES, #13/#15 via
+  DATA_MODEL_M02, #14 versioning scope), 6 APPROVED with
+  specified corrections (#11 supersession, #12 deferred
+  details→M04/M06, #18 M06 carry-over, #19 provisional-targets
+  clarification, #23 #53 residual, #42 retro v0.2), 5 DEFERRED
+  with milestone gates (#20→M05/M07, #4→M03, #16→M03, #17→M05,
+  #21→M04). D-10 resolved (retro format ratified). Per-issue
+  CLOSE recommendations issued for #3,#10–#15,#18,#19,#23,#42
+  and #47 — none closed by Devin. D-04 remains APPROVED-not-
+  applied (#53). M02 verdict CONDITIONAL GO; not closed.
+- **Evidence:** PR #54 merge c80fe58; CONTROL_LOG
+  CTRL-032..035; gh api protection re-check.
+
 ## GOV-ACCEPTANCE-1 — DEVIN-020 M02 final acceptance & issue review (2026-12-31)
 - **Decision:** Brian's DEVIN-020 instructions authorize a
   review-and-recommendation pass only. Devin evaluated all 30
