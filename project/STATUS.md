@@ -212,3 +212,8 @@
   M02 acceptance packet delivered (CONDITIONAL GO; closure
   deferred); D-04 still approved-not-applied (Brian action).
   Docs-only. PR pending.
+
+- DEVIN-020 CORRECTIONS: authoritative inventory corrected to
+  33 open issues (was misstated as 30); #23 added, #42
+  classified KEEP OPEN, #22 → scope-limited CLOSE, #47 SPLIT.
+  Tallies reconcile 4/1/12/16=33. Applied to PR #50; no closures.

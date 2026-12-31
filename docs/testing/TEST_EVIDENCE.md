@@ -798,3 +798,22 @@ b25eae41026dff858f00cb05bf3e693e33ddb375, mergedAt
 
 Notes: no issue closed; no milestone touched; protection not
 weakened (PUT failed closed; GET confirms validate-only).
+
+## DEVIN-020 corrections — evidence (UTC 2026-12-31)
+
+| Check | Command | Result |
+|---|---|---|
+| Authoritative inventory | `gh issue list --state open --limit 100 --json number` | **33 issues**: 3,4,5,6,10–23,30–33,35–43,45,47 — prior "30" was wrong |
+| State changes since first pass | same query vs earlier capture | none — count error was Devin's, not GitHub drift |
+| Coverage completeness | row count in ISSUE_DOCUMENTATION_COVERAGE.md v0.2 | 33 unique IDs, each once (#5 present; earlier "30/30" label corrected) |
+| Acceptance review completeness | row count in ALL_ISSUE_ACCEPTANCE_REVIEW.md | 33 unique IDs after #23 row added |
+| Disposition tally | manual reconciliation | CLOSE 4 + SPLIT 1 + KEEP OPEN 12 + DEFER 16 = 33 ✓ |
+| #42 classification | issue body + D-10 state | KEEP OPEN — template PROPOSED, no ratification |
+| #22 re-review | SECURITY.md v0.2 APPROVED vs issue AC | AC met for scope → CLOSE (scope-limited); threat model = #37 |
+| #47 re-review | DEVIN-018 deliverable vs policy specifics | SPLIT — packets merged; D-02/D-03/D-04 pending under ledger |
+| Parity / D1 / D2 / D3 | validators re-run | see below |
+| Negative fixtures | review-gate rules | #42 (missing approval) rejected; #47 (X02 CONDITIONAL) rejected; duplicate-ID check on inventory → none; tally mismatch → corrected |
+
+Note: earlier TEST_EVIDENCE lines citing "30 open issues" were
+inaccurate counts (the enumeration itself was complete at 33);
+this entry supersedes them per append-only convention.

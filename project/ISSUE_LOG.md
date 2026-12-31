@@ -209,3 +209,14 @@ required.
   (values unapproved), approver-roster decision form, distinct
   open decisions, CONDITIONAL GO. WP4: 22-persona review
   9P/13C/0F. Docs-only; no closures.
+
+- **DEVIN-020 corrections (2026-12-31):** Brian's final-corrections
+  instruction applied on PR #50 branch. Corrected open-issue
+  count 30→**33** (verified `gh issue list`); #23 row added to
+  acceptance review (was missing); #42 explicitly classified
+  KEEP OPEN (D-10 pending); #22 recommendation SPLIT→CLOSE
+  (scope-limited — threat model is separate issue #37);
+  #47 remains SPLIT (deliverable merged; D-02/D-03/D-04 policy
+  specifics pending). Corrected tallies: CLOSE 4 (#22,#35,#43,
+  #45) / SPLIT 1 (#47) / KEEP OPEN 12 / DEFER 16 = 33.
+  No issue states changed; #35/#43/#45/#22 stay Brian Review.

@@ -193,3 +193,20 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   executable change; pytest not re-run locally (docs-only; last
   75/75 DEVIN-018; CI pytest executes on this PR).
 - **Control IDs:** CTRL-023, CTRL-024, CTRL-025.
+
+## DEVIN-020 corrections record (issue-inventory fixes)
+
+- **Scope:** docs/governance corrections only — recount open
+  issues (33 not 30), add missing #23 row, classify #42,
+  re-decide #22 (scope-limited CLOSE) and #47 (SPLIT), reconcile
+  disposition totals, sync affected docs.
+- **Categories:** D1 (open-issue count = 33, 1:1 ID uniqueness,
+  tally sums, Project statuses unchanged), D2 (acceptance
+  evidence per corrected dispositions, milestone boundaries),
+  D3 (issue→AC→evidence→persona→PR traceability), negatives
+  (duplicate ID, omitted #42, mismatched total, missing
+  evidence, CONDITIONAL→Brian-Review rejection — all must fail;
+  positive fixture passes).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  docs-only corrections; CI pytest executes on PR.
+- **Control ID:** CTRL-026.

@@ -1,5 +1,5 @@
 # M02 FINAL ACCEPTANCE PACKET — Open RACI Manager
-Version: 0.1 | Status: PACKET COMPLETE — decision-ready |
+Version: 0.2 | Status: PACKET COMPLETE — decision-ready |
 Owner: Brian Bauer | Prepared by: Devin | Date: 2026-12-31
 Baseline: `main` @ b25eae4 (PR #49 merged)
 Scope: DEVIN-020 WP3. **M02 is NOT closed by this packet.**
@@ -16,7 +16,7 @@ implementation included.
 | CI | GitHub Actions | `validate` + `pytest` both green on every merge to main (latest run 53005146477/448 @ b25eae4, success) |
 | Migrations/tests | alembic 0001–0004; pytest | 75/75 local; disposable-DB suite green in CI |
 | Risks | `project/RISK_REGISTER.md` R-01..R-21 | All current; open items map to D-ledger |
-| Issue coverage | `ISSUE_DOCUMENTATION_COVERAGE.md` | 30/30 open issues documented |
+| Issue coverage | `ISSUE_DOCUMENTATION_COVERAGE.md` v0.2 | 33/33 open issues documented (count corrected per DEVIN-020 final corrections) |
 
 **Net assessment:** M02's authorized scope is implemented and
 tested. The residual is overwhelmingly *Brian ratification of

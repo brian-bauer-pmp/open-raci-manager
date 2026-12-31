@@ -1,8 +1,9 @@
 # ISSUE DOCUMENTATION COVERAGE — Open RACI Manager
-Version: 0.1 | Status: COMPLETE — awaiting Brian review |
+Version: 0.2 | Status: COMPLETE — awaiting Brian review |
 Owner: Brian Bauer | Maintainer: Devin | Date: 2026-12-31
-Scope: all 30 open issues verified via `gh issue list`
-(2026-12-31). Per DEVIN-019 WP2. No issue closed — closures
+Scope: all **33** open issues verified via `gh issue list`
+(2026-12-31; count corrected 30→33 per DEVIN-020 final
+corrections — all 33 IDs appear exactly once below). Per DEVIN-019 WP2. No issue closed — closures
 require Brian. "M02-now" = needed for M02 closure gates;
 "later" = correctly deferred to its milestone.
 

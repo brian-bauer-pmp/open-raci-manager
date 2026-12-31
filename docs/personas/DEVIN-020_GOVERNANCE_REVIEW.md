@@ -45,3 +45,25 @@ produced decision-ready packets, not resolved decisions.
 - X02: retention options now tabled per-class — still
   CONDITIONAL pending values/legal.
 - No persona verdict inflated; no UAT claimed.
+
+## Corrections addendum (DEVIN-020 final corrections, CTRL-026)
+
+Reassessment of affected issue decisions only; all other
+verdicts stand. Simulated, not UAT.
+
+| Issue | Affected personas | Verdict | Concern / evidence | Disposition |
+|---|---|---|---|---|
+| #22 | P07, V03 | PASS (scope) | AC is "approved SECURITY requirements doc" — SECURITY.md v0.2 APPROVED satisfies it; threat model is separate issue #37, so CONDITIONALs attach there, not here | CLOSE (scope-limited) — agrees with Brian's correction |
+| #47 | X02, P10, P04, V05 | CONDITIONAL (unchanged) | Deliverable merged but D-02 durations / D-03 roster / D-04 enforcement pending — policy work must not be falsely closed | SPLIT — tracking issue closable at Brian's discretion; decisions live in ledger |
+| #42 | P02, P04, V05 | CONDITIONAL (unchanged) | D-10 format unratified; template PROPOSED | KEEP OPEN — now explicitly classified |
+| Inventory/count | P01, V01 | PASS (corrected) | 33 not 30; #23 was missing; tallies now reconcile 4/1/12/16=33 | Corrections verified; no persona verdict inflated |
+
+**Five Whys on the count error:** Why wrong tally? → summary
+written from memory ranges, not the enumerated list → root
+cause: no programmatic count check → correction: authoritative
+re-query + 1:1 reconciliation table now in
+ALL_ISSUE_ACCEPTANCE_REVIEW.md. Retest: D1 count/uniqueness
+checks re-run PASS.
+
+No applicable persona verdict changed from CONDITIONAL/
+NOT-YET-TESTABLE to PASS. Historical verdicts preserved.

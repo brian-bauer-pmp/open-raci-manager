@@ -4,7 +4,8 @@ Owner: Brian Bauer | Prepared by: Devin | Date: 2026-12-31 (UTC)
 Baseline: `main` @ b25eae4 (PR #49 merged 2026-12-31T17:05:40Z)
 Scope: DEVIN-020 addendum — **every open issue** evaluated
 against its own authorized scope. Inventory verified via
-`gh issue list --state open` (30 issues) and Project #4 item
+`gh issue list --state open` (**33 issues** — corrected
+per DEVIN-020 final corrections; earlier draft said 30) and Project #4 item
 statuses (queried 2026-12-31). Simulated persona verdicts are
 NOT UAT. No issue closed; Brian Review = awaiting Brian
 acceptance only.
@@ -25,7 +26,7 @@ rationale — irrelevant personas do not fabricate verdicts.
 | #35 | Governance PRD v1.0 + agile documentation baseline | M02 | "All new governance artifacts are PROPOSED pending Brian's PR review" | GOV PRD FR-01..09; NFR-01..04 | PR #44 merged `0558c9d`; PRD v1.0 APPROVED; DoD/SECURITY v0.2 APPROVED (DEVIN-017 d1, CTRL-011); PRODUCT_GOAL structure APPROVED | D1/D2/D3 PASS; parity PASS; CI green | P01,P02,P04,V01,P11,U02 → all PASS. N/A: P05–P09,P12,V02–V04,X02 — no migration/AI/UI/privacy surface in this issue's scope | PASS (6/6 applicable) | CLOSE | **Brian Review** | Accept & close, or keep open |
 | #43 | Persona panel expansion decision (X02) | M02 | X01–X04 dispositions + X02 activation documented; Brian approval | GOV PRD FR-07 | GAP_ANALYSIS v0.2; SME_PERSONAS X02 active; matrix v0.2 + parity PASS; register v0.4+; CTRL-012 APPROVED | parity checker PASS; 22-persona reviews recorded | P04,V01,P02 → all PASS. N/A: others — decision issue, not a feature | PASS (3/3) | CLOSE | **Brian Review** | Accept & close |
 | #45 | DEVIN-017 persona expansion tracking | M02 | Matrix, 22-persona register, parity tests, instructions update merged & accepted | GOV PRD; CTRL-011/012/013/014/015 | PR #46 merged `4edd29c`; all artifacts live on main | parity PASS; validators PASS; CI green | P01,P02,P04,V01 → all PASS. N/A: build personas — docs/governance scope | PASS (4/4) | CLOSE | **Brian Review** | Accept & close |
-| #22 | M02-14 Security requirements | M02 | "approved SECURITY requirements section or doc" | NFR-02; PR-11 | `SECURITY.md` v0.2 **APPROVED** (DEVIN-017 d1); `SECURITY_SCALABILITY.md` PROPOSED; negative authz tests green | AUTH/denial negative tests PASS; CI green | P07,V03 → PASS *for this issue's scope* (requirements doc approved). Residual threat model correctly isolated to #37/D-09 — not this issue's AC | PASS (2/2 applicable) | **SPLIT** — AC satisfied by SECURITY.md; residual threat-model work stays with #37 | **Brian Review** | Confirm SPLIT: close #22 vs keep open pending #37 |
+| #22 | M02-14 Security requirements | M02 | "approved SECURITY requirements section or doc" | NFR-02; PR-11 | `SECURITY.md` v0.2 **APPROVED** (DEVIN-017 d1) satisfies AC; threat model is separate issue #37 (M06/D-09), not part of #22's AC; negative authz tests green | AUTH/denial negative tests PASS; CI green | P07,V03 → PASS *for this issue's scope*. Threat-model CONDITIONALs attach to #37, not #22 | PASS (2/2 applicable) | **CLOSE (scope-limited)** — requirements baseline approved; residual explicitly retained under #37/D-09 | **Brian Review** | Confirm scoped closure of #22 |
 
 ## Issues evaluated — NOT eligible (stay at current status)
 
@@ -51,6 +52,7 @@ objectively unmet; "DEFER-GATE" = future milestone/decision gate.
 | #19 | M02-11 Scalability/perf targets | M02 | P10 CONDITIONAL, V05 CONDITIONAL — provisional targets only; D-06 thresholds OPEN | AC "approved targets" unmet (provisional ≠ approved); overlaps #5 | KEEP OPEN | Backlog |
 | #20 | M02-12 AI-ready interfaces | M02 | P09 CONDITIONAL — AI_READINESS.md DRAFT | AC "approved interface spec" unmet | KEEP OPEN | Backlog |
 | #21 | M02-13 Accessibility architecture | M02 | P08 CONDITIONAL, P12 CONDITIONAL, V04 CONDITIONAL — rubric DRAFT; thresholds D-06 OPEN | DEFER-GATE → M04 | DEFER | Backlog |
+| #23 | M02-15 Automated architecture testing | M02 | P10 CONDITIONAL, V02 CONDITIONAL — suite+snapshot+validators live and green; TESTING_ARCHITECTURE PROPOSED (Q10 directional); D-04 required-contexts pending Brian application | AC "approved test-architecture approach" partially met — required-check promotion (D-04) not yet effective | KEEP OPEN | In Progress |
 | #5 | Define performance targets | M07 | P10 CONDITIONAL, V05 CONDITIONAL — placeholders unconfirmed | DEFER-GATE → M07/D-06 | DEFER | Backlog |
 | #6 | Assign SME participants for UAT | M07 | All applicable NOT YET TESTABLE — no UI exists; real humans required | DEFER-GATE → M04/M07, D-16 | DEFER | Backlog |
 | #30–#33 | M03–M06 milestone trackers | M03–M06 | N/A — tracking issues; child tasks filed at authorization | DEFER-GATE — not started, requires Brian milestone authorization | DEFER | Backlog |
@@ -93,14 +95,18 @@ objectively unmet; "DEFER-GATE" = future milestone/decision gate.
 - **Persona applicability:** P01,P02,P04,V01 → PASS.
 - **Risks:** none. **Tests:** parity + validators PASS.
 
-### #22 — Security requirements (SPLIT)
+### #22 — Security requirements (CLOSE, scope-limited)
 - **AC:** "approved SECURITY requirements section or doc."
-  **Met for this scope:** SECURITY.md v0.2 APPROVED via
-  DEVIN-017 decision 1 (CTRL-011). `SECURITY_SCALABILITY.md`
-  PROPOSED — supplementary, not the AC artifact.
+  **Met:** SECURITY.md v0.2 APPROVED via DEVIN-017 decision 1
+  (CTRL-011). `SECURITY_SCALABILITY.md` PROPOSED — supplementary,
+  not the AC artifact.
 - **Residual (not this issue):** full threat model = #37
   (M06/D-09); detailed security design = SECURITY_SCALABILITY
   pending approval — tracked there, not silently dropped.
+  Corrected per Brian's DEVIN-020 final corrections: since the
+  threat model is a separate issue (#37), #22's own AC is
+  satisfied → recommendation upgraded SPLIT → CLOSE
+  (scope-limited).
 - **Persona applicability:** P07,V03 PASS scoped to requirements
   doc; their CONDITIONALs in governance reviews attach to #37,
   not #22.
@@ -143,3 +149,32 @@ objectively unmet; "DEFER-GATE" = future milestone/decision gate.
 
 2026-12-31 UTC — all verdicts simulated; real UAT remains a
 future-milestone activity (D-16).
+
+## Authoritative inventory reconciliation (DEVIN-020 corrections)
+
+Re-verified `gh issue list --state open` (2026-12-31):
+**33 open issues** — IDs 3,4,5,6,10,11,12,13,14,15,16,17,18,19,
+20,21,22,23,30,31,32,33,35,36,37,38,39,40,41,42,43,45,47.
+Each appears **exactly once** across this document's tables.
+
+| Disposition | Count | Issue IDs |
+|---|---|---|
+| CLOSE (incl. #22 scope-limited) | 4 | 22, 35, 43, 45 |
+| SPLIT | 1 | 47 |
+| KEEP OPEN | 12 | 3, 10, 11, 12, 13, 14, 15, 18, 19, 20, 23, 42 |
+| DEFER | 16 | 4, 5, 6, 16, 17, 21, 30, 31, 32, 33, 36, 37, 38, 39, 40, 41 |
+| **Total** | **33** | matches open inventory |
+
+**#42 classification:** KEEP OPEN — retrospective format awaits
+Brian's D-10 ratification; RETROSPECTIVE_TEMPLATE.md remains
+PROPOSED; no first retro entry exists. Not eligible for Brian
+Review (P02/P04/V05 CONDITIONAL).
+
+**Corrections applied vs prior revision:** open count 30→33;
+#23 row added (was missing); #22 SPLIT→CLOSE (scope-limited —
+threat model is separate issue #37, not part of #22's AC);
+#47 remains SPLIT/KEEP OPEN (deliverable complete; D-02/D-03/
+D-04 policy specifics pending — no false closure).
+#35/#43/#45 verified individually against merged PRs
+(#44 `0558c9d`, #46 `4edd29c`) + approvals (CTRL-011/012) and
+remain in Brian Review pending Brian's explicit closure.

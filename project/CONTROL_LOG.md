@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 0.8 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 0.9 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -35,6 +35,7 @@ Version: 0.8 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 | CTRL-023 | DEVIN-020 WP1: issue closure recommendations (30 issues) + all-issue acceptance review addendum | IMPLEMENTED — awaiting Brian review; 4 issues moved to Brian Review status, none closed | Devin (DEVIN-020 WP1 + addendum) | Brian's written DEVIN-020 instructions (review/recommend only — no closure authority) | docs/governance/ISSUE_CLOSURE_RECOMMENDATIONS.md, ALL_ISSUE_ACCEPTANCE_REVIEW.md, Project #4 statuses | DEVIN-020 PR | 2026-12-31 | #35/#43/#45/#22 → Brian Review w/ comments; all others verified unchanged |
 | CTRL-024 | DEVIN-020 WP2: D-04 re-verified — pytest promotion still NOT APPLIED (gh api PUT → 404 again); effective state unchanged | APPROVED — effective state UNCHANGED; Brian-facing steps reconfirmed | Brian (D-04 standing approval) | Brian's DEVIN-019 approval; gh api re-attempt 2026-12-31 → 404 | CI_GATING_PROPOSAL.md, branch protection state | n/a | 2026-12-31 | contexts=["validate"] only; CI run contexts on b25eae4: validate+pytest both success |
 | CTRL-025 | DEVIN-020 WP3/WP4: M02 final acceptance packet + 22-persona review | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-020 WP3/WP4) | n/a | docs/governance/M02_ACCEPTANCE_PACKET.md, docs/personas/DEVIN-020_GOVERNANCE_REVIEW.md | DEVIN-020 PR | 2026-12-31 | Verdict CONDITIONAL GO; M02 NOT closed; retention values + roster names remain unapproved |
+| CTRL-026 | DEVIN-020 final corrections (Brian-approved): authoritative 33-issue inventory, disposition recount, #42 classification, #22 scope-limited CLOSE, #47 SPLIT rationale | IMPLEMENTED — corrections applied to PR #50 | Brian (final-corrections instruction) | Brian's written DEVIN-020 Final Corrections doc (2026-12-31) | ISSUE_CLOSURE_RECOMMENDATIONS.md, ALL_ISSUE_ACCEPTANCE_REVIEW.md, ISSUE_DOCUMENTATION_COVERAGE.md v0.2, M02_ACCEPTANCE_PACKET.md v0.2, audit v0.3 G13 | PR #50 | 2026-12-31 | Corrected tally: CLOSE 4 / SPLIT 1 / KEEP OPEN 12 / DEFER 16 = 33; no status changes; #35/#43/#45/#22 remain Brian Review |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.

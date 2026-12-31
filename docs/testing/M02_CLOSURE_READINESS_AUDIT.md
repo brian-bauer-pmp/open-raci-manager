@@ -28,7 +28,7 @@ simulated review (docs/personas/DEVIN-018_GOVERNANCE_REVIEW.md).
 | G10 Personas (22) | PASS (panel) | Brian | register/matrix | 22 active, parity-tested, reviews recorded | real UAT humans at M04/M07 (D-16) |
 | G11 UI checklist UI-01..17 | CONDITIONAL | Devin→M04 | #21/#31 | rubric defined; honest NOT-YET-TESTABLE | thresholds D-06; M04 build |
 | G12 Risks register | PASS | Devin/Brian | RISK_REGISTER | R-01..R-21 current | D-ledger items |
-| G13 Issue documentation | PASS | Devin | all 30 open | ISSUE_DOCUMENTATION_COVERAGE.md | closures at Brian discretion |
+| G13 Issue documentation | PASS | Devin | all 33 open | ISSUE_DOCUMENTATION_COVERAGE.md v0.2 | closures at Brian discretion |
 | G14 Retention/privacy (R-07) | CONDITIONAL | Brian+X02 | #33, D-02 | Option A direction APPROVED; packet complete | **durations + legal review** |
 | G15 Approver roster (>90d) | CONDITIONAL | Brian | #33, D-03 | Option B direction APPROVED; fail-closed proven | **approver names + procedure** |
 | G16 Product metrics | CONDITIONAL | Brian | #35, D-05 | candidates listed | **metric values** |

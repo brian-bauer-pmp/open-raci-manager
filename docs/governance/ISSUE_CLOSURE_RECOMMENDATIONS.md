@@ -2,8 +2,9 @@
 Version: 0.1 | Status: RECOMMENDATIONS ONLY — no issue closed |
 Owner: Brian Bauer | Prepared by: Devin | Date: 2026-12-31
 Baseline: `main` @ b25eae4 (PR #49 merged 2026-12-31T17:05:40Z)
-Scope: all 30 open issues verified via `gh issue list`
-(2026-12-31) — titles/statuses quoted from GitHub, not inferred.
+Scope: all **33** open issues verified via `gh issue list`
+(2026-12-31, re-verified after DEVIN-020 corrections —
+actual count is 33, not 30; see Summary reconciliation) — titles/statuses quoted from GitHub, not inferred.
 Per DEVIN-020 WP1: Brian approved a *review and recommendation*,
 not closure. **Devin closes nothing; every CLOSE below requires
 Brian's separate explicit closure instruction.**
@@ -48,7 +49,7 @@ missing. Evidence column cites the governing doc.
 | #19 | M02-11 Scalability and performance targets | Open / M02 | "approved targets + async job strategy for import/matching" | `SCALABILITY.md`/`SECURITY_SCALABILITY.md` PROPOSED; provisional targets APPROVED DEVIN-011 but "NOT demonstrated results"; thresholds OPEN (D-06) | **KEEP OPEN** | Measurable thresholds = D-06 Brian decision; overlaps #5 |
 | #20 | M02-12 AI-ready extension interfaces | Open / M02 | "approved interface spec" | `AI_READINESS.md` **STATUS: DRAFT**; AI disabled by default; no AI surface built | **KEEP OPEN** (design draft exists; approval pending) or DEFER → M05/M07 | Brian approval of AI_READINESS.md |
 | #21 | M02-13 Accessibility design architecture | Open / M02 | "approved a11y design notes + test plan mapping" | `UI_QUALITY_CHECKLIST.md` DRAFT (rubric authorized DEVIN-012); UI-01..17 defined; thresholds D-06 OPEN | **DEFER** → M04 gate | M04 authorization + D-06 thresholds |
-| #22 | M02-14 Security requirements | Open / M02 | "approved SECURITY requirements section or doc" | `SECURITY.md` v0.2 **APPROVED** (DEVIN-017 decision 1); `SECURITY_SCALABILITY.md` PROPOSED; threat model = #37 (M06) | **SPLIT** — recommend CLOSE on SECURITY.md approval; residual (threat model, detailed sec design) tracked by #37/D-09 | Brian confirmation that SECURITY.md v0.2 satisfies AC |
+| #22 | M02-14 Security requirements | Open / M02 | "approved SECURITY requirements section or doc" | `SECURITY.md` v0.2 **APPROVED** (DEVIN-017 decision 1) — satisfies AC for this scope; threat model is a *separate* issue (#37/M06), not part of #22's AC | **CLOSE (scope-limited)** — requirements baseline approved; residual threat-model work explicitly retained under #37/D-09 | Brian confirmation of scoped closure |
 | #23 | M02-15 Automated architecture testing | Open / M02 | "approved test-architecture approach; tooling identified" | `TESTING_ARCHITECTURE.md` PROPOSED (Q10 directional; required-contexts pending = D-04); 75-test suite + OpenAPI snapshot + validators in CI; pytest promotion approved-not-applied | **KEEP OPEN** | D-04 application by Brian completes the "required checks" element |
 
 ## Later-milestone / governance issues — all DEFER (gates intact)
@@ -68,16 +69,34 @@ missing. Evidence column cites the governing doc.
 | #40 | CODE_OF_CONDUCT | Open / none | **DEFER** | Post-MVP community decision D-11 |
 | #41 | Public CONTRIBUTING.md | Open / M07 | **DEFER** | M07 / Brian format decision D-12 |
 
-## Summary
+## Summary (corrected — DEVIN-020 final corrections)
 
-- **CLOSE candidates (3):** #35, #43, #45 — all evidence merged
-  and Brian-approved; closures await Brian's explicit instruction.
-- **SPLIT candidates (2):** #47 (deliverable vs downstream D-items),
-  #22 (SECURITY.md approved vs threat-model residual #37).
-- **KEEP OPEN (13):** #3, #10–#15, #18–#20, #23 — work delivered
-  but governing docs still DRAFT/PROPOSED pending Brian ratification.
-- **DEFER (12):** #4, #16, #17, #21 + #5, #6, #30–#33, #36–#41 —
-  milestone/decision gates intact.
+Authoritative inventory: **33 open issues** (verified
+`gh issue list --state open` → IDs 3,4,5,6,10–23,30–33,35–43,45,47;
+re-verified 2026-12-31 — no state changes since first pass).
+
+- **CLOSE candidates (4):** #22 (scope-limited — SECURITY.md v0.2
+  APPROVED satisfies AC; threat model stays #37), #35, #43, #45 —
+  all evidence merged and Brian-approved; closures await Brian's
+  explicit instruction.
+- **SPLIT candidates (1):** #47 — DEVIN-018 tracking deliverable
+  complete (PR #48 merged); downstream policy specifics (D-02
+  durations, D-03 roster, D-04 enforcement) remain OPEN under
+  DECISION_LEDGER — do not falsely close the policy work.
+- **KEEP OPEN (12):** #42 (D-10 retro format unratified), #3,
+  #10–#15, #18, #19, #20, #23 — work delivered but governing
+  docs still DRAFT/PROPOSED pending Brian ratification.
+- **DEFER (16):** #4, #16, #17, #21 (M02 issues gated to
+  M03/M04/M05) + #5, #6, #30–#33, #36–#41 — milestone/decision
+  gates intact.
+
+**Reconciliation: 4 + 1 + 12 + 16 = 33 = actual open count.**
+Correction note: earlier revision said "30 issues" with
+KEEP OPEN (13) and DEFER (12) — both wrong: actual open count
+is 33, #42 was omitted from the disposition list, #23 was
+missing from the acceptance-review table, and #22's
+recommendation was SPLIT rather than scope-limited CLOSE.
+Fixed per Brian's DEVIN-020 final corrections.
 
 **No bulk-close performed. Project #4 statuses and ISSUE_LOG
 already reflect verified open states; no changes made.**
