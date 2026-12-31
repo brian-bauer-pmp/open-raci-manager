@@ -54,3 +54,27 @@ negative coverage: designated U04 may sign; undesignated signers
 across all personas are denied; proposer/initiator self-sign is
 denied; sign-offs are timestamped and attributed. Signatory
 authority is independent of application role (FR-04.6–04.9).
+
+## Cycle-4 execution record (DEVIN-015, 2026-12-31 UTC)
+
+Environment: local Docker `raci-db` (postgres:16) + GitHub Actions
+`backend-tests.yml` (ubuntu-latest, postgres:16-alpine). Guard:
+`RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1`. All automated unless
+noted; full step detail lives in test docstrings.
+
+| Test ID | Req | CTRL | Objective | Expected | Actual | Result | Auto/Manual | File::test | Date UTC | Evidence |
+|---------|-----|------|-----------|----------|--------|--------|-------------|------------|----------|----------|
+| GRANT-01 | PR-24 | CTRL-004 | Multi-scope same-role grants | 201×4 distinct scopes; dup scope 409 | as expected | PASS | Auto | test_admin_api.py::test_same_role_multiple_scopes_allowed | 2026-12-31 | TEST_EVIDENCE DEVIN-015; CI run 52908304708 |
+| GRANT-02 | PR-24/D3 | CTRL-004 | Duplicate global grant | 409 API + IntegrityError DB | as expected | PASS | Auto | test_admin_api.py::test_duplicate_global_grant_rejected_at_db + API dup case | 2026-12-31 | same |
+| GRANT-03 | Q2/A2 | CTRL-004 | Half-scope pair rejected | IntegrityError on ck_user_role_scope_pair | as expected | PASS | Auto | test_admin_api.py::test_user_role_half_scope_rejected_at_db | 2026-12-31 | same |
+| DENY-01 | FR-05/06 | CTRL-004 | Denial auditing | `*.denied` events w/ real actor_role | as expected | PASS | Auto | test_admin_api.py::test_denied_privileged_attempts_are_audited | 2026-12-31 | same |
+| DRAFT-01 | FR-06 | CTRL-004 | U04 own-draft edit lifecycle | create/row/assign/rename 2xx; publish 403 | as expected | PASS | Auto | test_integration.py::test_u04_draft_edit_lifecycle | 2026-12-31 | same |
+| DRAFT-02 | FR-06 | CTRL-004 | U04 denial paths | others' draft 403; out-of-scope 403/404; locked 403 | as expected | PASS | Auto | test_integration.py::test_u04_cannot_edit_others_draft / ::test_u04_out_of_scope_denied / ::test_u04_locked_matrix_not_editable | 2026-12-31 | same |
+| DRAFT-03 | AUTH-04 | CTRL-004 | U04 publish denied | 403 | as expected | PASS | Auto | test_integration.py::test_u04_draft_edit_lifecycle (publish step) | 2026-12-31 | same |
+| ME-01 | API contract | CTRL-004 | /me principal payload | 200 w/ roles+grants+prefs; 401 unauth | as expected | PASS | Auto | test_me.py::test_me_returns_principal / ::test_me_unauthenticated | 2026-12-31 | same |
+| ME-02 | API contract | CTRL-004 | Own-prefs upsert + validation + audit | roundtrip; per-user isolation; font_size 422; audit row | as expected | PASS | Auto | test_me.py::test_preferences_roundtrip_and_scope / ::test_preferences_are_per_user | 2026-12-31 | same |
+| D1/D2/D3 + negatives | governance | CTRL-002/003 | Repo/docs/traceability validators | PASS; bad-req/bad-test/bad-persona DETECTED | as expected | PASS | Auto+manual | scripts/validate_*.py; persona-ID/mermaid/link manual checks | 2026-12-31 | TEST_EVIDENCE DEVIN-015(+ADDENDUM) |
+
+Suite totals: **75 passed / 0 failed** local; `pytest` CI job PASS
+(34s). Regression: all Cycle-1–3 tests re-run unchanged.
+Defects/risks: none opened this cycle; R-18/R-19 recorded.

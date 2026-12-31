@@ -219,3 +219,57 @@ workflow, spreadsheet processing, GUI, AI, Cycle 4.
   Brian ratification. No breaking change made.
 - tokens.css: dark-scheme high-contrast override fix; build PASS.
 - Tests: 64/64 PASS (46 prior + 16 admin).
+
+## DEVIN-015 — Implementation Cycle 4
+
+Authorized scope: multi-scope role grants (Brian decision A2),
+admin denial auditing, U04 draft-edit authorization, /me +
+preferences endpoints, OpenAPI-generated TS types, pytest CI
+reliability evaluation, M02 closure-readiness matrix.
+Addenda: GitHub Project #4 sync, canonical labels, ISSUE_LOG /
+RISK_REGISTER governance. NOT authorized: merge, M02 closure,
+M03–M07, transfer workflows, Cycle 5.
+
+### Delivered on `m02/foundation-cycle4` (baseline 98866b4)
+
+- Migration `0004_multi_scope_roles`: `user_roles` surrogate `id`
+  PK + `UNIQUE NULLS NOT DISTINCT (user_id, role_code,
+  scope_type, scope_id)` + `ck_user_role_scope_pair` — removes
+  the Cycle-3 single-scope limitation; duplicate global grants
+  still impossible. Verified up/down/up.
+- Denial auditing: `<action>.denied` AuditEvents committed before
+  raise on all admin authz/policy denials; actor_role now records
+  real caller roles.
+- U04 draft-edit: create matrix / rows / assignments / PATCH
+  name — own-draft (`created_by`) + scope-covered + `draft`
+  status; publish remains U01-only (NA-02).
+- `/me` + `/me/preferences` (GET/PUT): own prefs, partial upsert,
+  font_size CHECK-validated, audited.
+- `scripts/generate_ts_types.py` → `frontend/src/api/
+  openapi-types.ts` (13 schemas; tsc PASS).
+- OpenAPI snapshot regenerated for new endpoints (change control).
+- pytest CI: `timeout-minutes: 15` + PR concurrency cancel;
+  4/4 historical runs green; still NON-REQUIRED per G9.
+- Tests: **75/75 PASS** (64 + 11 new).
+
+### M02 closure-readiness matrix (T8 — assessment, not closure)
+
+| M02 area | State | Evidence | Remaining before closure |
+|----------|-------|----------|--------------------------|
+| Schema/migrations | Strong | 0001–0004 up/down/up; NULLS NOT DISTINCT; CHECKs | None known |
+| AuthN/AuthZ | Strong | Principal, scope ancestors, scoped U01, U04 draft-edit, denial audit | Sign-in flow (`/auth/*`) is M06/later |
+| Immutable versioning | Strong | publish service, composite FK, triggers, concurrency proofs | Status-transition matrix → M06 |
+| Audit | Partial→Strong | audit_events + denial events; U01/U02 views | Hash-chain writer → M06 |
+| Transfers | Entities only | 0002 tables + guards | Full workflow → M06 (not M02 scope?) |
+| API contracts | Strong subset | 19 paths; snapshot gate; problem+json | /drafts ratification; auth/transfers/reports later |
+| Frontend | Scaffold | tokens + generated types | UI → M04 |
+| CI | validate required + pytest non-required | 4/4 pytest green | Promotion decision ≥M03 (Brian) |
+| Governance | Strong | labels, Project #4, ISSUE/RISK logs synced | Ongoing per addendum |
+
+**Closure blockers (all Brian decisions, none code):**
+1. `/drafts` contract recommendation ratification (M02-IMPL-4).
+2. Approver roster for >90-day signatory grants (G8, fail-CLOSED).
+3. pytest CI required-promotion timing (G9, ≥M03).
+4. UI thresholds (R-16, M07).
+5. Explicit Brian M02-closure authorization — NOT granted;
+   M02 remains IN PROGRESS.

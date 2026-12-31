@@ -180,22 +180,31 @@ All denials on sensitive ops emit audit events (AUDIT_RETENTION.md).
 4. ~~Encryption key management~~ — DECIDED direction (D4):
    provider-neutral managed keys; product open.
 
-## Implementation status (Cycle 3, DEVIN-014)
+## Implementation status (Cycle 4, DEVIN-015)
 
 - `GET/POST /api/v1/users`, `GET/PATCH /api/v1/users/{id}` —
   global U01 only (user directory is a global resource).
 - `POST /api/v1/users/{id}/roles` — grantor's U01 must COVER the
   target scope via ancestor resolution (`app/auth/scope.py`);
   global targets require a global U01 grant, so scoped admins
-  cannot mint global authority. `user_roles` is single-scope per
-  (user, role) — documented limitation.
+  cannot mint global authority. **Cycle 4:** `user_roles` now
+  supports multiple scoped grants per (user, role) — migration
+  `0004` surrogate `id` PK + `UNIQUE NULLS NOT DISTINCT`; the
+  Cycle-3 single-scope limitation is removed.
 - `GET/POST /api/v1/signatory-grants`,
   `POST .../revoke`, `POST .../renew` — scoped U01 coverage;
   self-grant and self-renewal denied; 90-day hard cap from
   `granted_at`; renewals only inside the window; >90-day extensions
   fail CLOSED (422) pending the independent-approver roster (OPEN).
   Grant listing is coverage-filtered for scoped admins.
+- **Denial auditing (C4):** authorization/policy denials on admin
+  endpoints write `<action>.denied` audit events before the error
+  is raised; `actor_role` records the caller's real roles.
+- **U04 draft-edit (C4):** matrix create, row create, assignment
+  PUT and `PATCH /matrices/{id}` allow U04 with a scope grant
+  covering the target AND `created_by == caller` AND
+  `status='draft'`; publish remains U01-only (NA-02).
+- `GET /api/v1/me`, `GET/PUT /api/v1/me/preferences` — any
+  authenticated principal; own prefs only.
 - All mutations audited (`user.*`, `user_role.grant`,
-  `signatory_grant.*`). Denial auditing on these endpoints is not
-  yet implemented (sensitive-op denial audit currently covers
-  sign/publish/reassign paths — tracked as a gap).
+  `signatory_grant.*`, `preferences.update`, `*.denied`).

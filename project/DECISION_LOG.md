@@ -291,3 +291,46 @@ recommendations:
 - **Evidence:** routes_admin.py, scope.py, migration 0003,
   test_admin_api.py (16), test_openapi_contract.py,
   openapi.snapshot.json, TEST_EVIDENCE.md DEVIN-014.
+
+## M02-IMPL-5: Cycle 4 scope + governance decisions (DEVIN-015)
+
+- **Date:** 2026-12-31
+- **Status:** Cycle-4 scope approved by Brian (DEVIN-015 +
+  Project/labels addenda); `/drafts` ratification still PENDING
+- **Decision:** (1) `user_roles` multi-scope grants per Brian
+  decision A2 — surrogate `id` PK + `UNIQUE NULLS NOT DISTINCT`
+  + scope-pair CHECK (migration 0004); PK-column approach
+  impossible (NULL scope columns), UNIQUE-constraint approach
+  chosen. (2) Admin denial auditing: `<action>.denied` audit
+  events committed before error raise; `entity_id` = target
+  resource or actor (`entity_type='access'` for endpoint-level);
+  `actor_role` records real caller roles (was hardcoded U01).
+  (3) U04 draft-edit: own-draft (`created_by`) + scope-covered +
+  `status='draft'` required; publish stays U01-only (NA-02).
+  (4) `/me` + `/me/preferences`: any authenticated principal,
+  own prefs only, partial upsert, audited.
+  (5) OpenAPI→TS generation via `scripts/generate_ts_types.py`
+  from the enforced snapshot — regenerate with snapshot changes.
+  (6) pytest CI: timeout+concurrency hardening; remains
+  NON-REQUIRED per G9.
+  (7) Governance addenda: canonical labels `Defect`/`enhancement`/
+  `MVP`/`document`; milestone tracking issues #30–#33 for
+  M03–M06; ISSUE_LOG/RISK_REGISTER maintained per addendum.
+- **Evidence:** migration 0004, routes_admin/routes_raci/
+  routes_me, test_admin_api/test_integration/test_me (75 total),
+  openapi-types.ts, TEST_EVIDENCE.md DEVIN-015, GitHub Project #4.
+
+## M02-IMPL-6: Ratification of pending Cycle-3/4 items (DEVIN-015 final)
+
+- **Date:** 2026-12-31
+- **Status:** APPROVED by Brian — "DEVIN-015 Final Approval and
+  Governance Instructions" (written, this session)
+- **Decision:** (1) `/drafts` recommendation RATIFIED — retain
+  matrix-scoped live draft for MVP; defer first-class
+  `/drafts/{id}` resources to M04 evaluation (supersedes the
+  pending status in M02-IMPL-4). (2) Architecture diagrams,
+  persona review register, control log, labels/issue/risk
+  governance APPROVED as delivered on PR #34. (3) M02
+  closure-readiness audit preparation APPROVED; M02 itself NOT
+  closed; M03–M07 not started.
+- **Evidence:** CONTROL_LOG CTRL-005; PR #34.

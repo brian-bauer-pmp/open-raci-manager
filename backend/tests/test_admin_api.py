@@ -146,6 +146,70 @@ def test_grant_role_global_and_scoped(client, db, seed):
     assert r.status_code == 403
 
 
+def test_same_role_multiple_scopes_allowed(client, db, seed):
+    """Migration 0004: (user, role) may hold grants at DISTINCT
+    scopes; only exact duplicates (incl. global NULL pair) -> 409."""
+    target = _mk_user(db, "multi@example.test")
+    org2 = Organization(id=uuid.uuid4(), name="Org2")
+    db.add(org2); db.flush()
+    proj2 = Project(id=uuid.uuid4(), org_id=org2.id, name="P2")
+    db.add(proj2); db.commit()
+    hdr = _hdr(client, client.admin_id)
+    # same role U03 at two different project scopes -> both 201
+    r1 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03", "scope_type": "project",
+                           "scope_id": str(seed["project"].id)},
+                     headers=hdr)
+    r2 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03", "scope_type": "project",
+                           "scope_id": str(proj2.id)},
+                     headers=hdr)
+    assert r1.status_code == 201 and r2.status_code == 201, (r1.text, r2.text)
+    # exact duplicate scope -> 409
+    r3 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03", "scope_type": "project",
+                           "scope_id": str(seed["project"].id)},
+                     headers=hdr)
+    assert r3.status_code == 409
+    # org-scoped + project-scoped same role also coexist
+    r4 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03", "scope_type": "org",
+                           "scope_id": str(seed["org"].id)},
+                     headers=hdr)
+    assert r4.status_code == 201, r4.text
+    # and a global grant for the same role still distinct -> 201
+    r5 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03"}, headers=hdr)
+    assert r5.status_code == 201, r5.text
+    # duplicate global -> 409 (NULLS NOT DISTINCT)
+    r6 = client.post(f"/api/v1/users/{target.id}/roles",
+                     json={"role_code": "U03"}, headers=hdr)
+    assert r6.status_code == 409
+    # half-scoped pair rejected by CHECK -> 422 at API or 409/500?
+    # API validates scope_id required, so half-scope can't arrive
+    # via this endpoint; DB CHECK proven in test below.
+    # user now sees U03 grants listed per scope
+    lst = client.get(f"/api/v1/users/{target.id}", headers=hdr)
+    assert lst.status_code == 200
+    scopes = {(g["scope_type"], g["scope_id"]) for g in lst.json()["roles"]}
+    assert ("project", str(seed["project"].id)) in scopes
+    assert ("project", str(proj2.id)) in scopes
+    assert ("org", str(seed["org"].id)) in scopes
+    assert (None, None) in scopes
+
+
+def test_user_role_half_scope_rejected_at_db(db, seed):
+    """ck_user_role_scope_pair: scope_type/scope_id must be both
+    NULL or both set — no half-scoped grants."""
+    from sqlalchemy.exc import IntegrityError
+    target = _mk_user(db, "half@example.test")
+    db.add(UserRole(user_id=target.id, role_code="U03",
+                    scope_type="org", scope_id=None))
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
+
+
 def test_scoped_admin_cannot_escalate(client, db, seed):
     orgadmin = _org_scoped_admin(db, seed)
     hid = str(orgadmin.id)
@@ -408,3 +472,60 @@ def test_user_role_duplicate_rejected_at_db(db, seed):
     with pytest.raises(IntegrityError):
         db.commit()
     db.rollback()
+
+
+# ------------------------------------------------- denial auditing
+
+def test_denied_privileged_attempts_are_audited(client, db, seed):
+    """Every authorization/policy denial on admin endpoints writes
+    an AuditEvent '<action>.denied' before the error is raised."""
+    reader_hdr = _hdr(client, client.reader_id)
+    target = _mk_user(db, "denied@example.test")
+
+    # non-U01 denied on user directory + role grant + grant list
+    assert client.get("/api/v1/users",
+                      headers=reader_hdr).status_code == 403
+    assert client.post(f"/api/v1/users/{target.id}/roles",
+                       json={"role_code": "U04"},
+                       headers=reader_hdr).status_code == 403
+    assert client.get("/api/v1/signatory-grants",
+                      headers=reader_hdr).status_code == 403
+
+    # scoped U01 denied escalation -> audited
+    orgadmin = _org_scoped_admin(db, seed)
+    hid = _hdr(client, str(orgadmin.id))
+    other = Organization(id=uuid.uuid4(), name="Out")
+    db.add(other); db.commit()
+    assert client.post(f"/api/v1/users/{target.id}/roles",
+                       json={"role_code": "U04", "scope_type": "org",
+                             "scope_id": str(other.id)},
+                       headers=hid).status_code == 403
+
+    # self-grant + >90d policy denials audited
+    assert client.post("/api/v1/signatory-grants",
+                       json={"user_id": client.admin_id,
+                             "scope_type": "global"},
+                       headers=_hdr(client, client.admin_id)
+                       ).status_code == 403
+    assert client.post("/api/v1/signatory-grants",
+                       json={"user_id": str(target.id),
+                             "scope_type": "global",
+                             "valid_until": (
+                                 datetime.now(timezone.utc)
+                                 + timedelta(days=120)).isoformat()},
+                       headers=_hdr(client, client.admin_id)
+                       ).status_code == 422
+
+    denied = db.scalars(select(AuditEvent).where(
+        AuditEvent.action.like("%.denied"))).all()
+    actions = {e.action for e in denied}
+    assert {
+        "user.list.denied", "user_role.grant.denied",
+        "signatory_grant.list.denied",
+        "signatory_grant.create.denied",
+    } <= actions
+    # actor_role records the real caller, not a hardcoded U01
+    reader_denials = [e for e in denied
+                      if e.actor_user_id == seed["reader"].id]
+    assert reader_denials and all(
+        "U03" in (e.actor_role or "") for e in reader_denials)

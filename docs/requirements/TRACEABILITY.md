@@ -87,7 +87,7 @@ matrix whenever requirements, architecture, or tests change.
 | `backend/app/services/publish.py` | FR-02 versioning, PR-01/20 immutability+concurrency | Implemented + tested |
 | `backend/app/auth/` (principal/identity/permissions) | FR-06, PR-11/24, SIGN grant model | Implemented + tested |
 | `backend/app/api/routes_*.py` | API_CONTRACTS implemented subset | Implemented + tested |
-| `backend/tests/` (64 tests) | T1/T2 + authz negatives + DB integrity + concurrency + admin APIs + OpenAPI snapshot | PASS (local, RUN_DB_TESTS) |
+| `backend/tests/` (75 tests) | T1/T2 + authz negatives + DB integrity + concurrency + admin APIs + OpenAPI snapshot + U04 draft-edit + /me prefs | PASS (local, RUN_DB_TESTS) |
 | `frontend/` scaffold + tokens | NFR-05 themes/fonts foundation | Scaffold; UI tests NOT YET TESTABLE |
 
 ## M02 implementation artifacts (DEVIN-014 — Cycle 3)
@@ -99,7 +99,22 @@ matrix whenever requirements, architecture, or tests change.
 | `backend/app/auth/scope.py` | Q2 scope-ancestor resolution for admin coverage checks | Implemented + tested |
 | `backend/tests/openapi.snapshot.json` + `test_openapi_contract.py` | NFR-03, API_CONTRACTS §Contract testing — deterministic schema snapshot + drift gate | Implemented + PASS |
 | `.github/workflows/backend-tests.yml` | G9 non-required pytest CI (disposable PG, synthetic data) | Implemented — NON-REQUIRED per G9 |
-| `docs/architecture/API_CONTRACTS.md` §Implementation status | `/drafts` decision recommendation (defer first-class drafts to M04) | RECOMMENDATION — pending Brian |
+| `docs/architecture/API_CONTRACTS.md` §Implementation status | `/drafts` decision — retain live draft, defer first-class drafts to M04 | APPROVED 2026-12-31 (CTRL-005) |
+
+## M02 implementation artifacts (DEVIN-015 — Cycle 4)
+
+| Artifact | Covers requirements | Status |
+|----------|--------------------|--------|
+| `backend/alembic/versions/0004_multi_scope_roles.py` | PR-24, Q2/A2 — multi-scope role grants; surrogate PK + UNIQUE NULLS NOT DISTINCT + scope-pair CHECK | Implemented + verified (up/down/up) |
+| `backend/app/models/tables.py` UserRole | Same — model mirrors 0004 | Implemented |
+| `backend/app/api/routes_admin.py` denial auditing | FR-06, PR-24 — `<action>.denied` audit events on authz/policy denials | Implemented + tested |
+| `backend/app/api/routes_raci.py` U04 draft-edit + PATCH | FR-06, AUTHZ_MODEL/PERMISSIONS U04 own-draft scope; NA-02 publish still U01 | Implemented + tested (4 tests) |
+| `backend/app/api/routes_me.py` | API_CONTRACTS /me + /me/preferences; own prefs only | Implemented + tested (4 tests) |
+| `scripts/generate_ts_types.py` + `frontend/src/api/openapi-types.ts` | NFR-03 — OpenAPI-generated TS types | Implemented; tsc PASS |
+| `.github/workflows/backend-tests.yml` (timeout+concurrency) | G9 reliability hardening; still NON-REQUIRED | Implemented |
+| `docs/architecture/diagrams/` (4 Mermaid docs) | ARCHITECTURE visibility; current-vs-proposed labeling | Added C4 — PROPOSED, pending Brian |
+| `docs/personas/PERSONA_REVIEW_REGISTER.md` | PR-14 persona traceability; per-cycle verdict register | Added C4 — reconciled 21 IDs, simulated not UAT |
+| `project/CONTROL_LOG.md` | Governance — approval/change control trail | Added C4 — append-only, approvals require Brian evidence |
 
 ## Persona → permission → test traceability
 

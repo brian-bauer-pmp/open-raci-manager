@@ -51,10 +51,17 @@ def _matrix_out(m: RaciMatrix) -> dict:
 def create_matrix(body: MatrixCreate,
                   principal: Principal = Depends(get_principal),
                   db: Session = Depends(get_db)) -> dict:
-    require_role(principal, "U01")
+    """U01 (global) or U04 with a grant covering the project —
+    U04 creates drafts only (PERMISSIONS: drafts only)."""
     project = db.get(Project, body.project_id)
     if project is None:
         raise PublishError(404, "Project not found")
+    if not (_is_global_u01(principal)
+            or _u04_covers(principal, "project", project.id,
+                           {("org", project.org_id)})):
+        from app.auth.permissions import Forbidden
+        raise Forbidden("Matrix creation requires U01 or "
+                        "project-scoped U04")
     m = RaciMatrix(project_id=project.id, name=body.name,
                    created_by=principal.user_id)
     db.add(m)
@@ -71,6 +78,50 @@ def _matrix_ancestors(db: Session, m: RaciMatrix
         ancestors.add(("project", project.id))
         ancestors.add(("org", project.org_id))
     return ancestors
+
+
+def _is_global_u01(principal: Principal) -> bool:
+    return any(r.code == "U01" and r.scope_type is None
+               for r in principal.roles)
+
+
+def _u04_covers(principal: Principal, scope_type: str,
+                scope_id: uuid.UUID,
+                ancestors: set[tuple[str, uuid.UUID]]) -> bool:
+    """U04 draft-authority check: a U04 grant covering the target
+    scope (ancestor-inclusive, same rule as visibility)."""
+    return any(r.code == "U04"
+               and scope_allows(r, scope_type, scope_id, ancestors)
+               for r in principal.roles)
+
+
+def _require_draft_editor(principal: Principal, db: Session,
+                          m: RaciMatrix) -> None:
+    """Draft-edit authorization (PERMISSIONS/AUTHZ_MODEL): global
+    U01, or U04 holding a scope grant covering the matrix who
+    created it — and only while status='draft'. Publish remains
+    U01-only (NA-02)."""
+    if _is_global_u01(principal):
+        return
+    if (m.status == "draft"
+            and m.created_by == principal.user_id
+            and _u04_covers(principal, "matrix", m.id,
+                            _matrix_ancestors(db, m))):
+        return
+    from app.auth.permissions import Forbidden
+    raise Forbidden("Draft editing requires U01 or own-draft U04 "
+                    "scope grant")
+
+
+def _load_editable_matrix(matrix_id: uuid.UUID,
+                          principal: Principal,
+                          db: Session) -> RaciMatrix:
+    m = db.get(RaciMatrix, matrix_id)
+    # 404 (not 403) on invisible matrices — no cross-tenant leak.
+    if m is None or not _can_view(principal, db, m):
+        raise PublishError(404, "Matrix not found")
+    _require_draft_editor(principal, db, m)
+    return m
 
 
 def _can_view(principal: Principal, db: Session, m: RaciMatrix
@@ -112,14 +163,32 @@ def get_matrix(matrix_id: uuid.UUID,
                      for r in rows]}
 
 
+class MatrixPatch(BaseModel):
+    name: str | None = Field(default=None, min_length=1,
+                             max_length=200)
+
+
+@router.patch("/matrices/{matrix_id}")
+def patch_matrix(matrix_id: uuid.UUID, body: MatrixPatch,
+                 principal: Principal = Depends(get_principal),
+                 db: Session = Depends(get_db)) -> dict:
+    """Draft-only metadata edit (contract PATCH /matrices/{id})."""
+    m = _load_editable_matrix(matrix_id, principal, db)
+    if m.status != "draft":
+        from app.auth.permissions import Forbidden
+        raise Forbidden("Only draft matrices can be edited")
+    if body.name is not None:
+        m.name = body.name.strip()
+        db.commit()
+        db.refresh(m)
+    return _matrix_out(m)
+
+
 @router.post("/matrices/{matrix_id}/rows", status_code=201)
 def add_row(matrix_id: uuid.UUID, body: RowCreate,
             principal: Principal = Depends(get_principal),
             db: Session = Depends(get_db)) -> dict:
-    require_role(principal, "U01")
-    m = db.get(RaciMatrix, matrix_id)
-    if m is None:
-        raise PublishError(404, "Matrix not found")
+    m = _load_editable_matrix(matrix_id, principal, db)
     row = RaciRow(matrix_id=m.id, seq=body.seq, name=body.name,
                   description=body.description)
     db.add(row)
@@ -137,10 +206,12 @@ def put_assignment(row_id: uuid.UUID, body: AssignmentPut,
                    db: Session = Depends(get_db)) -> dict:
     """Upsert (row, person) assignment. The one-Accountable partial
     unique index rejects a second 'A' atomically -> 409."""
-    require_role(principal, "U01")
     row = db.get(RaciRow, row_id)
-    if row is None:
+    m = db.get(RaciMatrix, row.matrix_id) if row else None
+    # uniform 404 — no existence leak for rows in invisible matrices
+    if m is None or not _can_view(principal, db, m):
         raise PublishError(404, "Row not found")
+    _require_draft_editor(principal, db, m)
     if db.get(Person, body.person_id) is None:
         raise PublishError(404, "Person not found")
     existing = db.scalar(

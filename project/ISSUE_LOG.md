@@ -106,3 +106,34 @@ backend pytest CI workflow, /drafts decision recommendation.
 PASS; non-required `backend-tests` pytest job PASS on first run
 (31s, run 52901324636) — G9 evidence accumulating, still not
 required.
+
+## DEVIN-015 update (2026-12-31) — Cycle 4 + governance addenda
+
+- Cycle 4 in progress on `m02/foundation-cycle4` (baseline PR #29
+  merged, 98866b4): multi-scope role grants (migration 0004),
+  admin denial auditing, U04 draft-edit authorization,
+  /me + /me/preferences, OpenAPI→TS types, pytest CI reliability
+  eval, closure-readiness matrix. 75/75 tests. PR pending.
+- **New issues:** #30 M03 tracking, #31 M04 tracking,
+  #32 M05 tracking, #33 M06 tracking — first issues filed for
+  milestones M03–M06 (previously none). All `MVP`+`document`,
+  Backlog on Project #4.
+- **Labels (canonical, per addendum):** created `Defect`,
+  `document`, `MVP`; reused existing `enhancement`. All open
+  issues classified (see change ledger in PR/report).
+- **Project #4 sync:** #1 → Done (was stale Brian Review);
+  #11/#12/#14/#15/#18/#23 → In Progress (active Cycle evidence);
+  #30–#33 added Backlog; PRs #27/#28/#29 added as Done items.
+- No issues closed; no milestones closed; M02 remains open.
+
+- **Control-log addendum (same cycle):** versioned architecture
+  diagrams (`docs/architecture/diagrams/` ×4), persona review
+  register (`docs/personas/PERSONA_REVIEW_REGISTER.md`,
+  reconciled 21 IDs + Cycle-4 column), and `project/CONTROL_LOG.md`
+  added per Brian's DEVIN-015 addendum. CTRL-001 (/drafts)
+  corrected to PENDING — no written approval on record.
+
+- **Final approval (2026-12-31):** Brian approved all DEVIN-015
+  Cycle-4 decisions incl. /drafts ratification (CTRL-005,
+  DECISION_LOG M02-IMPL-6). Mandatory change-log/test-plan rules
+  adopted (CTRL-006). No issues closed; M02 remains open.
