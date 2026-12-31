@@ -163,3 +163,34 @@ and the 21-persona review matrix are defined in
 | AI disabled by default | FR-07 / PR-16 | AI-01…07 |
 | WCAG 2.2 AA + themes/fonts | NFR-01/05 / PR-12/13 | A11Y-*, THM-* |
 | Persona-linked acceptance testing | PR-14 | UAT-04, TEST_CASES.md |
+
+## Governance PRD traceability (DEVIN-016)
+
+`docs/requirements/GOVERNANCE_PRD.md` (+ authoritative .docx v1.0)
+governs change control and test traceability — it does not
+duplicate product FR authority in REQUIREMENTS.md above.
+
+| GOV PRD ID | Requirement (summary) | Implementation artifact | Verification |
+|---|---|---|---|
+| FR-01 | Unique control ID per change, full fields | project/CONTROL_LOG.md (CTRL-001..009) | D2/D3 validators; CTRL entries |
+| FR-02 | Append-only history; superseding corrections | CONTROL_LOG convention + CTRL-005 supersession of CTRL-001 | Manual review; git history |
+| FR-03 | Test-plan entry per applicable test | docs/testing/TEST_PLAN.md + TEST_CASES.md | TEST_PLAN execution records |
+| FR-04 | Per-PR unit/integration/negative coverage or N/A | PR template + TEST_PLAN records | CI `pytest` + `validate` |
+| FR-05 | D1/D2/D3 + full suite + manual steps | scripts/validate_*.py, TEST_EVIDENCE.md | Validator runs + negative fixtures |
+| FR-06 | Doc sync set per change | This PR updates all mandated docs | File diffs in PR |
+| FR-07 | 21 persona IDs + preserved verdicts | PERSONA_REVIEW_REGISTER.md, UI_QUALITY_CHECKLIST | Programmatic ID count (21 unique) |
+| FR-08 | Project #4 + canonical labels | GitHub labels/issues/Project | `gh` verification in TEST_EVIDENCE |
+| FR-09 | Explicit failure/blocker reporting; no auto-merge | Post-execution reports; Brian-only merge | Branch protection + policy |
+| NFR-01..04 | Traceability, invariant preservation, versioned docs, reproducible tests | Git history, migration guards, doc headers, CI | As above |
+| AC-01..06 | Sampled-PR completeness, test results, validators, persona register, reconciliation, merge control | This PR is the first full application | PR review by Brian |
+
+## Persona panel coverage (DEVIN-016 addendum)
+
+Active panel remains the 21 personas in USER_PERSONAS.md /
+SME_PERSONAS.md. `docs/personas/PERSONA_COVERAGE_GAP_ANALYSIS.md`
+evaluates four candidates (X01–X04): recommended outcome is ADD
+X02 (privacy/data lifecycle, provisional) → panel of 22 **only
+if Brian approves**; X01/X04 merge into P04/P05 criteria; X03
+deferred to deployment-platform decision. Traceability rule:
+panel changes require CONTROL_LOG entry + register update +
+Brian approval — never silent.

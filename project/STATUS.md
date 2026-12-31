@@ -134,3 +134,27 @@
   prep APPROVED (CONTROL_LOG CTRL-005; DECISION_LOG M02-IMPL-6).
   Mandatory change-logging + test-plan rules adopted (CTRL-006).
   PR #34 awaits Brian's manual merge. M02 NOT closed.
+
+- DEVIN-016 (documentation/governance, authorized by Brian +
+  PMBOK/Agile addendum): branch `docs/devin-016-prd-governance`.
+  Published Governance PRD v1.0 (docx + GOVERNANCE_PRD.md
+  companion, FR-01..09/NFR-01..04/AC-01..06); created
+  PRODUCT_GOAL.md, DEFINITION_OF_DONE.md, SECURITY.md,
+  CODEOWNERS (all PROPOSED pending Brian); authored
+  AGILE_DOCUMENTATION_INVENTORY.md (12 categories,
+  evidence-based) + PMI_AGILE_ALIGNMENT_MATRIX.md (10 domains,
+  aligned-and-tailored, not certified); fixed ROADMAP drift
+  (M01 Closed, M02 In Progress, ADR-005 resolved); registered
+  R-20 (no LICENSE) + R-21 (doc drift); 21-persona simulated
+  doc review 10 PASS / 11 CONDITIONAL / 0 FAIL; deferred-gap
+  issues filed. Docs-only — no code changes. PR pending;
+  awaiting Brian review. M02 remains open.
+
+- DEVIN-016 ADDENDUM (persona expansion, same branch):
+  PERSONA_COVERAGE_GAP_ANALYSIS.md authored — X01 Agile Coach
+  MERGE→P04, X02 Privacy/Data Lifecycle ADD-provisional
+  (panel→22 pending Brian), X03 Release/SRE DEFER to platform
+  decision, X04 Migration Practitioner MERGE→P05. Real-world
+  a11y UAT participant noted for M04/M07. Panel remains 21;
+  all historical verdicts preserved. Issue filed for Brian's
+  expansion decision.

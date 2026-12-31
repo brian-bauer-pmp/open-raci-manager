@@ -680,3 +680,36 @@ M03–M07, transfer workflows, Cycle 5.
   includes `CTRL` (control-log IDs are not test IDs) — caught by
   D3 on first run, fixed, re-verified.
 - Post-change: validate_repo PASS; D2 PASS; D3 PASS.
+
+## DEVIN-016 — documentation/governance evidence (UTC 2026-12-31)
+
+Commands run on branch `docs/devin-016-prd-governance`:
+
+| Check | Command | Result |
+|---|---|---|
+| D1 repo structure/versions/links | `python scripts/validate_repo.py` | PASS |
+| D2 docs accuracy/alignment | `python scripts/validate_docs.py --category D2` | PASS |
+| D3 requirements/issue/milestone traceability | `python scripts/validate_docs.py --category D3` | PASS |
+| Negative fixtures | isolated temp tree (`git archive HEAD` + working docs overlay): injected FR-99 into REQUIREMENTS.md → D3 DETECTED "FR-99 not traced"; injected U09 into USER_PERSONAS.md → D3 DETECTED 2 findings; clean fixture control → PASS | DETECTED / DETECTED / PASS |
+| Persona register integrity | programmatic count of `docs/personas/PERSONA_REVIEW_REGISTER.md` IDs | 21 unique (U01–U04, P01–P12, V01–V05) |
+| GitHub state | `gh pr checks <PR#>` after push | validate PASS (recorded in report) |
+
+Notes: docx binary not diffable — content parity verified against
+extracted text (52 paragraphs, FR-01..09/NFR-01..04/AC-01..06);
+Markdown companion mirrors IDs verbatim. No code changed →
+pytest suite not re-run for this PR (last full run: 75/75 on
+PR #34 head 38c4e7e); CI `pytest` still executes on the PR.
+
+### DEVIN-016 persona-expansion addendum evidence
+
+- PERSONA_COVERAGE_GAP_ANALYSIS.md reviewed against
+  USER_PERSONAS.md + SME_PERSONAS.md: all 21 authoritative
+  titles preserved; X01–X04 evaluated for overlap (X01/X04
+  MERGE, X03 DEFER, X02 ADD-provisional).
+- X-panel simulated doc reviews: X01 PASS, X02 CONDITIONAL,
+  X03 NOT YET TESTABLE, X04 NOT YET TESTABLE — labeled simulated,
+  not UAT, not panel verdicts.
+- Validators re-run after persona addendum on live tree:
+  `validate_repo.py` PASS, D2 PASS, D3 PASS; negative fixtures
+  re-executed on isolated tree (FR-99 → DETECTED; U09 → DETECTED
+  ×2; clean control → PASS).

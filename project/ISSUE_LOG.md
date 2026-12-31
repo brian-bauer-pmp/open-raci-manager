@@ -137,3 +137,22 @@ required.
   Cycle-4 decisions incl. /drafts ratification (CTRL-005,
   DECISION_LOG M02-IMPL-6). Mandatory change-log/test-plan rules
   adopted (CTRL-006). No issues closed; M02 remains open.
+
+- **DEVIN-016 (2026-12-31):** documentation/governance cycle on
+  `docs/devin-016-prd-governance`. Governance PRD v1.0 published;
+  PRODUCT_GOAL, DEFINITION_OF_DONE, SECURITY.md, CODEOWNERS
+  created (PROPOSED); agile documentation inventory + PMI/Agile
+  alignment matrix authored; ROADMAP drift corrected; R-20/R-21
+  registered. Deferred-gap backlog issues filed for: LICENSE
+  selection (Brian legal decision), threat model, CHANGELOG,
+  backup/recovery runbook, CODE_OF_CONDUCT, public CONTRIBUTING,
+  retrospective record, GOV PRD tracking. See
+  AGILE_DOCUMENTATION_INVENTORY.md §deferred deliverables for
+  authoritative mapping. No issues closed; M02 remains open.
+
+- **DEVIN-016 persona addendum (2026-12-31):** coverage gap
+  analysis added (PERSONA_COVERAGE_GAP_ANALYSIS.md). Recommendation:
+  ADD X02 privacy/data-lifecycle reviewer (provisional), merge
+  X01/X04 scopes into P04/P05, defer X03 to platform decision.
+  Active panel unchanged at 21 pending Brian. New issue filed
+  for the expansion decision; labels document+MVP; Project #4.

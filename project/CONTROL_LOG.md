@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 0.3 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 0.4 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -16,6 +16,10 @@ Version: 0.3 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 | CTRL-005 | Brian final approval of DEVIN-015 Cycle 4 decisions (implementation, diagrams, persona register, control log, labels/governance, matrix-scoped live drafts for MVP, /drafts/{id} deferral to M04, closure-readiness audit prep) | APPROVED | Brian | Brian's written "DEVIN-015 Final Approval and Governance Instructions" (2026-12-31) — supersedes CTRL-001 pending status | DECISION_LOG, API_CONTRACTS, TRACEABILITY, PERSONA_REVIEW_REGISTER | PR #34 | 2026-12-31 | M02 NOT closed; M03–M07 not started |
 | CTRL-006 | Mandatory change-logging + test-plan governance sync (this update) | IMPLEMENTED — awaiting Brian review | Brian (final-approval instructions §2–§5) | Brian's written instructions | CONTROL_LOG, TEST_PLAN, TEST_CASES, TEST_EVIDENCE | PR #34 | 2026-12-31 | Superseding entries used; history preserved |
+| CTRL-007 | Publish Governance PRD v1.0 (docx + Markdown companion) per DEVIN-016 | APPROVED — published under Brian's written DEVIN-016 instructions | Brian (DEVIN-016) | Brian's written DEVIN-016 tasking + PMBOK/Agile addendum (2026-12-31) | docs/requirements/Open_RACI_Manager_Governance_PRD.docx, GOVERNANCE_PRD.md | DEVIN-016 PR | 2026-12-31 | FR-01..09/NFR-01..04/AC-01..06 parity with source docx |
+| CTRL-008 | Create missing governance artifacts: PRODUCT_GOAL, DEFINITION_OF_DONE, SECURITY.md, CODEOWNERS | PROPOSED — awaiting Brian review via PR | Devin (DEVIN-016 inventory gap-fill) | Pending — artifacts marked PROPOSED | docs/requirements/PRODUCT_GOAL.md, docs/governance/DEFINITION_OF_DONE.md, SECURITY.md, CODEOWNERS | DEVIN-016 PR | 2026-12-31 | All carry version/status/owner headers; metrics marked OPEN |
+| CTRL-009 | Agile documentation inventory + PMI/Agile alignment matrix + ROADMAP status sync + 21-persona doc review | PROPOSED — awaiting Brian review via PR | Devin (DEVIN-016 + PMBOK addendum) | Pending | docs/governance/AGILE_DOCUMENTATION_INVENTORY.md, PMI_AGILE_ALIGNMENT_MATRIX.md, roadmap/ROADMAP.md, README.md, project/RISK_REGISTER.md | DEVIN-016 PR | 2026-12-31 | Doc review: 10 PASS / 11 CONDITIONAL / 0 FAIL — conditions map to tracked issues/decisions |
+| CTRL-010 | Persona coverage gap analysis: X01–X04 evaluated; recommend ADD X02 (privacy/data lifecycle) only → proposed panel 22; X01/X04 MERGE, X03 DEFER | PROPOSED — awaiting Brian approval; panel unchanged at 21 | Devin (DEVIN-016 persona expansion addendum) | Pending — Brian alone approves panel expansion | docs/personas/PERSONA_COVERAGE_GAP_ANALYSIS.md | DEVIN-016 PR | 2026-12-31 | Historical 21-persona verdicts preserved; no activation without approval |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.
@@ -90,3 +94,121 @@ Use Git history as authoritative version control. Increment document version in 
 - **Commit SHA:** this commit (PR #34 head).
 - **Final disposition:** IMPLEMENTED — effective immediately as
   working procedure; formal approval on PR #34 merge.
+
+### CTRL-007 — Governance PRD v1.0 publication
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** publish Brian's Governance PRD
+  (change control / test traceability) as repo artifacts per
+  DEVIN-016; Markdown companion preserves FR-01..09,
+  NFR-01..04, AC-01..06 IDs verbatim alongside authoritative
+  .docx.
+- **Requirement IDs:** governance (PR-14 traceability); PRD
+  governs process, not product FRs — cross-referenced, not
+  duplicated, vs REQUIREMENTS.md.
+- **GitHub issue/PR:** DEVIN-016 tracking issue; DEVIN-016 PR.
+- **Files/components:** docs/requirements/Open_RACI_Manager_
+  Governance_PRD.docx, GOVERNANCE_PRD.md, README.md index.
+- **Previous/new behavior:** PRD existed only as external docx →
+  versioned repo artifacts with doc-control headers.
+- **Risk/security impact:** positive — codifies approval-evidence
+  and append-only control requirements; no invariant changed.
+- **Affected personas:** all 21 (doc review in inventory §persona
+  table); V01/V05 primary.
+- **Tests added/modified:** none (documentation); D2/D3 link and
+  ID validation apply.
+- **Test results:** validators run post-change (TEST_EVIDENCE).
+- **Devin recommendation:** ratify PRD v1.0 via PR merge.
+- **Brian approval status/evidence:** APPROVED — Brian authored
+  the PRD and issued DEVIN-016 instructions directing
+  publication (2026-12-31).
+- **Commit SHA:** this commit (DEVIN-016 PR head).
+- **Final disposition:** PUBLISHED — effective on PR merge.
+
+### CTRL-008 — Missing governance artifacts created
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** DEVIN-016 inventory found verified gaps;
+  create PRODUCT_GOAL.md, DEFINITION_OF_DONE.md, SECURITY.md,
+  CODEOWNERS — each PROPOSED pending Brian approval, with honest
+  OPEN markers (metrics, license-adjacent decisions untouched).
+- **Requirement IDs:** governance; supports GOV PRD FR-06/FR-09.
+- **GitHub issue/PR:** DEVIN-016 PR; related deferred-decision
+  issues filed for LICENSE/CoC/runbook.
+- **Files/components:** docs/requirements/PRODUCT_GOAL.md,
+  docs/governance/DEFINITION_OF_DONE.md, SECURITY.md, CODEOWNERS.
+- **Previous/new behavior:** artifacts absent → present as v0.1
+  PROPOSED with full document-control headers.
+- **Risk/security impact:** SECURITY.md improves vuln-reporting
+  posture; CODEOWNERS routes all review to Brian; no code change.
+- **Affected personas:** all 21 (doc review); P11 CONDITIONAL on
+  LICENSE absence (R-20).
+- **Tests added/modified:** none; D1/D2 structural checks apply.
+- **Test results:** validators PASS post-change.
+- **Devin recommendation:** Brian ratify or amend v0.1 texts.
+- **Brian approval status/evidence:** PENDING — no approval on
+  record; marked PROPOSED, not APPROVED.
+- **Commit SHA:** this commit (DEVIN-016 PR head).
+- **Final disposition:** PROPOSED — awaiting Brian review.
+
+### CTRL-009 — Documentation inventory, alignment matrix, drift fixes
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** DEVIN-016 + PMBOK/Agile addendum require
+  evidence-based inventory (12 categories), PMI_AGILE_ALIGNMENT_
+  MATRIX (10 domains), 21-persona doc review, and drift correction.
+- **Requirement IDs:** GOV PRD FR-06/FR-09; NFR-03.
+- **GitHub issue/PR:** DEVIN-016 PR; deferred-gap issues filed.
+- **Files/components:** docs/governance/AGILE_DOCUMENTATION_
+  INVENTORY.md, PMI_AGILE_ALIGNMENT_MATRIX.md, roadmap/ROADMAP.md
+  (M01→Closed, M02→In Progress, ADR-005 resolved), README.md,
+  project/RISK_REGISTER.md (R-20, R-21), PERSONA_REVIEW_REGISTER
+  (doc-review change record), project/STATUS.md, ISSUE_LOG.md,
+  docs/testing/TEST_EVIDENCE.md.
+- **Previous/new behavior:** no authoritative inventory/matrix →
+  created; ROADMAP stale statuses → synced to MILESTONES.md;
+  risks R-20/R-21 registered.
+- **Risk/security impact:** positive — drift risk R-21 now
+  monitored; no invariant changed.
+- **Affected personas:** all 21 — doc review 10 PASS / 11
+  CONDITIONAL / 0 FAIL (see inventory §persona table).
+- **Tests added/modified:** none (documentation); D1/D2/D3 +
+  negative fixtures re-run.
+- **Test results:** validators PASS; see TEST_EVIDENCE.
+- **Devin recommendation:** approve matrix tailoring decisions
+  (6 open items listed in matrix §tailoring decisions).
+- **Brian approval status/evidence:** PENDING — artifacts marked
+  PROPOSED; Brian ratification via PR review.
+- **Commit SHA:** this commit (DEVIN-016 PR head).
+- **Final disposition:** PROPOSED — awaiting Brian review.
+
+### CTRL-010 — Persona coverage gap analysis (X01–X04)
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** DEVIN-016 persona-expansion addendum
+  requires dedupe of four candidate perspectives against the
+  authoritative 21-persona panel before any activation.
+- **Requirement IDs:** GOV PRD FR-07 (21-persona maintenance —
+  extended to "panel integrity" under this analysis).
+- **GitHub issue/PR:** persona-expansion issue (filed this
+  cycle); DEVIN-016 PR.
+- **Files/components:** docs/personas/PERSONA_COVERAGE_GAP_
+  ANALYSIS.md; PERSONA_REVIEW_REGISTER.md (change record only —
+  no new column; panel not activated); README.md index.
+- **Previous/new behavior:** no coverage analysis existed →
+  evidence-based ADD/MERGE/DEFER record created; active panel
+  unchanged at 21 pending Brian.
+- **Risk/security impact:** identifies privacy/data-lifecycle
+  coverage gap (X02) linked to open R-07; no invariant changed.
+- **Affected personas:** panel-level — all 21 preserved; X02
+  provisional definition drafted.
+- **Tests added/modified:** none; D1/D2/D3 re-run; X-panel
+  simulated reviews recorded (not UAT).
+- **Test results:** validators PASS post-change.
+- **Devin recommendation:** approve X02 activation (panel→22);
+  confirm X01/X04 merges into P04/P05 criteria; confirm X03
+  deferral to platform decision.
+- **Brian approval status/evidence:** PENDING — Brian alone
+  approves panel expansion and merges.
+- **Commit SHA:** this commit (DEVIN-016 PR head).
+- **Final disposition:** PROPOSED — awaiting Brian review.

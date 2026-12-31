@@ -3,8 +3,9 @@ Open RACI Manager
 
 ## Documentation index
 
-- Requirements & traceability: `docs/requirements/` (REQUIREMENTS.md,
-  TRACEABILITY.md)
+- Requirements & traceability: `docs/requirements/` — REQUIREMENTS.md,
+  TRACEABILITY.md, GOVERNANCE_PRD.md (+ authoritative
+  Open_RACI_Manager_Governance_PRD.docx), PRODUCT_GOAL.md
 - Architecture: `docs/architecture/` — ARCHITECTURE, DATA_MODEL_M02,
   API_CONTRACTS, AUTHZ_MODEL, OWNERSHIP_STATE_MACHINE, MODULES,
   M02_DECISION_PACKAGE/CROSSWALK, and versioned Mermaid diagrams in
@@ -12,14 +13,18 @@ Open RACI Manager
   DATA_RELATIONSHIPS, OWNERSHIP_GOVERNANCE — all PROPOSED, pending
   Brian approval)
 - Personas: `docs/personas/` — USER_PERSONAS (U01–U04),
-  SME_PERSONAS (P01–P12, V01–V05), PERMISSIONS, and
-  PERSONA_REVIEW_REGISTER (per-cycle simulated-review verdicts)
+  SME_PERSONAS (P01–P12, V01–V05), PERMISSIONS,
+  PERSONA_REVIEW_REGISTER (per-cycle simulated-review verdicts),
+  PERSONA_COVERAGE_GAP_ANALYSIS (proposed X01–X04 panel review —
+  pending Brian approval)
 - Testing & evidence: `docs/testing/` — TEST_PLAN, TEST_CASES,
   TEST_EVIDENCE, UI_QUALITY_CHECKLIST, M02_PLANNING_LEDGER
 - Governance: `docs/governance/DEVIN_INSTRUCTIONS.md`,
   BRANCH_POLICY, CONTRIBUTOR_POLICY, MILESTONE_COMPLETION_POLICY,
-  GLOSSARY; `project/` — STATUS, ISSUE_LOG, RISK_REGISTER,
-  DECISION_LOG, CONTROL_LOG (approval/change control)
+  DEFINITION_OF_DONE, GLOSSARY, AGILE_DOCUMENTATION_INVENTORY,
+  PMI_AGILE_ALIGNMENT_MATRIX; `project/` — STATUS, ISSUE_LOG,
+  RISK_REGISTER, DECISION_LOG, CONTROL_LOG (approval/change control)
+- Security: `SECURITY.md` (vulnerability reporting, secrets policy)
 - Roadmap: `roadmap/` — ROADMAP.md, MILESTONES.md (M01–M07)
 
 Governance: Brian Bauer is sole merge authority and milestone
