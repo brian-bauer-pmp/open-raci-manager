@@ -23,6 +23,32 @@
 | Performance | k6/locust (deferred to M07) | Targets in SECURITY_SCALABILITY.md | perf |
 | UAT | manual per UAT_PLAN.md | Human sign-off | UAT |
 | AI safety | pytest | AI-01…07 | AI-safety |
+| UI visual regression | screenshot diff (Playwright) — P12 | Component/page snapshots | visual (M04+) |
+| UI responsive/cross-browser | Playwright projects — P12 | Desktop/tablet/mobile × browsers | visual (M04+) |
+| UI interaction E2E | Playwright — P12 | RACI grid edit/search/filter/sort, forms, states | E2E (M04+) |
+| Frontend performance | Lighthouse/Web Vitals — P12 | LCP, INP, CLS with documented env + thresholds | perf (M07) |
+
+## Frontend experience quality gates (P12 — DEVIN-012 addendum)
+
+P12 (Principal Frontend Experience and Interaction Architect) owns
+visual excellence, interaction quality, design-system consistency,
+and frontend responsiveness; P08/V04 retain WCAG 2.2 AA ownership —
+P12 reviews accessibility in coordination, never overrides it.
+
+- **M02 (now):** review frontend scaffold + proposed design-system
+  architecture only. UI-only tests are **NOT YET TESTABLE** —
+  deferred honestly, never reported as PASS.
+- **M04:** visual regression baselines, responsive matrix
+  (desktop/tablet/mobile), cross-browser E2E, task-based usability
+  sessions, interaction tests for grid editing/search/filter/sort,
+  loading/empty/error states, keyboard/touch alternatives,
+  high-contrast/zoom/reduced-motion checks.
+- **M07:** Core Web Vitals (LCP, INP, CLS) measured in a documented
+  environment against approved thresholds; usability evidence per
+  UAT_PLAN. Thresholds and environments must be recorded before
+  tests run.
+- Thresholds/environments for all UI checks are **OPEN** — proposed
+  at M04 planning; no numeric targets invented here.
 
 ## Requirement → test mapping (summary)
 

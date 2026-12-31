@@ -310,3 +310,56 @@
 - PR #8 merge run 52860017474: `validate` **PASS** (5s).
 - PR #26 `validate`: **PASS** (run 52875136830).
 - GitHub Actions incident resolved.
+
+
+### DEVIN-012-T1 — backend unit tests (no DB)
+- Date: 2026-12-31 (UTC)
+- Executor: Devin — Environment: Windows, Python 3.12.1,
+  branch `m02/foundation-cycle1`
+- Command: `cd backend && python -m pytest tests -q`
+- Actual: **9 passed** (auth config guard, identity providers,
+  scope_allows, signatory grant expiry/revocation, require_role,
+  require_signatory)
+
+### DEVIN-012-T2 — backend integration tests (Docker Postgres 16)
+- Date: 2026-12-31 (UTC)
+- Setup: `docker compose up -d db`; `alembic upgrade head`;
+  `alembic downgrade base` + `upgrade head` (rollback verified);
+  `RUN_DB_TESTS=1 python -m pytest tests -q`
+- Actual: **20 passed, 0 failed** — covers health/ready, U01
+  enforcement (403 problem+json), unauthenticated 401, single
+  Accountable per row (409 on second 'A'), publish stale-version
+  409, publish v1→v2 coexistence/supersession, atomic rollback on
+  missing Accountable (no version rows, lock_version unchanged),
+  published-version immutability (trigger + privilege), audit
+  append-only (UPDATE denied), cross-tenant 404/no-list-leak,
+  forged role-header claims ignored, expired signatory grant.
+- Note: test cleanup runs as `raci_owner` with
+  `session_replication_role=replica` because immutability
+  triggers correctly block `raci_app` deletes — the safeguard
+  works as designed.
+
+### DEVIN-012-T3 — frontend scaffold build
+- Date: 2026-12-31 (UTC)
+- Command: `docker run --rm -v <frontend>:/app -w /app
+  node:20-alpine sh -c "npm install && npx tsc --noEmit &&
+  npm run build"`
+- Actual: **PASS** — tsc clean, vite build OK
+  (dist ~144 kB JS / 46 kB gzip). No Node toolchain on host;
+  containerized verification used. `package-lock.json` committed.
+
+### DEVIN-012-D1/D2/D3 — documentation validation
+- Date: 2026-12-31 (UTC ~01:44)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+- Note: validators updated to exclude `node_modules` from markdown
+  scans (frontend dependency READMEs are not project docs).
+
+### DEVIN-012-NEG — isolated-fixture negative tests
+- Method: temp fixture trees (10 required doc files) via
+  `DEVIN_REPO_ROOT`; real files untouched.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99
+  untraced) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.

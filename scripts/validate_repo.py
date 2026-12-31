@@ -128,7 +128,7 @@ def check_paths(failures):
 
 def check_links(failures):
     for md in ROOT.rglob("*.md"):
-        if ".git" in md.parts:
+        if ".git" in md.parts or "node_modules" in md.parts:
             continue
         text = md.read_text(encoding="utf-8", errors="replace")
         for target in LINK_RE.findall(text):

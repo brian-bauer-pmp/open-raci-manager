@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-31 (baseline sync)
-**Current milestone:** M02 — Architecture and Data Model (PLANNING)
-**Current phase:** Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved (perf = provisional targets); PRs #8/#24/#25 all merged by Brian; M01+M02 planning baseline verified on `main` (merge 9c355b5, validate PASS); M01 milestone closed; awaiting Brian's M02 planning acceptance + implementation authorization
+**Last updated:** 2026-12-31 (DEVIN-012 Cycle 1)
+**Current milestone:** M02 — Architecture and Data Model (IMPLEMENTATION CYCLE 1)
+**Current phase:** DEVIN-012 authorized — foundation implementation on `m02/foundation-cycle1` (FastAPI+React/TS skeleton, Alembic migrations, atomic publish, roles/scoped signatory grants, foundation APIs, 20 tests passing, frontend scaffold verified via containerized Node). P12 persona addendum applied — review roster now 21. Awaiting PR review/merge by Brian; later cycles NOT authorized.
 
 ## Summary
 
@@ -61,6 +61,19 @@
   M01-only content via revert 27daf1f. Remaining approvals:
   retention durations, perf numbers, quorum default, platform,
   IdP/KMS — see decision package §12.
+- DEVIN-012 (M02 implementation Cycle 1, authorized by Brian):
+  backend skeleton (FastAPI, config APP_ENV guard, least-privilege
+  roles), Alembic 0001_foundation migration (verified upgrade +
+  downgrade/upgrade), models for orgs/projects/users/roles/
+  signatory grants/matrices/rows/assignments/immutable versions/
+  audit events, publish service (atomic, optimistic concurrency,
+  one-Accountable enforced at draft + published-version indexes),
+  minimal RACI API with scope-filtered visibility, dev-only
+  identity refused outside development, React+TS+Vite frontend
+  scaffold (build verified via node:20-alpine), 20 pytest tests
+  all passing against Docker Postgres. P12 addendum applied:
+  SME roster now 21 (P01–P12, V01–V05); UI quality gates defined
+  for M02/M04/M07; R-16 opened.
 - Automated repository validation checks pass locally (D1/D2/D3 +
   negative test).
 

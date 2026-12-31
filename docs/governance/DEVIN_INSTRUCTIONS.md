@@ -58,6 +58,12 @@ U04: Contributor
 Each persona must have defined permissions,
 authorized and prohibited actions, and linked tests.
 
+The simulated SME review roster is 21 personas
+(U01–U04 app users; P01–P12 product/technical SMEs;
+V01–V05 independent validators — see SME_PERSONAS.md).
+Every post-execution report must include a verdict, evidence,
+concerns, severity, and proposed remediation for each.
+
 ## QUALITY REQUIREMENTS
 
 Every application PR requires:

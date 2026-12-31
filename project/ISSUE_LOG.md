@@ -66,3 +66,12 @@ open. Implementation issues stay open.
 planning package now on `main`. M01 milestone closed. PRs #24/#25
 merged into the baseline branch beforehand. R-14 resolved.
 Awaiting Brian's M02 planning acceptance.
+
+
+**DEVIN-012 update (2026-12-31):** Brian authorized M02
+implementation Cycle 1 — foundation skeleton delivered on
+`m02/foundation-cycle1` (backend + migrations + publish service +
+foundation APIs + 20 passing tests + frontend scaffold). P12
+persona addendum applied (roster now 21). PR pending; not merged.
+M02 issues #3–#6, #10–#23 remain open; later cycles require
+separate authorization.

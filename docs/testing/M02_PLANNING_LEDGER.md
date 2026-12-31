@@ -83,7 +83,8 @@ Letters map by meaning (ledger had no lettered options).
   integrity review" (5 checks, proposed tests, unresolved choices).
 - Negative authz test proposals NA-01…NA-14: AUTHZ_MODEL.md.
 - 20-persona simulated assessment: reported in DEVIN-009
-  post-execution report (simulated review, not UAT).
+  post-execution report (simulated review, not UAT). Roster is now
+  **21 personas** — P12 added by the DEVIN-012 addendum.
 - M01 baseline reconciliation: PR #8 still OPEN/unmerged at
   DEVIN-009 start; M02 work moved to branch
   `m02/architecture-planning`; M02 commits reverted from PR #8
@@ -96,3 +97,48 @@ Letters map by meaning (ledger had no lettered options).
   (DEVIN-008, DEVIN-009).
 - All documents remain PROPOSED/DRAFT — directional approvals
   recorded; nothing marked approved unilaterally.
+
+## DEVIN-012 — Implementation Cycle 1 (authorized by Brian)
+
+Scope authorized: modular-monolith skeleton (FastAPI backend +
+React/TS frontend), Docker dev setup, foundational Alembic
+migrations with safe run/rollback, one-Accountable-per-row-and-
+version enforcement, atomic publish + immutable history, 4 roles +
+scoped signatory grants, dev-only identity refused in deployed
+mode, minimal foundation APIs, tests (D1/D2/D3 + negatives +
+unit/integration/authz + smoke). NOT authorized: M03–M07 features,
+spreadsheet processing, GUI workflows, deployment, merges.
+
+### Delivered on `m02/foundation-cycle1`
+
+- `docker-compose.yml` + `docker/initdb/01-roles.sql` — Postgres 16,
+  least-privilege `raci_owner` (migrations) / `raci_app` (runtime).
+- `backend/` — FastAPI app: config (APP_ENV guard), models
+  (orgs/projects/users/roles/scoped grants/signatory grants/
+  matrices/rows/persons/assignments/raci_versions(+rows,
+  assignments)/audit_events), auth (dev identity provider +
+  fail-closed provider, scope model, permissions), publish service
+  (atomic, optimistic `lock_version`, snapshot+hash), health/ready
+  + minimal RACI API with scope-filtered visibility.
+- `backend/alembic/versions/0001_foundation.py` — full schema +
+  partial unique indexes (`one_accountable`, `one_accountable_v`),
+  immutability triggers, least-privilege revokes.
+- `frontend/` — React+TS+Vite scaffold, design tokens
+  (`src/styles/tokens.css`), typed API client, matrix list shell.
+  Build verified via `node:20-alpine` container (tsc + vite build
+  PASS); no Node toolchain on host.
+- `backend/tests/` — 20 tests: unit (auth/scope/grants/config) +
+  integration (API flows, single-A enforcement, publish
+  coexistence/supersession, atomic rollback, version immutability,
+  audit append-only, cross-tenant denial, forged-claim rejection,
+  expired grant, unauthenticated 401). **20/20 PASS** against
+  migrated Postgres (`RUN_DB_TESTS=1`).
+
+### P12 addendum applied
+
+- P12 (Principal Frontend Experience and Interaction Architect)
+  added to `SME_PERSONAS.md` — roster now 21 personas; UI quality
+  gates (visual regression, responsive/cross-browser, interaction
+  E2E, Core Web Vitals) defined in TESTING_ARCHITECTURE.md for
+  M02/M04/M07. M02 scope = scaffold + design-system review only;
+  UI tests marked NOT YET TESTABLE.
