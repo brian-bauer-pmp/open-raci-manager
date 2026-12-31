@@ -261,3 +261,41 @@ required.
   specifics pending). Corrected tallies: CLOSE 4 (#22,#35,#43,
   #45) / SPLIT 1 (#47) / KEEP OPEN 12 / DEFER 16 = 33.
   No issue states changed; #35/#43/#45/#22 stay Brian Review.
+
+- **DEVIN-024 (2026-12-31):** M03 planning & review cycle on
+  `docs/devin-024-m03-planning` (baseline main @ da48b2b; PR #56
+  merged verified; M02 closed). Delivered M03_REQUIREMENTS.md
+  (29 PROPOSED REQs), M03_ARCHITECTURE.md, M03_TEST_MATRIX.md
+  (~120 planned cases), DEVIN-024_GOVERNANCE_REVIEW.md (8P/14C/0F).
+  Comments posted to #4, #16, #17 linking artifacts — no
+  duplicates created, no issues closed, no implementation.
+  Awaiting Brian: B-01..B-06 decisions + M03 implementation
+  authorization.
+
+- **DEVIN-024 WP0 addendum (2026-12-31):** Brian-approved
+  mandatory pre-M03 reconciliation executed. Full M02-related
+  inventory built (40 issues API-verified; milestone #2 = 18/18
+  closed). Deliverable: docs/governance/
+  M02_POST_CLOSURE_RECONCILIATION.md — dispositions VC 19 /
+  CF 14 / DP 5 (open=19 reconciles exactly); append-only
+  carryforward register; Project #4 hygiene: PR #57 → Brian
+  Review (only mutation); 3 cosmetic flags (closed #35/#43/#45
+  status, #4 Ready vs Backlog, #40 no milestone) left unchanged
+  per open-items-only rule. No closures, no milestone changes.
+
+- **DEVIN-024 final corrections (2026-12-31):** Brian recorded
+  M03 directions B-01..B-06 (D-17..D-22): XLSX+ODS scope,
+  conditional odfpy preference, temp-staging direction,
+  records-only matching, retention BLOCKED for production,
+  limits PROPOSED only. ezodf license corrected to MIT
+  (ADR-006); odfpy dual-license nuance preserved. No closures,
+  no new issues, no implementation.
+
+- **DEVIN-024 persona/roadmap addendum (2026-12-31):** full
+  M01–M07 completed-vs-remaining matrix + 22-persona review +
+  recommendation register + M03–M07 rebaseline delivered on PR
+  #57. 4 planning-scope recommendations applied (milestone
+  checklist, person/role resolution rules, PERF expansion,
+  loss-manifest rubric); 3 proposed for Brian (priority order,
+  M03a/M03b split, #37 timing); 5 carried; 2 rejected; 1 blocked
+  (cosmetic Project flags). No closures, no new issues.

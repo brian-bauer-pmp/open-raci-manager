@@ -267,3 +267,62 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
 - **N/A:** unit/integration/security/concurrency/a11y/perf —
   no code change; CI pytest executes on this PR.
 - **Control IDs:** CTRL-038..041.
+
+## DEVIN-024 execution record (M03 planning & review)
+
+- **Scope:** WP1 M03 requirements spec (29 REQs), WP2 architecture
+  proposal + Mermaid diagrams, WP3 requirements-to-tests matrix +
+  test-data plan, WP4 22-persona planning review, WP5 issue sync +
+  governance sync, WP6 acceptance packet + PR.
+- **Categories:** D1 (baseline merge/closed-milestone proof,
+  unique-ID audit, doc/header integrity, validator runs), D2
+  (PROPOSED-vs-APPROVED labeling, deferred-vs-complete scan,
+  security/privacy requirement coverage), D3 (REQ→test→fixture→
+  persona→decision traceability), negatives (duplicate REQ ID,
+  fabricated approval, silent-loss path, auto-accept match —
+  all must be absent/detected).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only
+  cycle; ~120 M03 test cases are PLANNED (see M03_TEST_MATRIX),
+  none executed; CI pytest still runs on this PR.
+- **Control IDs:** CTRL-042..044.
+
+## DEVIN-024 WP0 addendum record (M02 reconciliation)
+
+- **Scope:** full M02-related inventory + dispositions +
+  Project #4 hygiene + issue-level persona consensus.
+- **Categories:** D1 (API-backed counts, merge/close proofs,
+  protection re-verify), D2 (disposition uniqueness, milestone
+  parity, approved-vs-proposed labels), D3 (issue→evidence→
+  carryforward→register traceability), negatives (orphaned-M02-
+  requirement scan, unsupported-closure scan, deferred-as-
+  complete scan, erased-approval scan — all clean).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-045.
+
+## DEVIN-024 final-corrections record
+
+- **Scope:** license-evidence correction + B-01..B-06 decision
+  recording + persona decision-review + WP0 integrity check.
+- **Categories:** D1 (decision→ledger→requirements→packet
+  traceability, unique IDs), D2 (consistent statuses across docs;
+  correct license citations; inventory counts unchanged), D3
+  (REQ→test mapping intact; persona history append-only),
+  negatives (no GPL-only ezodf claim; no conditional dep marked
+  final; no invented retention; no 10MB/50k marked approved; no
+  M05 functionality marked M03-complete; no persona overwrite).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-046.
+
+## DEVIN-024 persona/roadmap addendum record
+
+- **Scope:** WP1 completion matrix, WP2 22-persona review, WP3
+  disposition register, WP4 rebaseline, WP5 test/UAT improvements,
+  WP6 sync.
+- **Categories:** D1 (baseline counts, traceability, unique IDs),
+  D2 (status consistency, decision labels, inventory parity),
+  D3 (rec→disposition→file traceability; persona history
+  append-only), negatives (no simulated-UAT-as-real, no planned-
+  as-executed, no dropped recommendation — register accounts for
+  all 15).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-047.

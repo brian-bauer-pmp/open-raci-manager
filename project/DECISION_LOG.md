@@ -452,3 +452,49 @@ recommendations:
   D-15. No closures executed.
 - **Evidence:** PR #49 merge b25eae4; Project #4 mutations;
   gh api protection re-check; CONTROL_LOG CTRL-023..025.
+
+## GOV-M03-1 — DEVIN-024 M03 planning & review authorization (2026-12-31)
+- **Decision:** Brian's DEVIN-024 instructions authorize M03
+  *planning and review only* — requirements specification,
+  architecture proposal, requirements-to-tests matrix, 22-persona
+  independent review, GitHub issue sync, and acceptance packet.
+  Explicit exclusions: no implementation, no migrations, no code,
+  no issue/milestone closures, no merges. All deliverables carry
+  PROPOSED status; 6 discrete Brian decisions (B-01..B-06) logged
+  in M03_REQUIREMENTS.md and DECISION_LEDGER D-17..D-21.
+- **Evidence:** PR #56 merge da48b2b; M02 milestone closed;
+  docs/requirements/M03_REQUIREMENTS.md, docs/architecture/
+  M03_ARCHITECTURE.md, docs/testing/M03_TEST_MATRIX.md,
+  docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md; CONTROL_LOG
+  CTRL-042..044.
+
+## GOV-M03-2 — Brian's M03 design directions recorded (2026-12-31)
+- **Decision:** Brian's "DEVIN-024 Final Corrections and M03
+  Decision Recording" authorizes recording six M03 directions:
+  B-01/D-17 APPROVED DIRECTION (XLSX+ODS); B-02/D-18 CONDITIONAL
+  DIRECTION (prefer odfpy — pending compatibility/security/
+  license review, NOT install approval); B-03/D-19 APPROVED
+  DIRECTION (controlled temporary staging, min-access+cleanup);
+  B-04/D-20 APPROVED DIRECTION (records-only M03; workflow M05;
+  never auto-accept); B-05/D-22 OPEN/BLOCKED FOR PRODUCTION
+  (retention → #51, fail closed; synthetic tests may proceed);
+  B-06/D-21 PROPOSED ONLY (10MB/50k candidates, not approved).
+  Also corrects ezodf license record (MIT per ADR-006; rejected
+  on maintenance) and odfpy dual-license nuance.
+- **Evidence:** Brian's written final-corrections instruction;
+  ADR-005/ADR-006; T0ha/ezodf, eea/odfpy, openpyxl upstream
+  license sources; PR #57.
+
+## GOV-M03-3 — DEVIN-024 full persona & roadmap review (2026-12-31)
+- **Decision:** Brian's addendum authorized a full 22-persona
+  review of completed-vs-remaining work across M01–M07 plus
+  roadmap rebaseline, within planning scope only. Devin
+  delivered: completion matrix, per-persona workstream review,
+  15-recommendation disposition register (4 applied, 3 proposed
+  for Brian, 5 carried, 2 rejected, 1 blocked), M03–M07
+  rebaseline, expanded test matrix + UAT scripts. P02 dissent
+  preserved; no verdict retroactively changed.
+- **Evidence:** COMPLETED_VS_REMAINING.md,
+  DEVIN-024_FULL_PERSONA_REVIEW.md,
+  RECOMMENDATION_DISPOSITION_REGISTER.md, M03_M07_REBASELINE.md;
+  PR #57.

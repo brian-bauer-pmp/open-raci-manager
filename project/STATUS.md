@@ -244,3 +244,37 @@
   33 open issues (was misstated as 30); #23 added, #42
   classified KEEP OPEN, #22 → scope-limited CLOSE, #47 SPLIT.
   Tallies reconcile 4/1/12/16=33. Applied to PR #50; no closures.
+
+- DEVIN-024 (M03 requirements/architecture/persona review):
+  branch `docs/devin-024-m03-planning` from main @ da48b2b
+  (PR #56 merged; M02 closed — verified). WP1: M03_REQUIREMENTS.md
+  — 29 PROPOSED requirements, 8 areas, unique IDs, ACs/negatives/
+  deps/risks/test-map/persona-owner per row. WP2:
+  M03_ARCHITECTURE.md — module boundaries, canonical row model,
+  import state machine, error taxonomy, security controls,
+  Mermaid diagrams; ezodf license risk flagged (recommend odfpy).
+  WP3: M03_TEST_MATRIX.md — ~120 PLANNED cases D1/D2/D3, fixture
+  corpus plan; 0 M03 tests executed. WP4: 22-persona review —
+  8 PASS / 14 CONDITIONAL / 0 FAIL. WP5: #4/#16/#17 comments +
+  governance sync. Planning only — no implementation, no closures.
+  PR pending.
+
+- DEVIN-024 WP0 ADDENDUM: M02 post-closure reconciliation
+  complete — docs/governance/M02_POST_CLOSURE_RECONCILIATION.md.
+  40-issue inventory verified; all 18 M02 issues VC; 14 CF + 5 DP
+  open items reconciled; carryforward register created; 3 cosmetic
+  Project #4 flags reported to Brian (no mutations on closed
+  items). M02 remains CLOSED. PR #57 → Brian Review.
+
+- DEVIN-024 FINAL CORRECTIONS: license evidence corrected
+  (ezodf MIT/unmaintained per ADR-006; odfpy dual GPL-2.0+/
+  Apache-2.0, Apache-2.0 elected; openpyxl MIT); Brian's six M03
+  directions recorded — B-01/B-03/B-04 APPROVED DIRECTION,
+  B-02 CONDITIONAL (prefer odfpy), B-05 OPEN/BLOCKED FOR
+  PRODUCTION (#51), B-06 PROPOSED ONLY. WP0 reconciliation
+  intact (VC19/CF14/DP5). PR #57 updated; awaiting Brian merge.
+
+- DEVIN-024 ADDENDUM (persona/roadmap): completed-vs-remaining
+  matrix + full 22-persona M01–M07 review + disposition register
+  + M03–M07 rebaseline on PR #57 (head pending). M02 baseline
+  preserved (VC19/CF14/DP5). Awaiting Brian merge + decisions.

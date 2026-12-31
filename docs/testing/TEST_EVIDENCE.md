@@ -905,3 +905,58 @@ Baseline: PR #55 MERGED verified (`gh pr view 55` → mergeCommit
 | Validators | validate_repo.py; D2; D3; parity | PASS ×4 |
 | Negative fixtures | closure-gate audit: every closed issue had AC evidence + comment before close; deferred issues untouched | PASS — 0 exceptions |
 | GitHub CI PR #<DEVIN-023> | `gh pr checks` | validate + pytest (in report) |
+
+## DEVIN-024 — M03 planning evidence (UTC 2026-12-31)
+
+Baseline: PR #56 MERGED verified (`gh pr view 56` → mergeCommit
+da48b2b; M02 milestone state=closed verified in DEVIN-023).
+
+| Check | Command | Result |
+|---|---|---|
+| Merge/milestone proof | `gh pr view 56`; `gh api .../milestones/2` | MERGED / M02 closed |
+| Requirements ID uniqueness | script scan of M03_REQUIREMENTS.md | M03-REQ-01..29 unique, sequential |
+| PROPOSED labeling | header + decision-column audit | 29/29 PROPOSED; 0 fabricated approvals |
+| Test-mapping coverage | REQ→test column audit vs M03_TEST_MATRIX | all 29 REQs mapped; PRIV gated #51; PERF gated D-06 |
+| Validators | validate_repo.py; D2; D3; parity | PASS ×4 (see run log below) |
+| Negative fixtures | duplicate-ID scan; auto-accept-path scan; deferred-marked-complete scan | none found |
+| GitHub CI PR #<DEVIN-024> | `gh pr checks` | validate + pytest (in report) |
+
+Environment: Windows, gh CLI authed as brian-bauer-pmp.
+No code/schema changes; no M03 tests executed (planning only).
+
+## DEVIN-024 WP0 — M02 reconciliation evidence (UTC 2026-12-31)
+
+| Check | Command | Result |
+|---|---|---|
+| Issue inventory | `gh issue list --state all` | 40 issues (21 closed / 19 open) |
+| Milestone #2 | `gh api .../milestones/2` | state=closed, 18/18 (verified DEVIN-023; rechecked) |
+| Protection | `gh api .../protection --jq '.required_status_checks.contexts'` | ["validate","pytest"] |
+| #53 closure | `gh issue view 53` | CLOSED 2026-12-31T18:33:59Z |
+| Project #4 | `gh project item-list 4` | 53 items; PR #57 → Brian Review (this cycle's only mutation) |
+| Count reconciliation | manual + script tally | 40 = 21 closed {18 M02 + #1 + #7 + #53} + 19 open; dispositions VC19/CF14/DP5 sum correctly |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| Negative fixtures | orphan/unsupported-close/deferred-as-complete/erased-approval scans | none found |
+
+## DEVIN-024 final corrections — evidence (UTC 2026-12-31)
+
+| Check | Method | Result |
+|---|---|---|
+| ezodf license | ADR-006 + github.com/T0ha/ezodf LICENSE.txt | MIT (GPL text in `__init__.py` = unverified caveat, issue #34); unmaintained ~2015 |
+| odfpy license | eea/odfpy README "REDISTRIBUTION LICENSE" | Dual GPL-2.0+ OR Apache-2.0; Apache-2.0 elected (ADR-006) |
+| openpyxl license | krellixlabs/openpyxl LICENCE.rst | MIT |
+| Status consistency | grep audit across ledger/requirements/packet/architecture | B-01..B-06 statuses identical in all four docs |
+| WP0 integrity | reconciliation doc unchanged; counts rechecked | VC19/CF14/DP5 intact; 19 open items retained |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| Negative scans | "GPL-family" ezodf claim; "approved" on B-06; invented durations | all absent post-fix |
+| GitHub CI PR #57 | `gh pr checks 57` | validate + pytest (in report) |
+
+## DEVIN-024 persona/roadmap addendum — evidence (UTC 2026-12-31)
+
+| Check | Method | Result |
+|---|---|---|
+| Baseline counts | gh issue list + milestone API + project item-list | 40 issues (21 closed/19 open); M02 18/18 closed; 53 project items |
+| Persona register | SME/USER_PERSONAS titles | 22 active, no missing/dup; V04/V05 titles verified |
+| Recommendation coverage | register vs review findings | 15 unique recs, all dispositioned |
+| APPLY NOW edits | file diffs | policy checklist, arch §2a+§7.2, PERF-01..04, UAT-M03-01..06, ROADMAP input |
+| Validators | validate_repo; D2; D3; parity | PASS ×4 |
+| CI PR #57 | gh pr checks | validate + pytest (in report) |

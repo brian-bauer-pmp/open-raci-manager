@@ -133,3 +133,13 @@ An item may be marked NOT APPLICABLE only with a documented
 justification in this file or the milestone ledger **and** Brian's
 explicit acceptance of that justification. Devin may not mark
 items N/A unilaterally.
+
+## "Ready for next milestone" checklist (added DEVIN-024, R-01)
+
+Before requesting authorization for milestone N+1, the packet for
+milestone N should evidence: (a) all exit criteria met or
+explicitly deferred with Brian approval; (b) open issues retargeted
+to correct future milestones; (c) decision ledger entries for the
+next milestone enumerated with owners; (d) carryforward register
+updated; (e) no PROPOSED artifact silently treated as approved.
+This checklist is a readiness aid, not a new approval gate.

@@ -64,3 +64,5 @@ Rules: never silently overwrite prior verdicts; append
 cycle-specific decisions; link test evidence; do not invent SME
 titles absent from USER_PERSONAS.md / SME_PERSONAS.md; simulated
 reviews are never represented as UAT.
+| DEVIN-024 / 2026-12-31 | All 22 (M03-planning review) | Closure-review verdicts | M03-planning verdicts — 8 PASS / 14 CONDITIONAL / 0 FAIL | DEVIN-024_GOVERNANCE_REVIEW.md; M03_REQUIREMENTS/ARCHITECTURE/TEST_MATRIX | CONDITIONALs cluster on B-01..B-06 + #51/#36/#37; P02 scope-split dissent recorded | Await Brian decisions before implementation | PENDING — awaiting Brian review of DEVIN-024 PR | docs/devin-024-m03-planning / DEVIN-024 PR |
+| DEVIN-024 addendum / 2026-12-31 | All 22 (full-roadmap review) | M03-planning verdicts | Roadmap-review verdicts — workstream-level; P02 dissent preserved verbatim | DEVIN-024_FULL_PERSONA_REVIEW.md; COMPLETED_VS_REMAINING.md; RECOMMENDATION_DISPOSITION_REGISTER.md | 15 recs dispositioned (4 applied/3 proposed/5 carried/2 rejected/1 blocked) | Await Brian on R-02/R-05/R-07 + merge | PENDING — awaiting Brian review of DEVIN-024 PR | docs/devin-024-m03-planning / DEVIN-024 PR |
