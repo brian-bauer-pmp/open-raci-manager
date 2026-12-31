@@ -1,0 +1,173 @@
+# DECISION LOG — Open RACI Manager
+
+Architectural and governance decisions. Superseded decisions are
+retained, not deleted.
+
+## Brian's approved decisions — recorded DEVIN-007 (2026-12-30)
+
+Per DEVIN-007 authorization, Brian accepted the DEVIN-006
+recommendations:
+
+1. **Requirements baseline:** PR-01…PR-25 approved as the M01
+   requirements baseline, **subject to final verification and the
+   actual merge of PR #8**. Baseline is not "merged" until PR #8
+   lands on `main`. Tracked via issue #1.
+2. **ADR-005:** approved M02 architecture direction confirmed —
+   React+TypeScript, Python+FastAPI, PostgreSQL, Docker,
+   pytest+Playwright, GitHub Actions, openpyxl, odfpy (preferred
+   ODS candidate). Issue #2 acceptance criteria satisfied.
+3. **ADR-006:** odfpy confirmed as preferred ODS candidate;
+   Apache License 2.0 selected; final compatibility acceptance
+   requires M03 testing; XLSX/ODS import/export remain mandatory.
+4. **M01 test applicability:** N/A accepted for acceptance
+   criteria 4–6 **limited to application-level testing** not
+   applicable to repository governance. Functional, authorization,
+   security, accessibility, and UAT obligations are preserved for
+   implementation milestones.
+
+## ADR-001: Branch protection for `main`
+
+- **Date:** 2026-12-30
+- **Status:** Implemented and verified via GitHub API (2026-12-30)
+- **Context:** Governance requires PR-only changes, no force pushes,
+  no deletion of `main`, merge authority reserved for Brian.
+- **Decision:** Configure GitHub branch protection / ruleset on
+  `main` requiring pull requests and status checks, blocking force
+  pushes and deletions. Devin never merges.
+- **Enforced settings:** require PR + 1 approval (stale reviews
+  dismissed), required status check `validate`, enforce admins,
+  no force pushes, no deletions, conversation resolution required.
+- **Limitation:** GitHub cannot distinguish Devin's token from
+  Brian's; "Devin never merges" is enforced by policy and by the
+  requirement that every merge has Brian's approval. If Brian's
+  account approves, either identity could technically click merge.
+- **Verification caveat:** the required check context `validate`
+  must match the CI job name; verify after the first workflow run.
+
+## ADR-002: Modular monolith architecture
+
+- **Date:** 2026-12-30
+- **Status:** Draft — pending Brian's approval
+- **Context:** Governance requires modular monolith initially,
+  documented boundaries, future scalability, AI readiness.
+- **Decision:** Single deployable with bounded modules
+  (`api`, `authz`, `raci-core`, `import`, `matching`, `ownership`,
+  `audit`, `ai-gateway`) per `docs/architecture/ARCHITECTURE.md`.
+- **Consequences:** Module interfaces must be documented; hot
+  modules may be extracted later; AI integrates only via
+  `ai-gateway`.
+
+## ADR-003: Immutable published versions and audit records
+
+- **Date:** 2026-12-30
+- **Status:** Draft — pending Brian's approval
+- **Context:** Governance rules 15–17 require immutable historical
+  RACI records and sign-off for ownership transfers.
+- **Decision:** `RaciVersion` and `AuditRecord` are append-only;
+  corrections are new records; transfers require recorded sign-off.
+- **Consequences:** No update/delete paths for these entities;
+  data-retention policy needed (see RISK R-07).
+
+## ADR-006: ODS library selection (APPROVED DIRECTION)
+
+- **Date:** 2026-12-30 (licensing corrected DEVIN-006)
+- **Status:** Approved direction — odfpy preferred candidate under
+  **Apache License 2.0** election; final acceptance conditional on
+  M03 compatibility/round-trip testing. ezodf rejected
+  (unmaintained since 2015; MIT per LICENSE.txt).
+- **Correction:** odfpy is dual-licensed GPL-2.0+ OR Apache-2.0
+  (upstream README verified), NOT GPL-only. ezodf is MIT, not
+  ambiguous (residual: GPL text reported in `__init__.py`, issue
+  #34, unverified — moot unless ezodf reconsidered).
+- **Full analysis:** `docs/decisions/ADR-006-ods-library.md`
+
+## ADR-005: Technology stack (APPROVED DIRECTION)
+
+- **Date:** 2026-12-30
+- **Status:** Approved architecture direction for M02 planning per
+  DEVIN-006 authorization; implementation details pending validation
+- **Decision:** React+TypeScript frontend; Python+FastAPI backend;
+  PostgreSQL; Docker dev environment; pytest+Playwright testing;
+  GitHub Actions CI; openpyxl (XLSX) + odfpy/Apache-2.0 (ODS).
+- **Full analysis:** `docs/decisions/ADR-005-technology-stack.md`
+
+## ADR-004: AI disabled by default with human authorization
+
+- **Date:** 2026-12-30
+- **Status:** Draft — pending Brian's approval
+- **Context:** Governance architecture requirements on AI.
+- **Decision:** AI behind feature flags (default off); recommendations
+  require human authorization; AI cannot approve ownership changes
+  or publish versions; server-side enforcement.
+- **Consequences:** `ai-gateway` module; AI-safety test plan applies
+  to any enablement PR.
+
+## M02-PLAN: Architecture decision package submitted (PROPOSED)
+
+- **Date:** 2026-12-30
+- **Status:** Pending Brian's review — NOT approved
+- **Context:** DEVIN-008 M02 planning produced 10 PROPOSED docs +
+  M02_DECISION_PACKAGE.md with open questions Q1–Q10.
+- **Decision needed:** approve/amend each proposal; answer Q1–Q10
+  (authn, scoping, signatory delegation, quorum, retention,
+  perf targets, platform, encryption, CSV exclusion, CI checks);
+  then authorize M02 implementation separately.
+
+## M02-Q: Q1–Q10 directional decisions approved (DEVIN-009)
+
+- **Date:** 2026-12-30
+- **Status:** Directional approvals recorded; numeric/policy
+  sub-decisions remain OPEN
+- **Context:** Brian reviewed the DEVIN-008 decision package via
+  Copilot and approved meanings for all ten questions.
+- **Decision:** OIDC-primary authn w/ dev-only local accounts;
+  org/project/RACI scoping; explicit time-limited signatory
+  delegation; configurable quorum + mandatory owner acceptance
+  (numeric default open); configurable retention classes (durations
+  open); provisional perf targets (numbers open); Docker dev +
+  deployment-neutral (platform open); encryption in transit+at rest
+  w/ managed keys; CSV excluded; progressive CI by milestone.
+- **Evidence:** docs/architecture/M02_DECISION_CROSSWALK.md;
+  updated AUTHZ_MODEL, DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
+  AUDIT_RETENTION, SECURITY_SCALABILITY, SPREADSHEET_SPEC,
+  TESTING_ARCHITECTURE, M02_DECISION_PACKAGE, M02_PLANNING_LEDGER.
+- **Branch note:** M02 planning moved to `m02/architecture-planning`;
+  M02 commit reverted from PR #8 (27daf1f) to keep the M01 baseline
+  PR clean.
+
+## M02-D: D1–D5 architecture corrections approved (DEVIN-010)
+
+- **Date:** 2026-12-30
+- **Status:** Approved directions recorded; numeric/policy
+  sub-decisions remain OPEN
+- **Decision:** D1 version-scoped single-Accountable (normalized
+  version tables + atomic publish); D2 mandatory incoming-owner
+  acceptance + configurable quorum + exact-revision signature
+  binding (numeric default open); D3 delegation capped at 90 days
+  default with authorized audited renewal; D4 provider-neutral
+  OIDC/SSO + provider-neutral managed encryption keys, dev-only
+  local accounts; D5 independently approved deletion, append-only
+  audit, integrity verification (hash-chain vs manifest open).
+- **Evidence:** DATA_MODEL_M02, OWNERSHIP_STATE_MACHINE,
+  AUTHZ_MODEL, AUDIT_RETENTION, SECURITY_SCALABILITY,
+  M02_DECISION_CROSSWALK §D1–D5, M02_PLANNING_LEDGER.
+
+## M02-PG: Performance targets + G1–G9 approved (DEVIN-011)
+
+- **Date:** 2026-12-30
+- **Status:** Approved (provisional targets; governance rules)
+- **Decision:** P1–P7 latency/throughput/concurrency + RPO ≤15min
+  + RTO ≤4h approved as PROVISIONAL planning targets subject to
+  M07 benchmarking — not demonstrated results. G1 quorum default
+  (1 primary + owner acceptance + 0 secondary); G2 retention
+  durations OPEN + legal review before deployment; G3 platform →
+  M07; G4/G5 vendor-neutral OIDC/KMS; G6 hash-chain audit
+  integrity approved; G7 purge independence (no admin bypass,
+  emergency exceptions need separate approval); G8 >90-day
+  delegation needs independent authorization; G9 progressive CI,
+  required checks no earlier than M03 once reliable.
+- **Topology:** Brian merged PR #24 into `setup/initial-governance`
+  (5b4df97); PR #8 remains OPEN → `main`; baseline NOT on main.
+- **Evidence:** M02_DECISION_CROSSWALK §P/G, SECURITY_SCALABILITY,
+  OWNERSHIP_STATE_MACHINE, AUTHZ_MODEL, AUDIT_RETENTION,
+  TESTING_ARCHITECTURE, M02_PLANNING_LEDGER.

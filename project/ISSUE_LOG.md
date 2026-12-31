@@ -1,0 +1,61 @@
+# ISSUE LOG — Open RACI Manager
+
+Tracks repository issues and their status. Keep synchronized with
+GitHub Issues.
+
+| Issue | Title | Milestone | Status | GitHub # |
+|-------|-------|-----------|--------|----------|
+| DEVIN-001 | Initialize Open RACI Manager Governance | M01 | In Review | PR pending |
+
+## Initial development backlog
+
+| ID | Item | Milestone | Priority | GitHub Issue |
+|----|------|-----------|----------|--------------|
+| BL-01 | Approve draft requirements (REQUIREMENTS.md) | M01/M02 | High | #1 |
+| BL-02 | Select technology stack | M02 | High | #2 |
+| BL-03 | Define supported spreadsheet formats | M03 | High | #4 |
+| BL-04 | Finalize permission matrix | M02 | High | #3 |
+| BL-05 | Define performance targets | M07 | Medium | #5 |
+| BL-06 | Assign SME participants for UAT | M07 | Medium | #6 |
+| BL-07 | Configure/enforce branch protection | M01 | High | #7 — CLOSED 2026-12-30 (API-verified) |
+| BL-08 | GitHub Project board | M01 | High | Done — Project #4 created, issues #1–#7 added with workflow statuses |
+
+## M02 backlog (prepared DEVIN-004, issues #9–#23)
+
+**DEVIN-008 planning update:** M02 planning docs complete (PROPOSED);
+issue #4 reassigned M03→M02 with spec comment; #16 linked; #2/#9
+closed (ADR-005 approved). Open decisions Q1–Q10 in
+`docs/architecture/M02_DECISION_PACKAGE.md`.
+
+**DEVIN-009 update:** Q1–Q10 directionally approved by Brian —
+crosswalk at `docs/architecture/M02_DECISION_CROSSWALK.md`;
+planning docs revised accordingly on branch
+`m02/architecture-planning`. Remaining sub-decisions (retention
+durations, perf numbers, quorum default, platform, IdP/KMS) still
+open. Implementation issues #10–#23 stay open/Backlog.
+
+| Issue | Item | Dependencies | Acceptance |
+|-------|------|--------------|------------|
+| #9 M02-01 | Technology stack selection | none | Brian approves ADR-005 |
+| #10 M02-02 | Modular monolith finalization | #9 | Approved ARCHITECTURE.md |
+| #11 M02-03 | Database schema design | #9, #10 | Approved DATA_MODEL.md + migrations plan |
+| #12 M02-04 | AuthN/AuthZ model | #9, #11 | Approved permission model |
+| #13 M02-05 | RACI entity relationships | #11 | Approved ER model |
+| #14 M02-06 | Immutable versioning design | #11, #13 | Approved versioning design |
+| #15 M02-07 | Audit-event architecture | #11 | Approved audit design |
+| #16 M02-08 | Spreadsheet integration contracts | #9, #11 | Approved format spec + API contract |
+| #17 M02-09 | Reconciliation interfaces | #16 | Approved interface contracts |
+| #18 M02-10 | Ownership approval state machine | #13, #15 | Approved state machine |
+| #19 M02-11 | Scalability/performance targets | #9 | Approved targets |
+| #20 M02-12 | AI-ready extension interfaces | #10, #18 | Approved ai-gateway spec |
+| #21 M02-13 | Accessibility design architecture | #9 | Approved a11y design + test mapping |
+| #22 M02-14 | Security requirements | #12 | Approved security requirements |
+| #23 M02-15 | Automated architecture testing | #10, #12 | Approved test-architecture approach |
+
+
+**DEVIN-011 update:** Brian merged PR #24 into
+`setup/initial-governance` (5b4df97) — M02 planning docs now on
+the baseline branch. PR #8 still open → `main`. P1–P7/RPO/RTO +
+G1–G9 recorded on `m02/planning-finalization`. Retention
+durations, vendors (IdP/KMS), platform, approver rosters remain
+open. Implementation issues stay open.

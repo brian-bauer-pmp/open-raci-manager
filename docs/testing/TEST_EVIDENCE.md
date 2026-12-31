@@ -1,0 +1,293 @@
+# TEST EVIDENCE — Open RACI Manager
+
+> Append one section per executed test run. Never record a test
+> as passed unless it was actually executed. Include exact
+> commands and results.
+
+## Template
+
+```
+### <Test run ID> — <PR or branch>
+- Date:
+- Executor:
+- Environment:
+- Commands run:
+- Result: PASS / FAIL / NOT EXECUTED
+- Evidence (output excerpts, logs, screenshots):
+- Notes:
+```
+
+## Log
+
+### DOC-CHK-001 — DEVIN-001 governance setup
+- Date: 2026-12-30
+- Executor: Devin
+- Environment: Windows, local clone of `setup/initial-governance`
+- Commands run: `python scripts/validate_repo.py` (local, Windows)
+- Result: PASS — "VALIDATION PASSED: structure, links, and
+  governance checks OK"
+- CI: GitHub Actions run 52837863305 (`validate` job) triggered on
+  PR #8; queued at time of report — result pending, not claimed.
+- Evidence: local output above; CI run
+  https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52837863305
+- Notes: results recorded in PR "DEVIN-001: Initialize Open RACI
+  Manager Governance"
+
+### DEVIN-002-D1 — M01 governance corrections
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D1 — repository structure and governance validation
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS** — "VALIDATION PASSED: structure, links, and
+  governance checks OK"
+- Evidence: this file; script `scripts/validate_repo.py`
+
+### DEVIN-002-D2 — markdown & link validation
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D2 — markdown formatting and link validation
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS** — "D2 VALIDATION PASSED"
+- Checks performed: trailing newline, single H1, balanced code
+  fences, no trailing whitespace, internal links resolve.
+- Evidence: this file; script `scripts/validate_docs.py`
+
+### DEVIN-002-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30T21:07Z
+- Executor: Devin
+- Environment: Windows, local clone `setup/initial-governance`
+- Category: D3 — requirements, personas, traceability consistency
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** — "D3 VALIDATION PASSED"
+- Checks performed: every requirement ID in REQUIREMENTS.md traced
+  in TRACEABILITY.md; personas U01–U04 in PERMISSIONS.md and
+  TRACEABILITY.md; milestones M01–M07 in both roadmap docs; test
+  IDs referenced in TRACEABILITY exist in testing docs.
+- Evidence: this file; script `scripts/validate_docs.py`
+
+### DEVIN-002-CI — PR #8 required check
+- Date: 2026-12-30T21:07Z
+- Workflow: `Repository Validation` (repo-validation.yml)
+- Run: 52839267675 (job `validate`)
+- Result: **PENDING — queued** (GitHub Actions runner has not
+  picked up the job; not a failure). Earlier run 52837863305 also
+  queued. No steps executed; nothing skipped; no conclusion.
+- Evidence: https://github.com/brian-bauer-pmp/open-raci-manager/actions/runs/52839267675
+- Note: required status check `validate` cannot go green until the
+  runner picks up the job; this is a GitHub-side queue delay.
+
+### DEVIN-004-D1 — repository structure & governance
+- Date: 2026-12-30 (post-DEVIN-002, same branch)
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D1
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS** — "VALIDATION PASSED: structure, links, and
+  governance checks OK"
+
+### DEVIN-004-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D2
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS** — "D2 VALIDATION PASSED"
+
+### DEVIN-004-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Category: D3
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** — "D3 VALIDATION PASSED"
+
+### DEVIN-004-D3-NEG — negative test (validator detection)
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Purpose: prove D3 detects deliberately invalid references
+- Method: appended `AUTH-99` (nonexistent test ID) to
+  TRACEABILITY.md, ran D3, then reverted via `git checkout`.
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **DETECTED — exit 1** with
+  "D3: test ID AUTH-99 referenced in TRACEABILITY.md not found in
+  testing docs". After revert: D3 PASS.
+- Evidence: this entry; no permanent file changes retained.
+
+### DEVIN-004-CI — GitHub Actions incident diagnosis
+- Date: 2026-12-30T21:1xZ
+- Workflow: `Repository Validation` / job `validate`
+- Runs inspected: 52837863305, 52839267675, 52840182868
+- Status: all **queued**; no steps executed, none failed/skipped.
+- GitHub status: https://www.githubstatus.com reports Actions
+  component `degraded_performance` (updated 2026-12-30T20:05:27Z).
+- Actions permissions: enabled=true, allowed_actions=all.
+- Decision: incident is GitHub-side; per DEVIN-004 Task 1, working
+  validation code was NOT modified, required checks NOT disabled,
+  no bypass attempted, no rerun requested. CI-dependent acceptance
+  item remains OPEN.
+
+### DEVIN-005-D1 — repository structure & governance
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_repo.py`
+- Result: **PASS**
+
+### DEVIN-005-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D2`
+- Result: **PASS**
+
+### DEVIN-005-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D3`
+- Result: **PASS** (after PERSONA_RE widened to U\d{2} so invalid
+  persona IDs like U09 are detected)
+
+### DEVIN-005-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Method: fixture trees copied to temp dir; `DEVIN_REPO_ROOT`
+  override added to validate_docs.py; real repo files untouched;
+  fixtures deleted after run.
+- Fixtures & results:
+  - `bad-req`: FR-99 added untraced → **DETECTED** (exit 1:
+    "requirement FR-99 not traced")
+  - `bad-test`: AUTH-99 referenced → **DETECTED** (exit 1:
+    "test ID AUTH-99 ... not found")
+  - `bad-persona`: U09 persona added → **DETECTED** (exit 1:
+    "persona U09 missing from PERMISSIONS.md / TRACEABILITY.md")
+  - `base` control: **PASS** (exit 0)
+- Result: all three invalid-reference classes detected; no invalid
+  files remain in PR #8.
+
+### DEVIN-006-D1 — repository structure & governance
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_repo.py`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-D2 — markdown & link validation
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D2`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-D3 — requirements/personas/traceability consistency
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows, `setup/initial-governance`
+- Command: `python scripts/validate_docs.py --category D3`
+- Expected: PASS · Actual: **PASS**
+
+### DEVIN-006-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Method: fixture trees in temp dir via `DEVIN_REPO_ROOT`; real
+  files untouched; fixtures deleted.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99)
+  **DETECTED**; `bad-persona` (+U09) **DETECTED** (2 findings);
+  `base` control **PASS**. Validator exits nonzero on failures
+  (confirmed DEVIN-005: exit 1).
+
+### DEVIN-006-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest runs: 52843907885, 52843001562, 52842629950 — all
+  **queued**; no job steps executed; no conclusion.
+- Incident: githubstatus.com Actions `degraded_performance`
+  persists. Required check `validate` remains enforced; no bypass;
+  CI-dependent acceptance item stays OPEN.
+
+### DEVIN-008-D1/D2/D3 — M02 planning validations
+- Date: 2026-12-30
+- Executor: Devin — Environment: Windows
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-008-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched.
+- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
+  `bad-test` (PR-99→AUTH-99 untraced ref) **DETECTED**;
+  `bad-persona` (+U09) **DETECTED**; control on live tree **PASS**.
+
+### DEVIN-008-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest run: 52851918640 — **queued**; `gh pr checks 8` reports
+  `validate` pending. githubstatus.com: "Partially Degraded
+  Service" (minor). Incident persists; CI not claimed; protection
+  intact.
+
+### DEVIN-009-D1/D2/D3 — decision-finalization validations
+- Date: 2026-12-30 (UTC ~22:5x)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-009-NEG — isolated-fixture negative tests
+- Date: 2026-12-30
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched; fixtures in temp dir.
+- Results: `bad-req` (FR-99 in REQUIREMENTS.md) **DETECTED**;
+  `bad-test` (untraced AUTH-99 ref) **DETECTED**;
+  `bad-persona` (+U09) **DETECTED** (2 findings); live-tree
+  control **PASS**.
+
+### DEVIN-009-CI — GitHub Actions status
+- Date: 2026-12-30
+- Latest run for PR #8: 52853372680 — `validate` **pending**
+  (job picked up a runner during the incident tail; conclusion
+  not yet reported). Older runs remain queued/cancelled.
+  CI not claimed; branch protection intact.
+
+### DEVIN-010-D1/D2/D3 — D1–D5 correction validations
+- Date: 2026-12-30 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `m02/architecture-planning`
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-010-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### DEVIN-010-CI — GitHub Actions status
+- PR #8 `validate`: pending (run 52855335537) at time of check.
+- PR #24: workflow triggers on all `pull_request` events
+  (`.github/workflows/repo-validation.yml` `on: pull_request:`
+  with no branch filter); checks had not yet reported at commit
+  time — will appear as runs are scheduled post-incident.
+  Not claimed as passing.
+
+### DEVIN-011-D1/D2/D3 — planning-baseline finalization
+- Date: 2026-12-30 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `m02/planning-finalization` (head of merged PR #24 content +
+  DEVIN-011 updates)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### DEVIN-011-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### DEVIN-011-CI / baseline status
+- PR #8: OPEN, unmerged, head 5b4df97 (includes M02 planning via
+  Brian's PR #24 merge into setup branch); `validate` pending
+  (run 52857142733). `main` remains initial commit; M01 milestone
+  open; issue #1 CLOSED.
+- PR #24: MERGED by Brian into `setup/initial-governance`
+  (merge 5b4df97, 2026-12-30T22:54:48Z).
+- PR retarget to `main` NOT performed — blocked per T1 until
+  PR #8 merges.

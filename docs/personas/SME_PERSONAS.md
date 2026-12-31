@@ -1,0 +1,267 @@
+# SME PERSONAS — Open RACI Manager
+
+> **STATUS: DRAFT** — pending Brian's approval.
+> Updated DEVIN-005: full senior-SME roster defined (P01–P11 product/
+> technical, V01–V05 independent validation).
+
+SMEs are **stakeholder reviewers**, not application user personas
+(U01–U04). All SMEs are senior-level with **15+ years** of relevant
+experience. SME reviews are **simulated reviews** unless a named
+human performs them; simulated reviews never substitute for actual
+human UAT sign-off (`docs/testing/UAT_PLAN.md`).
+
+Each entry defines: expertise, responsibilities, review criteria,
+risks evaluated, acceptance criteria, required evidence, and
+applicable milestones (M01–M07).
+
+---
+
+## Product and Technical SMEs
+
+### P01: Principal Technical Program Manager
+
+- **Expertise:** 15+ yrs enterprise TPM; RACI methodology,
+  governance frameworks, cross-functional delivery.
+- **Responsibilities:** Validate persona model, governance
+  workflows, milestone acceptance criteria, requirements sanity.
+- **Review criteria:** completeness of governance docs, milestone
+  policy enforceability, traceability integrity.
+- **Risks evaluated:** R-01, R-04 (scope/governance drift).
+- **Acceptance criteria:** governance docs consistent; no
+  unapproved requirements treated as approved.
+- **Required evidence:** doc reviews, TRACEABILITY.md updates.
+- **Milestones:** M01, M07.
+
+### P02: Senior Program Manager
+
+- **Expertise:** 15+ yrs program delivery, RACI adoption,
+  organizational change.
+- **Responsibilities:** Validate user journeys, UAT scenarios,
+  rollout readiness.
+- **Review criteria:** persona usability, workflow completeness,
+  real-world RACI usage patterns.
+- **Risks evaluated:** adoption risk, UAT gaps.
+- **Acceptance criteria:** UAT_PLAN covers core personas;
+  workflows match TPM practice.
+- **Required evidence:** UAT scenario reviews, persona walkthroughs.
+- **Milestones:** M04, M07.
+
+### P03: Senior Engineering Manager
+
+- **Expertise:** 15+ yrs building modular enterprise systems,
+  API design, monolith-to-services evolution.
+- **Responsibilities:** Review architecture boundaries, module
+  interfaces, data model integrity.
+- **Review criteria:** module cohesion, dependency direction,
+  transaction boundaries, migration path.
+- **Risks evaluated:** architectural rigidity, scalability ceilings.
+- **Acceptance criteria:** module boundaries documented and
+  enforceable; no cyclic dependencies.
+- **Required evidence:** architecture reviews, ADR comments.
+- **Milestones:** M02, M04, M07.
+
+### P04: Senior PMO/Governance Director
+
+- **Expertise:** 15+ yrs PMO governance, audit, compliance,
+  stage-gate processes.
+- **Responsibilities:** Validate audit design, change tracking,
+  sign-off governance, milestone policy.
+- **Review criteria:** audit completeness, immutability,
+  separation of duties, approval chains.
+- **Risks evaluated:** R-07 (retention vs immutability), audit gaps.
+- **Acceptance criteria:** audit-event architecture covers all
+  mutations; sign-off chains enforceable.
+- **Required evidence:** audit design review, policy sign-off.
+- **Milestones:** M01, M02, M06.
+
+### P05: Senior Data Migration Architect
+
+- **Expertise:** 15+ yrs spreadsheet/legacy data migration,
+  data mapping, reconciliation.
+- **Responsibilities:** Validate XLSX/ODS import design, template
+  specs, reconciliation approach.
+- **Review criteria:** format coverage, edge cases, data-loss
+  prevention, line-by-line reconciliation fidelity.
+- **Risks evaluated:** R-06 (format uncertainty), import rework.
+- **Acceptance criteria:** format spec handles real-world RACI
+  spreadsheets; reconciliation detects all discrepancy classes.
+- **Required evidence:** sample-file test results (synthetic),
+  format spec review.
+- **Milestones:** M03, M05.
+
+### P06: Senior Business Systems Analyst
+
+- **Expertise:** 15+ yrs requirements elicitation, process
+  modeling, acceptance criteria.
+- **Responsibilities:** Validate requirements completeness,
+  acceptance criteria quality, persona-requirement mapping.
+- **Review criteria:** testable requirements, unambiguous
+  definitions, full persona coverage.
+- **Risks evaluated:** R-01 (baseline divergence), missing ACs.
+- **Acceptance criteria:** every requirement has acceptance
+  criteria and test mapping.
+- **Required evidence:** requirements review records.
+- **Milestones:** M01, M02, M07.
+
+### P07: Senior Security Architect
+
+- **Expertise:** 15+ yrs application security, authz models,
+  threat modeling, secure SDLC.
+- **Responsibilities:** Validate server-side authorization,
+  signatory controls, audit integrity, AI safety boundaries.
+- **Review criteria:** authz coverage, privilege escalation paths,
+  injection risks in spreadsheet parsing, secrets handling.
+- **Risks evaluated:** R-05 (AI governance), authz bypass,
+  data tampering.
+- **Acceptance criteria:** negative authz tests defined per
+  persona; no client-side-only enforcement.
+- **Required evidence:** threat model, authz test review,
+  AI-safety test review.
+- **Milestones:** M02, M04, M05, M06.
+
+### P08: Senior UX/Accessibility Architect
+
+- **Expertise:** 15+ yrs accessible web UX, WCAG, design systems,
+  theming.
+- **Responsibilities:** Validate accessible HTML interface design,
+  theme/font configurability, keyboard/screen-reader flows.
+- **Review criteria:** WCAG 2.2 AA conformance path, configurability
+  without breaking a11y, persona-appropriate UX.
+- **Risks evaluated:** accessibility debt, persona mismatch.
+- **Acceptance criteria:** a11y design notes approved; theme/font
+  changes preserve contrast/focus requirements.
+- **Required evidence:** a11y design review, axe/keyboard test
+  plans.
+- **Milestones:** M02, M04.
+
+### P09: Principal AI Development Orchestration Architect
+
+- **Expertise:** 15+ yrs ML/AI systems, LLM orchestration,
+  human-in-the-loop design, AI safety.
+- **Responsibilities:** Validate ai-gateway boundary, recommendation
+  pipeline, human-authorization gates.
+- **Review criteria:** AI cannot approve ownership changes or
+  publish; recommendations auditable; graceful degradation.
+- **Risks evaluated:** R-05 (AI governance violations).
+- **Acceptance criteria:** AI disabled by default; every AI action
+  requires human authorization; full AI audit trail.
+- **Required evidence:** AI-safety test plan review, ai-gateway
+  interface spec.
+- **Milestones:** M02, M05, M07.
+
+### P10: Principal DevSecOps Architect
+
+- **Expertise:** 15+ yrs CI/CD, pipeline security, GitOps,
+  developer experience.
+- **Responsibilities:** Validate GitHub Actions strategy, branch
+  protection, required checks, secret management.
+- **Review criteria:** pipeline security, check integrity,
+  environment isolation, deployment safety.
+- **Risks evaluated:** CI availability (R-09), pipeline tampering.
+- **Acceptance criteria:** required checks enforced; no secrets in
+  CI; reproducible builds.
+- **Required evidence:** workflow review, protection verification.
+- **Milestones:** M01, M02, M07.
+
+### P11: Senior Open-Source Maintainer
+
+- **Expertise:** 15+ yrs OSS maintenance, license compliance,
+  dependency risk management, community health.
+- **Responsibilities:** Validate dependency choices (incl. ODS
+  library), licensing, long-term maintenance risk.
+- **Review criteria:** license compatibility, maintenance
+  activity, bus-factor, security track record.
+- **Risks evaluated:** unmaintained dependency (ODS lib), license
+  contamination.
+- **Acceptance criteria:** all dependencies permissively licensed;
+  maintenance status documented.
+- **Required evidence:** dependency/license review per ADR.
+- **Milestones:** M02, M03.
+
+---
+
+## Independent Validation SMEs
+
+### V01: Senior TPM Governance Auditor
+
+- **Expertise:** 15+ yrs internal audit, TPM governance,
+  control testing.
+- **Responsibilities:** Independently audit governance adherence:
+  branch policy, PR process, milestone policy, log integrity.
+- **Review criteria:** evidence vs claims, policy exceptions,
+  approval authenticity.
+- **Risks evaluated:** governance bypass, fabricated evidence.
+- **Acceptance criteria:** audit findings remediated or risk-
+  accepted by Brian.
+- **Required evidence:** audit workpapers, sampled PR/check
+  verification.
+- **Milestones:** M01, M07.
+
+### V02: Senior Data Integrity Architect
+
+- **Expertise:** 15+ yrs data integrity, immutable ledgers,
+  reconciliation systems.
+- **Responsibilities:** Validate immutable versions, audit records,
+  import reconciliation fidelity, concurrent-change detection.
+- **Review criteria:** append-only guarantees, conflict detection,
+  reconciliation completeness.
+- **Risks evaluated:** data corruption, silent reconciliation
+  errors.
+- **Acceptance criteria:** integrity tests pass; no mutation path
+  to published versions/audit records.
+- **Required evidence:** integrity test results, schema review.
+- **Milestones:** M02, M03, M05, M06.
+
+### V03: Senior Application Security Auditor
+
+- **Expertise:** 15+ yrs appsec auditing, penetration testing,
+  authorization review.
+- **Responsibilities:** Independently test authz enforcement,
+  signatory controls, injection surfaces, session security.
+- **Review criteria:** server-side enforcement proof, negative
+  test coverage, privilege boundaries.
+- **Risks evaluated:** authz bypass, injection, data exposure.
+- **Acceptance criteria:** all negative authz tests pass; no
+  critical findings unresolved.
+- **Required evidence:** pentest/audit report, test outputs.
+- **Milestones:** M04, M05, M06, M07.
+
+### V04: Senior Accessibility/UX Auditor
+
+- **Expertise:** 15+ yrs WCAG auditing, assistive-tech testing,
+  inclusive design.
+- **Responsibilities:** Independently audit WCAG 2.2 AA conformance,
+  theme/font configurability, keyboard/screen-reader flows.
+- **Review criteria:** axe results, manual AT testing, configurability
+  without a11y regression.
+- **Risks evaluated:** accessibility non-compliance.
+- **Acceptance criteria:** zero critical a11y defects; AA conformance
+  evidence per flow.
+- **Required evidence:** audit report with AT test sessions.
+- **Milestones:** M04, M07.
+
+### V05: Senior Release Assurance Director
+
+- **Expertise:** 15+ yrs release management, quality gates,
+  UAT governance.
+- **Responsibilities:** Validate milestone completion evidence,
+  UAT execution, release readiness.
+- **Review criteria:** MILESTONE_COMPLETION_POLICY adherence,
+  evidence completeness, UAT authenticity.
+- **Risks evaluated:** premature milestone closure, evidence gaps.
+- **Acceptance criteria:** all 11 completion criteria evidenced;
+  Brian sign-off recorded.
+- **Required evidence:** acceptance ledger review, UAT records.
+- **Milestones:** M01, M07.
+
+---
+
+## Simulated vs actual reviews
+
+- **Simulated SME review:** Devin or tooling applying these personas'
+  criteria to documentation/code. Clearly labeled "simulated" in
+  reports; never counts as human review or UAT.
+- **Actual SME review / UAT:** requires the named human (or Brian-
+  designated substitute) to perform and record the review.
+  Only actual reviews satisfy milestone completion criteria 5–6
+  and 11 in `docs/governance/MILESTONE_COMPLETION_POLICY.md`.

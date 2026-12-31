@@ -1,0 +1,98 @@
+# M02 PLANNING ACCEPTANCE LEDGER — Open RACI Manager
+
+> **STATUS: PROPOSED/DRAFT** — M02 is PLANNING ONLY; implementation
+> not authorized. This ledger tracks planning deliverables, not
+> milestone completion. M02 cannot close until Brian approves the
+> decision package AND implementation is separately authorized.
+
+## Planning deliverables checklist
+
+| # | Deliverable | Doc | Status |
+|---|-------------|-----|--------|
+| 1 | M02 architecture specification | MODULES.md | PROPOSED |
+| 2 | Module responsibility matrix | MODULES.md | PROPOSED |
+| 3 | Proposed PostgreSQL data model | DATA_MODEL_M02.md | PROPOSED |
+| 4 | Permission matrix | AUTHZ_MODEL.md | PROPOSED |
+| 5 | Ownership approval state machine | OWNERSHIP_STATE_MACHINE.md | PROPOSED |
+| 6 | Spreadsheet format specification | SPREADSHEET_SPEC.md | PROPOSED |
+| 7 | API contract specification | API_CONTRACTS.md | PROPOSED |
+| 8 | Audit & retention design | AUDIT_RETENTION.md | PROPOSED |
+| 9 | Security & scalability plan | SECURITY_SCALABILITY.md | PROPOSED |
+| 10 | Testing architecture | TESTING_ARCHITECTURE.md | PROPOSED |
+| 11 | Requirements traceability update | TRACEABILITY.md | Updated |
+| 12 | GitHub backlog & dependencies | Issues #3–#6, #10–#23 | Updated |
+| 13 | Architecture decision package | M02_DECISION_PACKAGE.md | PROPOSED |
+| 14 | Risks & decision logs | RISK_REGISTER.md, DECISION_LOG.md | Updated |
+| 15 | This ledger | M02_PLANNING_LEDGER.md | — |
+
+## Open decisions — Q1–Q10 RESOLVED DIRECTIONALLY (DEVIN-009)
+
+Brian approved all ten directional choices on 2026-12-30. Full
+crosswalk: `docs/architecture/M02_DECISION_CROSSWALK.md`.
+Letters map by meaning (ledger had no lettered options).
+
+| ID | Decision | Direction approved | Still OPEN |
+|----|----------|--------------------|------------|
+| Q1 | AuthN | OIDC/SSO primary; local accounts dev-only, refused in deployed envs | IdP product |
+| Q2 | Scoping | Org + project + individual-RACI scope | Inheritance test details |
+| Q3 | Delegation | Explicit scoped, time-limited, audited grants | Max duration default |
+| Q4 | Quorum | Configurable w/ documented default; **owner acceptance mandatory** | Numeric default |
+| Q5 | Retention | Configurable classes; independent-approval purge | **All durations** |
+| Q6 | Performance | Provisional measurable MVP targets | **All numbers** |
+| Q7 | Platform | Docker dev; deployment-neutral | Production platform (M07) |
+| Q8 | Encryption | In transit + at rest, managed keys | KMS product |
+| Q9 | CSV | Excluded from MVP — confirmed | None |
+| Q10 | CI | Progressive gates by milestone | Required-check expansion |
+
+## DEVIN-011 approvals (Brian, 2026-12-30)
+
+- **P1–P7 + RPO/RTO:** approved as PROVISIONAL planning targets
+  (not demonstrated results; M07 benchmarking required).
+- **G1:** quorum default = 1 primary + owner acceptance + 0
+  secondary; scoped overrides configurable.
+- **G2:** retention durations OPEN; legal holds block purge;
+  legal review before deployment.
+- **G3:** platform deferred to M07.
+- **G4/G5:** vendor-neutral OIDC + managed keys confirmed.
+- **G6:** hash-chain audit integrity APPROVED (tests required).
+- **G7:** purge independence approved; Brian's admin status does
+  not bypass; emergency exceptions need separate approval.
+- **G8:** >90-day delegation extensions need independent
+  authorization + audit.
+- **G9:** unit/integration checks required no earlier than M03,
+  only once executable/reliable.
+- **Topology note:** Brian merged PR #24 into
+  `setup/initial-governance` (5b4df97); PR #8 still OPEN/unmerged
+  → `main`. M02 finalization continues on
+  `m02/planning-finalization`. Retarget of a future M02 PR to
+  `main` blocked until PR #8 merges (T1/T6 rule).
+
+## D1–D5 corrections (DEVIN-010 — Brian approved 2026-12-30)
+
+| ID | Requirement | Where implemented | Test evidence |
+|----|-------------|-------------------|---------------|
+| D1 | One Accountable per row AND published version | DATA_MODEL_M02: `raci_version_rows`/`raci_version_assignments`, `one_accountable_v` index, atomic publish tx | §DEVIN-010 test specs (valid/invalid/negative) |
+| D2 | Mandatory owner acceptance; configurable quorum; exact-revision binding | OWNERSHIP_STATE_MACHINE; DATA_MODEL_M02 `approval_policies`/`approval_requests`/`signatures.revision` | NA-16/17 + §DEVIN-010 specs |
+| D3 | 90-day delegation max; audited renewal | AUTHZ_MODEL; `signatory_grants.valid_until/renewal_count` | NA-15 + §DEVIN-010 specs |
+| D4 | Provider-neutral OIDC + managed keys; dev-only local accounts | AUTHZ_MODEL `IdentityProvider`; SECURITY_SCALABILITY `KeyManagement` | NA-10 |
+| D5 | Independent-approval deletion; append-only + integrity verification | AUDIT_RETENTION purge workflow + hash-chain/manifest design | purge SoD tests (proposed) |
+
+## DEVIN-009 verification additions
+
+- DB integrity safeguard review: DATA_MODEL_M02.md §"DEVIN-009
+  integrity review" (5 checks, proposed tests, unresolved choices).
+- Negative authz test proposals NA-01…NA-14: AUTHZ_MODEL.md.
+- 20-persona simulated assessment: reported in DEVIN-009
+  post-execution report (simulated review, not UAT).
+- M01 baseline reconciliation: PR #8 still OPEN/unmerged at
+  DEVIN-009 start; M02 work moved to branch
+  `m02/architecture-planning`; M02 commits reverted from PR #8
+  (revert `27daf1f`) so the M01 baseline PR contains M01 content
+  only. R-14 remains OPEN until baseline is on `main`.
+
+## Verification status
+
+- D1/D2/D3 planning validations: see TEST_EVIDENCE.md
+  (DEVIN-008, DEVIN-009).
+- All documents remain PROPOSED/DRAFT — directional approvals
+  recorded; nothing marked approved unilaterally.
