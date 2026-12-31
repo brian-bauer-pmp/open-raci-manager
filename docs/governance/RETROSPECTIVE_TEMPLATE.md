@@ -1,6 +1,7 @@
 # RETROSPECTIVE TEMPLATE — Open RACI Manager
-Version: 0.1 | Status: PROPOSED — pending Brian approval (D-10,
-issue #42) | Owner: Brian Bauer | Maintainer: Devin
+Version: 0.2 | Status: APPROVED — Brian's DEVIN-022 ratification
+(2026-12-31, issue #42 / D-10 resolved) | Owner: Brian Bauer
+| Maintainer: Devin
 
 Lightweight format for cycle/milestone retrospectives.
 Rationale: single-owner, Devin-assisted project — full Scrum
@@ -35,15 +36,18 @@ ADAPTED). This template captures lessons without quota.
 - Tests added/passing, cycle lead time, defect counts, doc drift
   instances found — only real numbers, no invented baselines.
 
-## Cadence proposal
+## Cadence (ratified v0.2)
 
 - **Per milestone closure** (mandatory) + **ad hoc after any
-  significant defect or governance surprise**.
-- First retrospective: M02 closure (if Brian closes M02) or
-  quarterly whichever first.
+  significant defect or governance surprise** — milestone-gated,
+  matching actual delivery cadence (no sprints).
+- First retrospective: M02 closure audit — drafted from
+  CONTROL_LOG + TEST_EVIDENCE records only; **no invented
+  history**.
 
-## Storage
+## Storage (ratified v0.2)
 
-Append completed records to `project/RETROSPECTIVES.md` (to be
-created on first use) or as sections here — Brian decides at
-D-10 ratification.
+Completed records append to `project/RETROSPECTIVES.md`
+(created on first use). Entries are records, not approvals;
+Brian may amend. Devin's simulated persona findings must cite
+their source review docs.

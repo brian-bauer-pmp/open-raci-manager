@@ -1,6 +1,6 @@
 # PERMISSIONS — Open RACI Manager
 
-> **STATUS: DRAFT** — permission matrix pending Brian's approval.
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #3).**
 > Enforcement is server-side (FR-06/FR-04); UI restrictions are
 > cosmetic. Corrected DEVIN-005: signatory authority is independent
 > of application role.

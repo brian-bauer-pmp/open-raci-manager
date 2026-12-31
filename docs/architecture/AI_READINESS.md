@@ -1,7 +1,9 @@
 # AI READINESS — Open RACI Manager
 
-> **STATUS: DRAFT** — AI integration is planned but disabled by
-> default per governance rules.
+> **STATUS: DEFERRED — M05/M07 gate (issue #20, Brian's
+> DEVIN-022 ratification).** Boundaries documented; AI disabled
+> by default; spec approval deferred until AI work is
+> authorized. No AI surface exists to test.
 
 ## Principles
 

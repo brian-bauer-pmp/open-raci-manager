@@ -1,8 +1,13 @@
 # OWNERSHIP APPROVAL STATE MACHINE — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — D2 + G1 approved by Brian (DEVIN-010/011):
-> owner acceptance mandatory, quorum default = 1 primary + 0
-> secondary + owner acceptance, revision-bound signatures.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issues #14/#18 — M02 foundation
+> scope; D2 + G1 originally approved DEVIN-010/011: owner
+> acceptance mandatory, quorum default = 1 primary + 0
+> secondary + owner acceptance, revision-bound signatures).
+> **Carry-over to M06:** approval status-transition validity
+> matrix, supersession semantics, routed_by freeze resolution,
+> hash-chain writer — explicitly deferred, not part of M02
+> acceptance.**
 > Implements PR-08/09/10/21/22/24; FR-04.1–04.9.
 
 ## States

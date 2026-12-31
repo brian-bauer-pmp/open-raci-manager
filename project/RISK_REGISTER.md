@@ -290,3 +290,9 @@ now tracked as dedicated issue #53 (Brian admin action). No
 new risks; ratification packets reduce the doc-approval
 backlog risk by making every remaining M02 doc decision
 explicit and evidence-linked.
+
+### Note (DEVIN-022)
+
+Doc-ratification backlog risk substantially reduced — all 16
+dispositions applied with evidence links. R-18 unchanged
+(pytest promotion approved-not-applied, #53). No new risks.

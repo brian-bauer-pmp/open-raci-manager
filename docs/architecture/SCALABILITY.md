@@ -1,6 +1,9 @@
 # SCALABILITY — Open RACI Manager
 
-> **STATUS: DRAFT** — targets to be confirmed by Brian Bauer.
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #19).** Approved **as
+> provisional planning targets only** — NOT demonstrated
+> results; measurable thresholds remain OPEN under D-06/#5
+> (M07). Correction per ratification packet #19.
 
 ## Current scale assumptions (draft)
 

@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 1.0 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 1.1 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -41,6 +41,10 @@ Version: 1.0 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 | CTRL-029 | DEVIN-021 WP2: #47 split — residuals → issues #51 (D-02), #52 (D-03), #53 (D-04); #47 stays OPEN | IMPLEMENTED — awaiting Brian | Devin (DEVIN-021 WP2) | n/a — proposal + tracking issues; no closure | issues #51/#52/#53, #47 comment, DECISION_LEDGER refs | DEVIN-021 PR | 2026-12-31 | #47 not closed; policy work not falsely closed |
 | CTRL-030 | DEVIN-021 WP3: required-CI verification — pytest STILL not required (contexts=[validate]); BLOCKED gate documented | VERIFIED — BLOCKED pending Brian | Devin (DEVIN-021 WP3) | n/a | CI_GATING_PROPOSAL.md, branch protection state | n/a | 2026-12-31 | Third verification; #53 tracks Brian action |
 | CTRL-031 | DEVIN-021 WP4/WP5: final M02 acceptance packet v0.3 + 22-persona review | IMPLEMENTED — awaiting Brian | Devin (DEVIN-021 WP4/WP5) | n/a | M02_ACCEPTANCE_PACKET.md v0.3, DEVIN-021_GOVERNANCE_REVIEW.md | DEVIN-021 PR | 2026-12-31 | CONDITIONAL GO; M02 NOT closed |
+| CTRL-032 | PR #54 merged c80fe58; Brian approved all 16 ratification dispositions + #47 split (DEVIN-022) | APPROVED | Brian (DEVIN-022 instructions) | Brian's written DEVIN-022 approval + PR merge verification | baseline for DEVIN-022 | PR #54 merge c80fe58 | 2026-12-31 | Baseline verified independently |
+| CTRL-033 | DEVIN-022 WP1: applied 16 ratification dispositions to document headers — 5 APPROVED as written, 6 APPROVED w/ corrections, 5 DEFERRED; retro template v0.2 | IMPLEMENTED — awaiting Brian | Devin (DEVIN-022 WP1) | Brian's DEVIN-022 disposition approvals | PERMISSIONS, ARCHITECTURE, MODULES, DATA_MODEL(+M02), AUTHZ_MODEL, OWNERSHIP_STATE_MACHINE, SCALABILITY, SECURITY_SCALABILITY, TESTING_ARCHITECTURE, AI_READINESS, SPREADSHEET_SPEC, API_CONTRACTS, UI_QUALITY_CHECKLIST, RETROSPECTIVE_TEMPLATE, ratification packets doc | DEVIN-022 PR | 2026-12-31 | Per-issue CLOSE recommendations issued; no issue closed |
+| CTRL-034 | DEVIN-022 WP2: D-04 re-verified — pytest STILL not required (contexts=[validate], 4th check; PUT 404) | APPROVED — NOT APPLIED; BLOCKED gate | Devin (DEVIN-022 WP2) | n/a — permission blocker persists | CI_GATING_PROPOSAL.md, issue #53 | n/a | 2026-12-31 | Brian admin steps unchanged |
+| CTRL-035 | DEVIN-022 WP3/WP4/WP5: #47 CLOSE recommendation, acceptance packet v0.4, 22-persona review | IMPLEMENTED — awaiting Brian | Devin | n/a | issue #47 comment, M02_ACCEPTANCE_PACKET v0.4, DEVIN-022_GOVERNANCE_REVIEW.md | DEVIN-022 PR | 2026-12-31 | CONDITIONAL GO; M02 NOT closed |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.

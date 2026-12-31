@@ -1,7 +1,9 @@
 # SECURITY & SCALABILITY PLAN — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q6/Q7/Q8 + DEVIN-011 performance and
-> governance approvals recorded; design details pending approval.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issue #19).** P1–P7 performance
+> figures are APPROVED **provisional planning targets**
+> (DEVIN-011) — not demonstrated results; measurable thresholds
+> remain OPEN under D-06/#5 (M07). Correction per packet #19.
 
 ## Performance targets (APPROVED provisional planning targets —
 DEVIN-011, Brian 2026-12-30. These are *targets for planning and

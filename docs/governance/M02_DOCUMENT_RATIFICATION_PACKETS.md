@@ -80,3 +80,32 @@ Lightweight, milestone-gated — matches actual delivery cadence
 
 Ratifying the ACCEPT* rows resolves the 12-issue KEEP-OPEN
 backlog identified in DEVIN-020 — the dominant M02 gate.
+
+## Ratification applied — DEVIN-022 (2026-12-31)
+
+Brian approved **all 16 dispositions** + the #47 split via
+written DEVIN-022 instructions; PR #54 verified merged
+(`c80fe58`, 2026-12-31T17:44:49Z). Applied on
+`docs/devin-022-ratification-implementation`:
+
+| Issue | Disposition | Applied change | Closure recommendation to Brian |
+|---|---|---|---|
+| #3 | ACCEPT AS WRITTEN | PERMISSIONS.md → APPROVED | **Recommend CLOSE** — AC "approve the matrix" now satisfied |
+| #10 | ACCEPT AS WRITTEN | ARCHITECTURE.md + MODULES.md → APPROVED | **Recommend CLOSE** |
+| #11 | ACCEPT WITH CORRECTION | DATA_MODEL_M02.md → APPROVED (schema/ER/audit); DATA_MODEL.md → SUPERSEDED annotation | **Recommend CLOSE** |
+| #12 | ACCEPT WITH CORRECTION | AUTHZ_MODEL.md → APPROVED + deferred-details note (sign-in→M04, workflow→M06) | **Recommend CLOSE** |
+| #13 | ACCEPT AS WRITTEN | Covered by DATA_MODEL_M02.md approval (ER model) | **Recommend CLOSE** |
+| #14 | ACCEPT AS WRITTEN | OWNERSHIP_STATE_MACHINE.md → APPROVED (versioning scope) | **Recommend CLOSE** |
+| #15 | ACCEPT AS WRITTEN | Covered by DATA_MODEL_M02.md approval (audit_events) | **Recommend CLOSE** |
+| #18 | ACCEPT WITH CORRECTION | OWNERSHIP_STATE_MACHINE.md → APPROVED + M06 carry-over note (transition matrix, supersession, routed_by, hash-chain) | **Recommend CLOSE** — M06 items tracked in #33 |
+| #19 | ACCEPT WITH CORRECTION | SCALABILITY.md + SECURITY_SCALABILITY.md → APPROVED as provisional planning targets; thresholds OPEN (D-06/#5) | **Recommend CLOSE** — measurable thresholds remain #5 (M07) |
+| #20 | DEFER | AI_READINESS.md → DEFERRED M05/M07 | Keep OPEN (deferred) |
+| #23 | ACCEPT WITH CORRECTION | TESTING_ARCHITECTURE.md → APPROVED + residual note (#53/D-04) | **Recommend CLOSE** — required-check element tracked by #53 |
+| #42 | ACCEPT WITH CORRECTION | RETROSPECTIVE_TEMPLATE.md → v0.2 APPROVED (RETROSPECTIVES.md storage, milestone cadence) | **Recommend CLOSE** — D-10 resolved; first entry at M02 closure |
+| #4 | DEFER | SPREADSHEET_SPEC.md → DEFERRED M03 | Keep OPEN (deferred) |
+| #16 | DEFER | API_CONTRACTS.md → DEFERRED M03 | Keep OPEN (deferred) |
+| #17 | DEFER | API_CONTRACTS.md → DEFERRED M05 note | Keep OPEN (deferred) |
+| #21 | DEFER | UI_QUALITY_CHECKLIST.md → DEFERRED M04 | Keep OPEN (deferred) |
+
+**No issue closed by Devin** — closure recommendations above
+await Brian's explicit instruction per issue.

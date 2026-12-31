@@ -1,7 +1,10 @@
 # API CONTRACT SPECIFICATION — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — pending Brian's approval.**
-> Versioned per API_STANDARDS.md (`/api/v1/`). No endpoints implemented.
+> **STATUS: DEFERRED — M03 gate for import contracts (issue
+> #16); reconciliation interfaces deferred to M05 (issue #17),
+> per Brian's DEVIN-022 ratification.** Versioned per
+> API_STANDARDS.md (`/api/v1/`). No endpoints implemented —
+> correct for M02 scope.
 
 ## Conventions (all endpoints)
 

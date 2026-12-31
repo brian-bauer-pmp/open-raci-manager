@@ -1,7 +1,9 @@
 # DATA MODEL — Open RACI Manager
 
-> **STATUS: DRAFT** — entity model proposed pending approval.
-> Storage technology TBD.
+> **STATUS: SUPERSEDED — retained for history.** The
+> authoritative model is `DATA_MODEL_M02.md` (APPROVED,
+> DEVIN-022, issues #11/#13). Correction per ratification
+> packet #11.
 
 ## Core entities
 

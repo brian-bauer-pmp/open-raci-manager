@@ -839,3 +839,24 @@ open count re-verified below).
 Notes: no protection weakening attempted this cycle (prior 404
 documented); no issue closed by Devin; #47 left OPEN with
 split comment.
+
+## DEVIN-022 — ratification implementation evidence (UTC 2026-12-31)
+
+Baseline: PR #54 MERGED verified (`gh pr view 54` → mergeCommit
+c80fe586ae1bd00f178da83123974a7f2c6811fb, mergedAt
+2026-12-31T17:44:49Z). Open issues: 32 (29 + #51–#53).
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 54 --json state,mergeCommit,mergedAt` | MERGED / c80fe58 |
+| Header application | grep STATUS lines across 14 docs | all dispositions applied; APPROVED headers cite DEVIN-022 + packet |
+| Supersession annotation | DATA_MODEL.md header | SUPERSEDED → DATA_MODEL_M02.md present |
+| Deferred markers | AI_READINESS/SPREADSHEET_SPEC/API_CONTRACTS/UI_QUALITY_CHECKLIST | DEFERRED + milestone gate present |
+| Retro v0.2 | RETROSPECTIVE_TEMPLATE.md | APPROVED; RETROSPECTIVES.md storage + milestone cadence |
+| Branch protection | `gh api .../protection` + PUT attempt | contexts=["validate"]; PUT → 404 (4th time); NOT APPLIED |
+| Validators | validate_repo.py; D2; D3; parity | PASS ×4 |
+| Negative fixtures | header audit: no DRAFT left without DEFERRED/APPROVED/SUPERSEDED status; no issue closed | PASS — all 14 headers carry explicit status |
+| GitHub CI PR #<DEVIN-022> | `gh pr checks` | validate + pytest (in report) |
+
+Notes: no issue/milestone closed by Devin; #47 commented with
+CLOSE recommendation only.

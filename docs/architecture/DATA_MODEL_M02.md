@@ -1,7 +1,8 @@
 # DATA MODEL — M02 PostgreSQL Design (PROPOSED)
 
-> **STATUS: PROPOSED — Q2/Q3/Q5 directionally approved by Brian
-> (DEVIN-009); schema details pending approval.**
+> **STATUS: APPROVED — Brian's DEVIN-022 ratification (2026-12-31); see docs/governance/M02_DOCUMENT_RATIFICATION_PACKETS.md (issues #11/#13/#15 — schema, ER
+> model, audit-event design; Q2/Q3/Q5 originally directional
+> DEVIN-009).**
 > Planning only — no migrations created. Supersedes/extends the
 > draft `DATA_MODEL.md` entity list with relational detail.
 

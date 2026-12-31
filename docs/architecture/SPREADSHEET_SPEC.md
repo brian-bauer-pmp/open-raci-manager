@@ -1,6 +1,7 @@
 # SPREADSHEET FORMAT SPECIFICATION — M02 (PROPOSED)
 
-> **STATUS: PROPOSED — Q9 directionally approved by Brian
+> **STATUS: DEFERRED — M03 gate (issue #4, Brian's DEVIN-022
+> ratification).** Q9 directionally approved by Brian
 > (DEVIN-009): CSV exclusion confirmed; XLSX/ODS only. Spec details
 > pending approval.**
 > Resolves issue #4 at specification level; linked to issue #16
