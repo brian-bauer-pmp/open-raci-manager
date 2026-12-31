@@ -258,3 +258,10 @@
   8 PASS / 14 CONDITIONAL / 0 FAIL. WP5: #4/#16/#17 comments +
   governance sync. Planning only — no implementation, no closures.
   PR pending.
+
+- DEVIN-024 WP0 ADDENDUM: M02 post-closure reconciliation
+  complete — docs/governance/M02_POST_CLOSURE_RECONCILIATION.md.
+  40-issue inventory verified; all 18 M02 issues VC; 14 CF + 5 DP
+  open items reconciled; carryforward register created; 3 cosmetic
+  Project #4 flags reported to Brian (no mutations on closed
+  items). M02 remains CLOSED. PR #57 → Brian Review.

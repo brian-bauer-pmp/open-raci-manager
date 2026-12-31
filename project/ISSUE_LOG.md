@@ -271,3 +271,14 @@ required.
   duplicates created, no issues closed, no implementation.
   Awaiting Brian: B-01..B-06 decisions + M03 implementation
   authorization.
+
+- **DEVIN-024 WP0 addendum (2026-12-31):** Brian-approved
+  mandatory pre-M03 reconciliation executed. Full M02-related
+  inventory built (40 issues API-verified; milestone #2 = 18/18
+  closed). Deliverable: docs/governance/
+  M02_POST_CLOSURE_RECONCILIATION.md — dispositions VC 19 /
+  CF 14 / DP 5 (open=19 reconciles exactly); append-only
+  carryforward register; Project #4 hygiene: PR #57 → Brian
+  Review (only mutation); 3 cosmetic flags (closed #35/#43/#45
+  status, #4 Ready vs Backlog, #40 no milestone) left unchanged
+  per open-items-only rule. No closures, no milestone changes.

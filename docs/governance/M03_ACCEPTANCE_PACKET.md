@@ -18,7 +18,8 @@ the decisions in §4.
 | docs/requirements/M03_REQUIREMENTS.md | 29 requirements (M03-REQ-01..29), 8 areas, unique IDs, ACs, negative behavior, deps, risk refs, test map, persona owners | PROPOSED |
 | docs/architecture/M03_ARCHITECTURE.md | Module boundaries, canonical row model, import state machine, error taxonomy, security controls, dependency assessment, Mermaid diagrams | PROPOSED |
 | docs/testing/M03_TEST_MATRIX.md | ~120 PLANNED test cases (D1/D2/D3), fixture corpus plan, EXECUTED-evidence section separated | PLANNED |
-| docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | 22-persona independent review | 8 PASS / 14 CONDITIONAL / 0 FAIL |
+| docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | 22-persona independent review + WP0 issue-level consensus | 8 PASS / 14 CONDITIONAL / 0 FAIL |
+| docs/governance/M02_POST_CLOSURE_RECONCILIATION.md | WP0 addendum: full M02 inventory, dispositions, carryforward register | VC19/CF14/DP5 reconciled; 0 unapproved mutations |
 | project/CONTROL_LOG.md CTRL-042..044 | Change records | IMPLEMENTED |
 | GitHub comments | #4, #16, #17 updated in place — no duplicate issues | DONE |
 
@@ -64,6 +65,10 @@ round-trip) is Brian's sequencing choice at authorization.
 - Historical persona verdicts and decision logs preserved
 - M02 CLOSED status unchanged; M03 NOT authorized for build
 - All proposed performance figures remain provisional (D-06)
+
+**WP0 gate status:** M02 carryforward blockers affecting M03 are
+fully documented (B-01..B-06/D-17..D-22, #51 for REQ-22) —
+M03 implementation remains NOT authorized until Brian rules.
 
 ## 7. Recommended next step
 

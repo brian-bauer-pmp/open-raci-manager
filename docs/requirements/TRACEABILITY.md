@@ -233,3 +233,4 @@ dropped.
 | docs/testing/M03_TEST_MATRIX.md | All 29 REQs → ~120 planned cases (D1/D2/D3); fixture plan | PLANNED vs EXECUTED separation; PRIV gated #51; PERF gated D-06 |
 | docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md | GOV PRD FR-07; 22 personas | 8 PASS/14 CONDITIONAL/0 FAIL; historical verdicts preserved |
 | RISK_REGISTER R-22 | M03 risk umbrella | R-M03-01..18 mapped in requirements |
+| docs/governance/M02_POST_CLOSURE_RECONCILIATION.md | M02 closure carryforward; all open-issue dispositions; D-01..D-22 | 40-issue inventory; counts reconcile; 0 unapproved mutations |

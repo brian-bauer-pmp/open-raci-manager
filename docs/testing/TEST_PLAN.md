@@ -285,3 +285,16 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   cycle; ~120 M03 test cases are PLANNED (see M03_TEST_MATRIX),
   none executed; CI pytest still runs on this PR.
 - **Control IDs:** CTRL-042..044.
+
+## DEVIN-024 WP0 addendum record (M02 reconciliation)
+
+- **Scope:** full M02-related inventory + dispositions +
+  Project #4 hygiene + issue-level persona consensus.
+- **Categories:** D1 (API-backed counts, merge/close proofs,
+  protection re-verify), D2 (disposition uniqueness, milestone
+  parity, approved-vs-proposed labels), D3 (issue→evidence→
+  carryforward→register traceability), negatives (orphaned-M02-
+  requirement scan, unsupported-closure scan, deferred-as-
+  complete scan, erased-approval scan — all clean).
+- **N/A:** unit/integration/security-exec/a11y/perf — docs-only.
+- **Control IDs:** CTRL-045.

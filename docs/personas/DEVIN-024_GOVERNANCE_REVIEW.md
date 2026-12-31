@@ -57,3 +57,26 @@ decisions (B-01..B-06) and future-milestone gates, not defects.
   cycle delivery — recorded, not resolved (Brian's call).
 - No persona claimed FAIL; no CONDITIONAL converted to PASS
   without executed evidence.
+
+## WP0 addendum — M02 post-closure reconciliation review
+
+Scope: M02_POST_CLOSURE_RECONCILIATION.md (full inventory +
+dispositions). Issue-level consensus per addendum §"personas":
+
+- **#4/#16 → M03 (CF):** P05/P06/V02/P01 PASS — carryforward
+  correct; specs drafted, build unstarted.
+- **#17/#20 → M05 (CF):** P05/P09/V02 PASS — contract boundary
+  honored; workflow deferred correctly.
+- **#21 → M04 (CF):** P08/P12/V04 PASS — a11y gate preserved.
+- **#51 (DP):** X02/P07/V03 CONDITIONAL — correctly fail-closed;
+  requires Brian+legal, no invented durations.
+- **#52 (DP):** P04/V01/P07 CONDITIONAL — roster names pending;
+  fail-closed >90d path intact.
+- **#36 (DP):** P11/V05 CONDITIONAL — legal decision reserved.
+- **#37 (DP):** P07/V03 CONDITIONAL — timing = D-09.
+- **Trackers #5/#6/#30–33/#38–41:** P10/V05/V01 PASS — correct
+  milestone placement; #40 no-milestone flagged to Brian.
+- **Milestone #2 integrity:** V01 PASS — 18/18 closures each had
+  evidence comment; no orphaned M02 requirement found.
+
+No new FAIL; no historical verdict altered; simulated ≠ UAT.

@@ -315,3 +315,11 @@ Requirement-level risk IDs R-M03-01..18 live in
 M03_REQUIREMENTS.md and map to test IDs in M03_TEST_MATRIX.md.
 No new OPEN product risks; all M03 risks are PROPOSED pending
 Brian authorization (B-01..B-06 decisions).
+
+### Note (DEVIN-024 WP0)
+
+M02 post-closure reconciliation found no orphaned requirements,
+no unsupported closures, no deferred-as-complete claims. Residual
+risk unchanged: open decisions (#51/#52/#36/#37, D-05/06/07,
+B-01..B-06) remain the only M03 gates. Cosmetic Project #4 status
+staleness on closed items flagged (BI-1) — no risk impact.
