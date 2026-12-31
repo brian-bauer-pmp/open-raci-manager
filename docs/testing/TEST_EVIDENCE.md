@@ -579,4 +579,4 @@ New/expanded tests in `test_ownership_db.py` (all PASS):
 - `.github/workflows/backend-tests.yml` added: postgres:16-alpine
   service, owner migrations, `RUN_DB_TESTS=1
   RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`. NON-REQUIRED — not in
-  branch protection per G9; result on PR #<TBD> reported separately.
+  branch protection per G9; result on PR #29 reported separately.
