@@ -120,8 +120,9 @@ def check_d3(failures):
     test_sources = "\n".join([test_cases, uat, ai_safety, perf])
     known_tests = set(TEST_ID_RE.findall(test_sources))
     test_prefixes = {tid.split("-", 1)[0] for tid in known_tests}
-    # Exclude prefixes that are requirement/decision IDs, not tests
-    test_prefixes -= {"FR", "NFR", "PR", "ADR", "DEVIN"}
+    # Exclude prefixes that are requirement/decision/control IDs,
+    # not test cases
+    test_prefixes -= {"FR", "NFR", "PR", "ADR", "DEVIN", "CTRL"}
     for tid in sorted(set(TEST_ID_RE.findall(trace))):
         prefix = tid.split("-", 1)[0]
         if prefix in test_prefixes and tid not in known_tests:

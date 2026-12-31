@@ -75,3 +75,26 @@ prohibited (FR-04.6–04.9, PR-09/PR-21/PR-24).
 | A11Y-01 | Keyboard navigation of matrix UI | E2E a11y | NFR-01 |
 | A11Y-02 | Screen-reader labels on interactive elements | E2E a11y | NFR-01 |
 | A11Y-03 | Contrast ratios meet WCAG 2.2 AA | Automated a11y | NFR-01 |
+
+## M02 foundation tests — Cycle 4 (DEVIN-015, backend/API)
+
+IDs stable; executed results recorded in TEST_PLAN.md §Cycle-4
+execution record and TEST_EVIDENCE.md DEVIN-015.
+
+| ID | Description | Category | Req / control |
+|----|-------------|----------|---------------|
+| GRANT-01 | Same role at multiple DISTINCT scopes allowed; exact duplicate -> 409 | T2 | PR-24, Q2/A2, CTRL-004 |
+| GRANT-02 | Duplicate GLOBAL grant rejected (NULLS NOT DISTINCT, scope_id NULL) | T2 | PR-24, D3, CTRL-004 |
+| GRANT-03 | Half-scoped grant (scope_type XOR scope_id) rejected at DB CHECK | T2 | Q2/A2, CTRL-004 |
+| DENY-01 | Admin authz/policy denials write `<action>.denied` audit events with real actor_role | T2/security | FR-05, FR-06, CTRL-004 |
+| DRAFT-01 | U04 project-scoped own-draft lifecycle: create/row/assignment/rename | T2/T3 | FR-06, AUTHZ U04, CTRL-004 |
+| DRAFT-02 | U04 denied: others' draft, out-of-scope, locked matrix | T2/security | FR-06, CTRL-004 |
+| DRAFT-03 | U04 publish attempt denied (NA-02; publish U01-only) | T2/security | AUTH-04, CTRL-004 |
+| ME-01 | GET /me returns principal identity, roles, grants, prefs | T2 | API_CONTRACTS, CTRL-004 |
+| ME-02 | PUT /me/preferences own-only partial upsert; font_size validated; audited | T2 | API_CONTRACTS, CTRL-004 |
+
+Categories not applicable this cycle: T3 browser E2E (no UI
+changes — M04), accessibility automated scans (no UI), performance
+(load testing deferred — PERF plan M07), AI safety (no AI surface).
+Concurrence/regression: existing deterministic concurrency and
+immutability suites re-run unchanged (75/75 PASS).

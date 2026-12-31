@@ -1,6 +1,6 @@
 # Persona review register
-Version: 0.2 | Status: baseline reconciled against committed
-UI_QUALITY_CHECKLIST matrices | Brian approval: pending
+Version: 0.3 | Status: baseline reconciled against committed
+UI_QUALITY_CHECKLIST matrices | Brian approval: APPROVED 2026-12-31 (DEVIN-015 final approval, CTRL-005)
 
 This is a tracking companion to the authoritative persona
 definitions in `USER_PERSONAS.md` (U01–U04) and `SME_PERSONAS.md`
@@ -42,7 +42,7 @@ one verdict each — matches UI_QUALITY_CHECKLIST Cycle-4 matrix.
 
 | Cycle / date UTC | Persona | Prior verdict | New verdict | Decision / evidence | Risk or issue | Devin recommendation | Brian approval reference | PR / commit |
 |---|---|---|---|---|---|---|---|---|
-| DEVIN-015 / 2026-12-31 | All 21 | Cycle-3 verdicts | Cycle-4 verdicts above | UI_QUALITY_CHECKLIST Cycle-4 matrix; TEST_EVIDENCE DEVIN-015 | R-18, R-19 added | Keep U04 CONDITIONAL until M04 UX; promote pytest CI ≥M03 only with Brian approval | Pending — PR #34 review | m02/foundation-cycle4 |
+| DEVIN-015 / 2026-12-31 | All 21 | Cycle-3 verdicts | Cycle-4 verdicts above | UI_QUALITY_CHECKLIST Cycle-4 matrix; TEST_EVIDENCE DEVIN-015 | R-18, R-19 added | Keep U04 CONDITIONAL until M04 UX; promote pytest CI ≥M03 only with Brian approval | APPROVED — Brian's DEVIN-015 Final Approval instructions (CTRL-005) | m02/foundation-cycle4 / PR #34 |
 
 Rules: never silently overwrite prior verdicts; append
 cycle-specific decisions; link test evidence; do not invent SME

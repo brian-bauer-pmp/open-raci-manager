@@ -319,3 +319,18 @@ recommendations:
 - **Evidence:** migration 0004, routes_admin/routes_raci/
   routes_me, test_admin_api/test_integration/test_me (75 total),
   openapi-types.ts, TEST_EVIDENCE.md DEVIN-015, GitHub Project #4.
+
+## M02-IMPL-6: Ratification of pending Cycle-3/4 items (DEVIN-015 final)
+
+- **Date:** 2026-12-31
+- **Status:** APPROVED by Brian — "DEVIN-015 Final Approval and
+  Governance Instructions" (written, this session)
+- **Decision:** (1) `/drafts` recommendation RATIFIED — retain
+  matrix-scoped live draft for MVP; defer first-class
+  `/drafts/{id}` resources to M04 evaluation (supersedes the
+  pending status in M02-IMPL-4). (2) Architecture diagrams,
+  persona review register, control log, labels/issue/risk
+  governance APPROVED as delivered on PR #34. (3) M02
+  closure-readiness audit preparation APPROVED; M02 itself NOT
+  closed; M03–M07 not started.
+- **Evidence:** CONTROL_LOG CTRL-005; PR #34.

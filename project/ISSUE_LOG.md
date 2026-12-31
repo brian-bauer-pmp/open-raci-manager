@@ -132,3 +132,8 @@ required.
   reconciled 21 IDs + Cycle-4 column), and `project/CONTROL_LOG.md`
   added per Brian's DEVIN-015 addendum. CTRL-001 (/drafts)
   corrected to PENDING — no written approval on record.
+
+- **Final approval (2026-12-31):** Brian approved all DEVIN-015
+  Cycle-4 decisions incl. /drafts ratification (CTRL-005,
+  DECISION_LOG M02-IMPL-6). Mandatory change-log/test-plan rules
+  adopted (CTRL-006). No issues closed; M02 remains open.

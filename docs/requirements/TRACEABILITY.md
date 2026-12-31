@@ -99,7 +99,7 @@ matrix whenever requirements, architecture, or tests change.
 | `backend/app/auth/scope.py` | Q2 scope-ancestor resolution for admin coverage checks | Implemented + tested |
 | `backend/tests/openapi.snapshot.json` + `test_openapi_contract.py` | NFR-03, API_CONTRACTS §Contract testing — deterministic schema snapshot + drift gate | Implemented + PASS |
 | `.github/workflows/backend-tests.yml` | G9 non-required pytest CI (disposable PG, synthetic data) | Implemented — NON-REQUIRED per G9 |
-| `docs/architecture/API_CONTRACTS.md` §Implementation status | `/drafts` decision recommendation (defer first-class drafts to M04) | RECOMMENDATION — pending Brian |
+| `docs/architecture/API_CONTRACTS.md` §Implementation status | `/drafts` decision — retain live draft, defer first-class drafts to M04 | APPROVED 2026-12-31 (CTRL-005) |
 
 ## M02 implementation artifacts (DEVIN-015 — Cycle 4)
 

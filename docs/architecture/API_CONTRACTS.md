@@ -187,12 +187,12 @@ control: intentional schema changes regenerate the snapshot in the
 same commit and are called out in the PR; breaking changes require
 `/api/v2/` per this document.
 
-**`/drafts` contract decision (T4 — RECOMMENDATION, pending Brian):**
+**`/drafts` contract decision (T4 — APPROVED by Brian 2026-12-31, DEVIN-015 final approval / CTRL-005):**
 - Contract models drafts as first-class `/drafts/{did}` resources;
   implementation uses the matrix's live rows as the working draft
   (per DATA_MODEL_M02). Publish path is
   `/matrices/{id}/publish`, not `/drafts/{did}/publish`.
-- **Recommendation (DEVIN-014):** retain the matrix-scoped live
+- **Approved decision (DEVIN-014 recommendation, ratified DEVIN-015):** retain the matrix-scoped live
   draft for M02 — it already provides identity (matrix id),
   optimistic concurrency (`lock_version`/`expected_version`),
   atomic publish and immutable versions, and matches

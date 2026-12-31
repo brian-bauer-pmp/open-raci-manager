@@ -667,3 +667,16 @@ M03–M07, transfer workflows, Cycle 5.
   U01 row → detector reports dupe (22 rows, ['U01']).
 - `validate_repo.py` PASS; `validate_docs.py` D2/D3 PASS (live
   tree, post-addendum).
+
+### DEVIN-015-FINAL — Brian approval + mandatory governance sync
+- Brian's written final approval recorded: CTRL-005 (Cycle-4
+  decisions incl. /drafts ratification — DECISION_LOG M02-IMPL-6,
+  API_CONTRACTS, TRACEABILITY, PERSONA_REVIEW_REGISTER v0.3);
+  CTRL-006 (mandatory change-log/test-plan rules adopted).
+- TEST_CASES.md +9 Cycle-4 IDs (GRANT-01..03, DENY-01,
+  DRAFT-01..03, ME-01..02); TEST_PLAN.md Cycle-4 execution
+  record with required fields.
+- Validator fix: `validate_docs.py` D3 test-prefix exclusion now
+  includes `CTRL` (control-log IDs are not test IDs) — caught by
+  D3 on first run, fixed, re-verified.
+- Post-change: validate_repo PASS; D2 PASS; D3 PASS.
