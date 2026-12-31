@@ -171,3 +171,18 @@ recommendations:
 - **Evidence:** M02_DECISION_CROSSWALK §P/G, SECURITY_SCALABILITY,
   OWNERSHIP_STATE_MACHINE, AUTHZ_MODEL, AUDIT_RETENTION,
   TESTING_ARCHITECTURE, M02_PLANNING_LEDGER.
+
+## GOV-EX: Consolidated-baseline exception approved (post-merge verification)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian's actions + this record
+- **Context:** Brian merged PR #24 and PR #25 into
+  `setup/initial-governance` before merging PR #8, so the M01
+  baseline PR carried the full M02 *planning* package (docs only,
+  all PROPOSED/approved-direction marked) rather than M01 content
+  alone. M02 planning acceptance remains a separate, uncompleted
+  gate; implementation is still unauthorized.
+- **Decision:** Accept the consolidated baseline — M01 governance
+  and M02 planning documentation merged to `main` together via
+  PR #8 (9c355b5). Recorded as an explicit exception to strict
+  milestone separation, limited to planning artifacts.

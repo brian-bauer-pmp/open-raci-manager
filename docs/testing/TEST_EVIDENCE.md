@@ -291,3 +291,22 @@
   (merge 5b4df97, 2026-12-30T22:54:48Z).
 - PR retarget to `main` NOT performed — blocked per T1 until
   PR #8 merges.
+
+### POST-MERGE-D1/D2/D3 — baseline verification on main
+- Date: 2026-12-31 (UTC)
+- Executor: Devin — Environment: Windows, branch
+  `docs/baseline-sync` (= origin/main + tracking sync)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+
+### POST-MERGE-NEG — isolated-fixture negative tests
+- Results: `bad-req` (FR-99) **DETECTED**; `bad-test` (untraced
+  AUTH-99) **DETECTED**; `bad-persona` (+U09) **DETECTED**
+  (2 findings); live-tree control **PASS**.
+
+### POST-MERGE-CI
+- PR #8 merge run 52860017474: `validate` **PASS** (5s).
+- PR #26 `validate`: **PASS** (run 52875136830).
+- GitHub Actions incident resolved.
