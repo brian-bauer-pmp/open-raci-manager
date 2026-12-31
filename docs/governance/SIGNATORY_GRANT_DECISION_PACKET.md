@@ -1,5 +1,5 @@
 # SIGNATORY-GRANT GOVERNANCE DECISION PACKET — >90-day renewals
-Version: 0.1 | Status: PROPOSED — Brian decision required |
+Version: 0.2 | Status: DIRECTION APPROVED (Option B named roster + SoD) — Brian DEVIN-019 WP1; approver names/delegation/>90d implementation remain OPEN |
 Owner: Brian Bauer | Author: Devin (DEVIN-018 work package C) |
 Date: 2026-12-31 | Linked: G8, R-15 residual, signatory_grants
 table, migration 0003, AUTHZ_MODEL.md, PR-24/FR-04.6

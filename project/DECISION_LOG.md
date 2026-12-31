@@ -377,3 +377,29 @@ recommendations:
   drafted PROPOSED; M02 audit updated to v0.2 CONDITIONAL GO.
 - **Evidence:** CONTROL_LOG CTRL-016..019; PR #46 merge
   4edd29c baseline; TEST_EVIDENCE DEVIN-018.
+
+## GOV-FINAL-1: DEVIN-018 decision approvals + DEVIN-019 execution
+
+- **Date:** 2026-12-31
+- **Status:** APPROVED (WP1 items) per Brian's written
+  DEVIN-019 instructions; WP2–WP4 delivered for review
+- **Decision:** (1) **D-02 APPROVED DIRECTION** — Option A
+  time-based retention with archival controls; durations,
+  deletion exceptions, legal constraints and implementation
+  remain pending Brian; R-07 stays OPEN; X02 reviews privacy
+  design. (2) **D-03 APPROVED DIRECTION** — Option B named
+  independent approver roster with separation of duties;
+  approver names/delegation/>90d implementation pending;
+  fail-closed 90-day cap and tests preserved. (3) **D-04
+  APPROVED** — promote `pytest` to required check retaining
+  `validate`; application attempted via gh api → 404
+  (insufficient token scope); effective state verified
+  UNCHANGED (contexts=[validate]); Brian-facing steps +
+  rollback supplied in CI_GATING_PROPOSAL.md. (4) **D-15
+  APPROVED** — M02 closure DEFERRED until required
+  gates/decisions resolved. (5) DEVIN-018 conditional
+  acceptance + PR #48 merge c431da6 recorded. LICENSE,
+  retention durations, approver names, metric values,
+  platform, UI thresholds remain OPEN.
+- **Evidence:** CONTROL_LOG CTRL-020/021; PR #48 merge
+  c431da6e1af9be81484cb76c9d096f1e43940eb0.

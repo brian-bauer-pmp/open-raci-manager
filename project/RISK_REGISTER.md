@@ -266,3 +266,12 @@ policy-level and remain open until exercised in application code.
 - **Evidence:** ROADMAP.md diff in DEVIN-016 PR; inventory §12.
 - **Recommendation:** MONITORING — review inventory at each
   milestone gate; consider automating status sync later.
+
+### R-18 update note (DEVIN-019)
+
+D-04 promotion APPROVED by Brian but effective state unchanged
+(gh token 404 on protection API). Residual risk persists until
+Brian applies the supplied UI/CLI steps — now a concrete
+manual action, not an open decision. Verify via
+`gh api .../protection --jq '.required_status_checks.contexts'`
+expecting `["validate","pytest"]`.
