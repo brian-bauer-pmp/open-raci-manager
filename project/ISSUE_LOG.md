@@ -82,3 +82,13 @@ separate authorization.
 DB-enforced signature↔revision binding, hardened authz scope,
 API error/pagination alignment, 42 tests passing. PR pending
 Brian review; issues #3–#6, #10–#23 remain open.
+
+
+**DEVIN-013 corrections update (2026-12-31):** Brian authorized
+targeted corrections on PR #28. Added: explicit cross-request
+signature-revision rejection + superseded-signature binding tests,
+per-field approval_request_guard freeze tests, routing-field freeze
+limitation pinned as known M06 item, deterministic lock-contention
+test + 3-round barrier race (46/46 tests pass), authoritative
+Cycle-2 21-persona matrix (12 PASS / 9 CONDITIONAL). No scope
+expansion; no merge.

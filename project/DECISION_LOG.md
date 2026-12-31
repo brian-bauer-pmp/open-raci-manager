@@ -251,3 +251,23 @@ recommendations:
   signatures INSERT-only; self-grant prohibited by CHECK.
 - **Evidence:** migration 0002; test_ownership_db.py (12 direct-DB
   tests); TEST_EVIDENCE.md DEVIN-013 sections.
+
+## M02-IMPL-3: Cycle-2 corrective verification (DEVIN-013 final corrections)
+
+- **Date:** 2026-12-31
+- **Status:** Approved corrective scope by Brian
+- **Decision:** (1) Authoritative 21-persona Cycle-2 review matrix
+  recorded in UI_QUALITY_CHECKLIST.md — tally PASS 12 / CONDITIONAL 9
+  / FAIL 0, reconciling an earlier narrative miscount. (2) Signature
+  supersession proven only at DB invariant level; end-to-end
+  supersession semantics explicitly deferred to M06 service.
+  (3) approval_request_guard column-freeze verified per-field;
+  status-transition VALIDITY deferred to M06 state machine.
+  (4) KNOWN LIMITATION recorded: routed_by/routed_at are non-status
+  columns frozen at INSERT by the guard — M06 workflow must populate
+  them at creation or revise the guard under change control.
+  (5) Concurrency evidence strengthened: deterministic
+  FOR UPDATE NOWAIT lock-contention test + barrier-released 3-round
+  race; no sleep-based timing.
+- **Evidence:** test_ownership_db.py (16 tests); TEST_EVIDENCE.md
+  DEVIN-013-FIX; UI_QUALITY_CHECKLIST.md Cycle-2 matrix.

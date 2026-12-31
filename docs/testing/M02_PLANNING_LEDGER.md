@@ -175,6 +175,15 @@ transfer workflows, spreadsheet processing, GUI.
   limit/offset pagination on matrices, versions, audit; audit
   U02 summary view (actor identity withheld); 401/403/404/409/422
   problem+json verified.
-- Tests: 42/42 PASS (12 new DB-boundary + 3 API + 1 unit).
+- Tests: 46/46 PASS (16 DB-boundary/concurrency + 3 API + 1 unit +
+  guard/authz remainder). Cycle-2 corrections (DEVIN-013 final):
+  per-field approval_request_guard freeze tests, explicit
+  cross-request signature-revision rejection, superseded-signature
+  binding test, deterministic FOR UPDATE NOWAIT lock-contention
+  proof + 3-round barrier race, authoritative 21-persona Cycle-2
+  matrix (PASS 12 / CONDITIONAL 9) in UI_QUALITY_CHECKLIST.md.
+  Known limitation recorded: routed_by/routed_at frozen at INSERT —
+  M06 must populate at creation or revise guard (DECISION_LOG
+  M02-IMPL-3).
 - Frontend: reduced-motion/contrast/forced-colors token
   foundations; build PASS; UI checklist updated honestly.

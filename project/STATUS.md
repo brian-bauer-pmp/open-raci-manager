@@ -97,5 +97,8 @@
   signature↔exact-revision FK (service-only gap closed);
   approval_requests status-only-update trigger; self-grant and
   SoD CHECKs; signatory ancestor-scope authz; request-id
-  problem+json, pagination, U02 audit summary; 42/42 tests pass;
-  frontend a11y token foundations. Awaiting PR review.
+  problem+json, pagination, U02 audit summary; 46/46 tests pass
+  (Cycle-2 corrections: deterministic lock-contention proof,
+  per-field guard freeze tests, supersession binding tests,
+  reconciled 21-persona matrix 12P/9C); frontend a11y token
+  foundations. Awaiting PR review.

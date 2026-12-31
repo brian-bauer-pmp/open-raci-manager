@@ -248,6 +248,14 @@ approval_requests(      -- D2: one request PER revision; immutable
   routed_by uuid FK->users,
   routed_at timestamptz,
   UNIQUE (transfer_id, revision)  -- one live request per revision
+  -- IMPLEMENTED (0002): approval_request_guard trigger freezes ALL
+  -- non-status columns on UPDATE and denies DELETE; status values
+  -- limited by CHECK. KNOWN LIMITATION (M02-IMPL-3): routed_by /
+  -- routed_at are non-status columns, so they are frozen at INSERT —
+  -- the M06 transfer service must populate them at request creation
+  -- or the guard must be revised under change control. Status
+  -- transition VALIDITY (which status may follow which) is a
+  -- service-layer concern deferred to M06.
 )
 
 approval_policies(      -- D2/D4: configurable quorum policy
