@@ -860,3 +860,12 @@ c80fe586ae1bd00f178da83123974a7f2c6811fb, mergedAt
 
 Notes: no issue/milestone closed by Devin; #47 commented with
 CLOSE recommendation only.
+
+## D-04 application verification (UTC 2026-12-31, post-DEVIN-022)
+
+| Check | Command | Result |
+|---|---|---|
+| Required contexts | `gh api repos/brian-bauer-pmp/open-raci-manager/branches/main/protection --jq '.required_status_checks.contexts'` | **["validate","pytest"]** — pytest promotion VERIFIED APPLIED by Brian |
+| Issue #53 | `gh issue comment 53` | RESOLVED comment posted; closure recommended to Brian |
+
+D-04 gate satisfied. R-18 mitigation effective.

@@ -74,7 +74,7 @@ cap remains enforced today (GRANT-01..03 green).
 | D-01 | LICENSE selection (#36) | OPEN — legal; time-sensitive (R-20) |
 | D-02 | Retention durations (values above) | Direction approved; values OPEN |
 | D-03 | Approver roster (form above) | Direction approved; names OPEN |
-| D-04 | pytest required-check promotion | APPROVED — **NOT YET APPLIED** (token 404; Brian steps in CI_GATING_PROPOSAL.md) |
+| D-04 | pytest required-check promotion | **APPLIED + VERIFIED** — contexts=["validate","pytest"] on main (Brian applied 2026-12-31; issue #53) |
 | D-05 | PRODUCT_GOAL success metric values | Structure approved; values OPEN |
 | D-06 | UI/performance thresholds (#5/#19/#21) | OPEN — provisional targets only |
 | D-07 | Deployment platform | OPEN — blocks #39 runbook |
@@ -88,17 +88,17 @@ cap remains enforced today (GRANT-01..03 green).
 
 ## 5. M02 closure verdict (v0.4 — final)
 
-**CONDITIONAL GO** — verdict unchanged; conditions narrowed to
-two Brian actions. All documentation ratification is now
-applied; every M02 design obligation has an approved or
+**CONDITIONAL GO** — conditions narrowed to ONE Brian action:
+the explicit M02 closure ruling (plus optional issue closures).
+All documentation ratification applied; D-04 verified applied;
+every M02 design obligation has an approved or
 explicitly-deferred artifact.
 
 Remaining path to closure:
 (a) ~~Brian rules on ratification packets~~ — DONE via
     DEVIN-022; all 16 dispositions applied to document headers;
-(b) Brian applies D-04 pytest promotion (#53) — **STILL BLOCKED
-    gate**: protection verified `contexts=["validate"]` only
-    (4th check; gh api PUT → 404); Brian admin action required;
+(b) ~~Brian applies D-04 pytest promotion~~ — **DONE**:
+    contexts=["validate","pytest"] verified 2026-12-31;
 (c) Brian closes ratified issues (#3,#10–#15,#18,#19,#23,#42
     recommended CLOSE; #47 criteria met — recommended CLOSE);
 (d) Brian issues explicit M02 closure instruction (D-15).
