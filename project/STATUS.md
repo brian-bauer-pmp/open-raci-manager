@@ -1,8 +1,8 @@
 # STATUS — Open RACI Manager
 
-**Last updated:** 2026-12-30 (DEVIN-011)
+**Last updated:** 2026-12-31 (baseline sync)
 **Current milestone:** M02 — Architecture and Data Model (PLANNING)
-**Current phase:** Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved (perf = provisional targets); PR #24 merged by Brian into setup branch; PR #8 still unmerged — M01+M02 planning not on main; finalization on `m02/planning-finalization`; awaiting PR #8 merge + M02 planning acceptance
+**Current phase:** Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved (perf = provisional targets); PRs #8/#24/#25 all merged by Brian; M01+M02 planning baseline verified on `main` (merge 9c355b5, validate PASS); M01 milestone closed; awaiting Brian's M02 planning acceptance + implementation authorization
 
 ## Summary
 

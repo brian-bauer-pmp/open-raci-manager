@@ -5,6 +5,8 @@ prioritization. Status mirrors GitHub Milestones where created.
 
 ## M01: Repository Governance
 
+**Status:** CLOSED 2026-12-31 — PR #8 merged (9c355b5), validate PASS, baseline on `main`.
+
 **Goal:** Establish governance, documentation, tracking, and CI.
 
 **Deliverables:**
@@ -18,17 +20,19 @@ prioritization. Status mirrors GitHub Milestones where created.
 **Exit criteria:** PR merged by Brian; checks green; tracking live.
 Acceptance evidence tracked in
 `docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md`; completion policy in
-`docs/governance/MILESTONE_COMPLETION_POLICY.md`. M01 remains open
-pending Brian's approval.
+`docs/governance/MILESTONE_COMPLETION_POLICY.md`. M01 closed by
+Brian 2026-12-30; verified merged 2026-12-31.
 
 ## M02: Architecture and Data Model
 
 **Goal:** Finalize approved architecture and data model.
 
-**Status:** PLANNING — Q1–Q10 directionally approved by Brian
-(DEVIN-009); docs revised on `m02/architecture-planning`; remaining
-sub-decisions open (retention durations, perf numbers, quorum
-default, platform). Implementation NOT authorized.
+**Status:** PLANNING — Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9
+approved by Brian (DEVIN-009/010/011); full planning package on
+`main` via PR #8 (merge 9c355b5). Remaining open: retention
+durations (+legal review), production platform (M07), IdP/KMS
+vendors, approver rosters. Awaiting Brian's M02 planning
+acceptance; implementation NOT authorized.
 
 **Deliverables:** approved ARCHITECTURE.md, DATA_MODEL.md,
 API_STANDARDS.md; ADRs; stack decision (ADR-005 proposed).

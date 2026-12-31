@@ -59,3 +59,10 @@ the baseline branch. PR #8 still open → `main`. P1–P7/RPO/RTO +
 G1–G9 recorded on `m02/planning-finalization`. Retention
 durations, vendors (IdP/KMS), platform, approver rosters remain
 open. Implementation issues stay open.
+
+
+**Baseline sync (2026-12-31):** PR #8 merged to `main`
+(9c355b5) with `validate` PASS — M01 governance + full M02
+planning package now on `main`. M01 milestone closed. PRs #24/#25
+merged into the baseline branch beforehand. R-14 resolved.
+Awaiting Brian's M02 planning acceptance.
