@@ -276,9 +276,10 @@ signatures(
   approval_request_id uuid NOT NULL
     REFERENCES approval_requests(id),
   revision int NOT NULL,          -- D2: denormalized exact-revision
-                                  -- binding; must equal the request's
-                                  -- revision (composite FK ideal;
-                                  -- enforced in service + test)
+                                  -- binding; composite FK to
+                                  -- approval_requests(id, revision)
+                                  -- enforces match at DB boundary
+                                  -- (implemented DEVIN-013/0002)
   comment text,
   signed_at timestamptz NOT NULL DEFAULT now(),  -- PR-21 timestamped
   UNIQUE (approval_request_id, signatory_user_id)
@@ -385,9 +386,11 @@ are design confirmations + proposed DB tests.
    concurrent-submit race yields exactly one success.
 
 **Remaining unresolved schema choices:** `persons` vs `users`
-merge; composite FK `(approval_request_id, revision)` on
-signatures (enforced in service + test for now); OIDC column
-names finalization.
+merge; OIDC column names finalization.
+*(RESOLVED DEVIN-013/Cycle 2: composite FK
+`(approval_request_id, revision) → approval_requests(id, revision)`
+implemented on `signatures` — see migration `0002` and
+`test_ownership_db.py` direct-DB tests.)*
 
 ## DEVIN-010 test specifications (D1–D3, synthetic data)
 

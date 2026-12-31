@@ -34,3 +34,27 @@
     --color-focus: #8ab4f8;
   }
 }
+
+/* WCAG 2.2 AA foundation: honor user motion/contrast preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #6b7280;
+    --color-text-muted: #3f4756;
+    --color-focus: #0b5fff;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

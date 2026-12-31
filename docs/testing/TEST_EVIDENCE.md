@@ -425,3 +425,41 @@
 - `python scripts/validate_docs.py --category D3` → **PASS**
 - Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
   `bad-persona` DETECTED (2 findings); control PASS.
+
+
+### DEVIN-013-T — Cycle 2 backend suite (Docker Postgres 16)
+- Date: 2026-12-31 (UTC)
+- Setup: branch `m02/foundation-cycle2` from `main` @ fc3f245
+  (PR #27 merged); `alembic upgrade head` → `downgrade -1` →
+  `upgrade head` for migration 0002 — all clean.
+- Command: `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`
+- Actual: **42 passed, 0 failed** (was 26; +16 Cycle-2 tests)
+  - `test_ownership_db.py` (12): composite-FK exact-revision
+    accept/reject, signature insert-only, approval-request
+    status-only update + delete denial, duplicate (transfer,
+    revision) rejection, signatory self-grant CHECK, transfer
+    same-persons CHECK, admin-reassignment independence CHECK,
+    concurrent publish single-winner (threads, 409 loser),
+    duplicate version_no DB rejection.
+  - `test_integration.py` (+3): malformed input → problem+json
+    422 with request_id, pagination params + invalid-limit 422,
+    audit U02 summary view (no actor id) + U03 denied.
+  - `test_unit_auth.py` (+1): signatory grant ancestor-scope
+    coverage / no widening.
+- Concurrency note: `test_concurrent_publish_single_winner` uses
+  two threads + `SELECT ... FOR UPDATE`; exactly one commits,
+  loser gets PublishError 409; single raci_versions row remains.
+
+### DEVIN-013-FE — frontend rebuild after token additions
+- Command: `docker run node:20-alpine "npx tsc --noEmit && npm
+  run build"`
+- Actual: **PASS** (tsc clean; vite build OK). Added
+  prefers-reduced-motion / prefers-contrast / forced-colors
+  foundations only — no UI features.
+
+### DEVIN-013-D1/D2/D3 + negatives
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
+  `bad-persona` DETECTED (2 findings); control PASS.

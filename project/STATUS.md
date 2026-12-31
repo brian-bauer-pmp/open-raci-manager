@@ -90,3 +90,12 @@
 1. M02: finalize architecture, data model, API contracts.
 2. M03: spreadsheet integration design.
 3. Begin application scaffolding per approved stack.
+
+- DEVIN-013 (M02 Cycle 2, authorized by Brian): PR #27 verified
+  merged (fc3f245); branch `m02/foundation-cycle2`. Migration 0002
+  adds ownership-transfer foundations + composite
+  signature↔exact-revision FK (service-only gap closed);
+  approval_requests status-only-update trigger; self-grant and
+  SoD CHECKs; signatory ancestor-scope authz; request-id
+  problem+json, pagination, U02 audit summary; 42/42 tests pass;
+  frontend a11y token foundations. Awaiting PR review.

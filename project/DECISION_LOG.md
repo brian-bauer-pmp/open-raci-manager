@@ -236,3 +236,18 @@ recommendations:
 - **Evidence:** docs/testing/UI_QUALITY_CHECKLIST.md;
   backend/tests/conftest.py guard; executed denial/remote-refusal
   checks 2026-12-31.
+
+## M02-IMPL-2: Cycle 2 scope + signature-revision DB enforcement (DEVIN-013)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian (DEVIN-013 assignment)
+- **Decision:** Authorize Cycle 2 bounded scope (authz hardening,
+  ownership-transfer foundations, concurrency/API/frontend-token
+  work, evidence). Exact-revision signature binding implemented
+  as composite FK `(approval_request_id, revision) →
+  approval_requests(id, revision)` — resolves the previously
+  documented service-only enforcement gap at the DB boundary.
+  approval_requests frozen except status transitions (trigger);
+  signatures INSERT-only; self-grant prohibited by CHECK.
+- **Evidence:** migration 0002; test_ownership_db.py (12 direct-DB
+  tests); TEST_EVIDENCE.md DEVIN-013 sections.

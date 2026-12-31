@@ -67,7 +67,7 @@ Source: `frontend/` on `m02/foundation-cycle1` (commit `7ca2657`+).
 |-------|----------|---------|
 | Semantic HTML | `src/App.tsx`: `<main>`, `<section aria-labelledby>`, `<h1>/<h2>` hierarchy, `role="alert"` on error | PASS (structure) |
 | Focus visibility | `src/styles/app.css`: `:focus-visible` outline using `--color-focus` token | PASS (mechanism present; visibility unverified visually) |
-| Design tokens | `src/styles/tokens.css`: semantic color/space/radius/font vars; light + `prefers-color-scheme: dark` | CONDITIONAL — tokens exist; contrast ratios UNMEASURED |
+| Design tokens | `src/styles/tokens.css`: semantic color/space/radius/font vars; light + dark + `prefers-contrast: more` + `forced-colors` + `prefers-reduced-motion` (added C2) | CONDITIONAL — tokens exist; contrast ratios UNMEASURED |
 | Loading/empty/error states | `App.tsx`: "checking…", "No matrices visible…", error `role="alert"` | CONDITIONAL — minimal states only; retry/validation/conflict states absent (M04) |
 | Build | `tsc --noEmit` + `vite build` via `node:20-alpine` — PASS | PASS |
 | Responsive behavior | No breakpoints/media queries beyond color scheme | **NOT YET TESTABLE** (M04) |

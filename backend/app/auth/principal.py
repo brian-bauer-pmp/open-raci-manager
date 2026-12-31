@@ -105,19 +105,30 @@ def load_principal(db: Session, user: User) -> Principal:
     )
 
 
-def active_signatory_grant(principal: Principal, scope_type: str,
-                           scope_id: uuid.UUID | None,
-                           now: datetime | None = None
-                           ) -> SignatoryGrantView | None:
-    """Return a currently-valid, unrevoked grant covering scope."""
+def active_signatory_grant(
+        principal: Principal, scope_type: str,
+        scope_id: uuid.UUID | None,
+        ancestor_ids: set[tuple[str, uuid.UUID]] | None = None,
+        now: datetime | None = None
+        ) -> SignatoryGrantView | None:
+    """Return a currently-valid, unrevoked grant covering scope.
+
+    Same narrowing semantics as scope_allows: a grant covers the
+    target when it is 'global', matches the target directly, or
+    matches a resolved ancestor (e.g. an org-scoped grant covers a
+    matrix inside that org). Never widens."""
     now = now or datetime.now(timezone.utc)
+    candidates = {(scope_type, scope_id)}
+    if ancestor_ids:
+        candidates |= ancestor_ids
     for g in principal.signatory_grants:
         if g.revoked:
             continue
         if not (g.valid_from <= now < g.valid_until):
             continue
-        if g.scope_type == scope_type and g.scope_id == scope_id:
-            return g
         if g.scope_type == "global":
+            return g
+        if any(g.scope_type == t and g.scope_id == tid
+               for t, tid in candidates):
             return g
     return None

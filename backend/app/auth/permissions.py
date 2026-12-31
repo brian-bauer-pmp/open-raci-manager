@@ -28,10 +28,16 @@ def require_any_role(principal: Principal, *codes: str) -> None:
 
 
 def require_signatory(principal: Principal, scope_type: str,
-                      scope_id: uuid.UUID | None) -> None:
+                      scope_id: uuid.UUID | None,
+                      ancestor_ids: set[tuple[str, uuid.UUID]]
+                      | None = None) -> None:
     """Require an active, unexpired, unrevoked signatory grant
-    covering the scope (D3/G8 evaluated server-side per request)."""
-    if active_signatory_grant(principal, scope_type, scope_id) is None:
+    covering the scope (D3/G8 evaluated server-side per request).
+    ancestor_ids mirrors scope_allows: org-scoped grants cover
+    descendant project/matrix targets; never widens."""
+    if active_signatory_grant(
+            principal, scope_type, scope_id,
+            ancestor_ids=ancestor_ids) is None:
         raise Forbidden("No active signatory grant for scope")
 
 
