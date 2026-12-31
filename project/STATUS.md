@@ -122,3 +122,7 @@
   Governance: labels Defect/document/MVP created + issues
   classified; milestone tracking issues #30–#33 filed for
   M03–M06; Project #4 statuses synced. Awaiting PR review.
+  Addendum docs: 4 Mermaid architecture diagrams
+  (docs/architecture/diagrams/, proposed/pending), persona review
+  register (21 IDs reconciled, Cycle-4 column), CONTROL_LOG.md
+  (append-only approvals; CTRL-001 /drafts corrected to PENDING).

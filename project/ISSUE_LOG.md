@@ -125,3 +125,10 @@ required.
   #11/#12/#14/#15/#18/#23 → In Progress (active Cycle evidence);
   #30–#33 added Backlog; PRs #27/#28/#29 added as Done items.
 - No issues closed; no milestones closed; M02 remains open.
+
+- **Control-log addendum (same cycle):** versioned architecture
+  diagrams (`docs/architecture/diagrams/` ×4), persona review
+  register (`docs/personas/PERSONA_REVIEW_REGISTER.md`,
+  reconciled 21 IDs + Cycle-4 column), and `project/CONTROL_LOG.md`
+  added per Brian's DEVIN-015 addendum. CTRL-001 (/drafts)
+  corrected to PENDING — no written approval on record.

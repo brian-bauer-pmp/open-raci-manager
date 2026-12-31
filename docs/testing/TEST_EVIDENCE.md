@@ -646,3 +646,24 @@ M03–M07, transfer workflows, Cycle 5.
 - `project/ISSUE_LOG.md` + `project/RISK_REGISTER.md` updated;
   R-18 (non-required pytest CI) + R-19 (0004 downgrade loud-fail)
   added.
+
+### DEVIN-015-ADDENDUM — architecture/persona/control docs
+- Added `docs/architecture/diagrams/` ×4 (Mermaid; current-vs-
+  proposed labeled; as-built code citations added after verifying
+  against migrations 0001–0004 + tables.py — corrected
+  approval_policies→transfers to resolution-time, not FK).
+- `docs/personas/PERSONA_REVIEW_REGISTER.md` — reconciled all 21
+  IDs to authoritative titles (USER_PERSONAS/SME_PERSONAS); added
+  Cycle-4 column matching committed Cycle-4 matrix (13P/8C).
+- `project/CONTROL_LOG.md` — CTRL-001 (/drafts) corrected from
+  "APPROVED in conversation" to PENDING (no written approval on
+  record — never fabricate); CTRL-002/003/004 added.
+- Cross-links: README documentation index, TRACEABILITY rows,
+  STATUS, ISSUE_LOG.
+- Manual verification (UTC 2026-12-31): persona-ID check → 21
+  rows, 21 unique, 0 missing/extra; mermaid fences balanced ×4;
+  relative-link scan → 0 broken; CTRL rows all carry
+  approval/evidence cells. Negative fixture: injected duplicate
+  U01 row → detector reports dupe (22 rows, ['U01']).
+- `validate_repo.py` PASS; `validate_docs.py` D2/D3 PASS (live
+  tree, post-addendum).

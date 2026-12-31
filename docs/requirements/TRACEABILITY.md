@@ -112,6 +112,9 @@ matrix whenever requirements, architecture, or tests change.
 | `backend/app/api/routes_me.py` | API_CONTRACTS /me + /me/preferences; own prefs only | Implemented + tested (4 tests) |
 | `scripts/generate_ts_types.py` + `frontend/src/api/openapi-types.ts` | NFR-03 — OpenAPI-generated TS types | Implemented; tsc PASS |
 | `.github/workflows/backend-tests.yml` (timeout+concurrency) | G9 reliability hardening; still NON-REQUIRED | Implemented |
+| `docs/architecture/diagrams/` (4 Mermaid docs) | ARCHITECTURE visibility; current-vs-proposed labeling | Added C4 — PROPOSED, pending Brian |
+| `docs/personas/PERSONA_REVIEW_REGISTER.md` | PR-14 persona traceability; per-cycle verdict register | Added C4 — reconciled 21 IDs, simulated not UAT |
+| `project/CONTROL_LOG.md` | Governance — approval/change control trail | Added C4 — append-only, approvals require Brian evidence |
 
 ## Persona → permission → test traceability
 
