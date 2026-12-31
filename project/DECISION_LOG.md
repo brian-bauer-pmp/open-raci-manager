@@ -452,3 +452,18 @@ recommendations:
   D-15. No closures executed.
 - **Evidence:** PR #49 merge b25eae4; Project #4 mutations;
   gh api protection re-check; CONTROL_LOG CTRL-023..025.
+
+## GOV-M03-1 — DEVIN-024 M03 planning & review authorization (2026-12-31)
+- **Decision:** Brian's DEVIN-024 instructions authorize M03
+  *planning and review only* — requirements specification,
+  architecture proposal, requirements-to-tests matrix, 22-persona
+  independent review, GitHub issue sync, and acceptance packet.
+  Explicit exclusions: no implementation, no migrations, no code,
+  no issue/milestone closures, no merges. All deliverables carry
+  PROPOSED status; 6 discrete Brian decisions (B-01..B-06) logged
+  in M03_REQUIREMENTS.md and DECISION_LEDGER D-17..D-21.
+- **Evidence:** PR #56 merge da48b2b; M02 milestone closed;
+  docs/requirements/M03_REQUIREMENTS.md, docs/architecture/
+  M03_ARCHITECTURE.md, docs/testing/M03_TEST_MATRIX.md,
+  docs/personas/DEVIN-024_GOVERNANCE_REVIEW.md; CONTROL_LOG
+  CTRL-042..044.

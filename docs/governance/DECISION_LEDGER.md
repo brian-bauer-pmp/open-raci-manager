@@ -25,5 +25,12 @@ in place; this is the index.
 | D-15 | M02 milestone closure | Brian | After gates/decisions resolve | **DEFERRED (APPROVED)** — M02 stays open until required gates/decisions resolved; audit v0.3 CONDITIONAL GO stands as readiness evidence | DEVIN-017/018/019 audits | Milestone progression |
 | D-16 | Real-world accessibility UAT participant recruitment | Brian | M04/M07 | OPEN — noted DEVIN-017 | UAT_PLAN, a11y addendum | UAT evidence authenticity |
 
+| D-17 | M03 format scope (XLSX+ODS vs +CSV vs XLSX-only) | Brian | Before M03 implementation | OPEN — M03_REQUIREMENTS B-01 | issue #4, M03_REQUIREMENTS | REQ-01..04 |
+| D-18 | ODS parser library (ezodf vs odfpy vs pandas+odf) | Brian | Before M03 implementation | OPEN — M03_REQUIREMENTS B-02; Devin rec: odfpy (Apache-2.0, maintained); ezodf GPL-family/stale risk flagged | M03_ARCHITECTURE §6 | REQ-02/17 |
+| D-19 | Import file storage location/interface | Brian | M03 implementation | OPEN — M03_REQUIREMENTS B-03; rec: local staging dir behind interface pending D-07 | M03_REQUIREMENTS B-03 | REQ-23 |
+| D-20 | Match-suggestion depth in M03 (records-only vs auto-suggest) | Brian | M03 implementation | OPEN — M03_REQUIREMENTS B-04; rec: records+contract only (workflow M05) | #17 (M05), M03_REQUIREMENTS B-04 | REQ-11/12 |
+| D-21 | Upload resource-limit defaults (size/rows/cols/timeout) | Brian | M03 implementation | OPEN — M03_REQUIREMENTS B-06; rec: 10MB/50k rows proposed, Brian ratifies | SECURITY_SCALABILITY P-targets; D-06 adjacent | REQ-21/28 |
+| D-22 | Retention of uploaded source import files | Brian (+legal) | Before production imports | OPEN — inherits D-02/#51; REQ-22 BLOCKED on it | #51, PRIVACY_RETENTION_PACKET | REQ-22, PRIV-01..04 |
+
 **Rule:** status changes require Brian's written decision +
 CONTROL_LOG entry. Devin updates Status/Evidence columns only.

@@ -244,3 +244,17 @@
   33 open issues (was misstated as 30); #23 added, #42
   classified KEEP OPEN, #22 → scope-limited CLOSE, #47 SPLIT.
   Tallies reconcile 4/1/12/16=33. Applied to PR #50; no closures.
+
+- DEVIN-024 (M03 requirements/architecture/persona review):
+  branch `docs/devin-024-m03-planning` from main @ da48b2b
+  (PR #56 merged; M02 closed — verified). WP1: M03_REQUIREMENTS.md
+  — 29 PROPOSED requirements, 8 areas, unique IDs, ACs/negatives/
+  deps/risks/test-map/persona-owner per row. WP2:
+  M03_ARCHITECTURE.md — module boundaries, canonical row model,
+  import state machine, error taxonomy, security controls,
+  Mermaid diagrams; ezodf license risk flagged (recommend odfpy).
+  WP3: M03_TEST_MATRIX.md — ~120 PLANNED cases D1/D2/D3, fixture
+  corpus plan; 0 M03 tests executed. WP4: 22-persona review —
+  8 PASS / 14 CONDITIONAL / 0 FAIL. WP5: #4/#16/#17 comments +
+  governance sync. Planning only — no implementation, no closures.
+  PR pending.

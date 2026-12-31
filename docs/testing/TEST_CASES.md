@@ -114,3 +114,16 @@ TESTABLE until their milestones:
 
 These IDs are reserved placeholders; promote to full test-case
 definitions when their milestone scope is authorized.
+
+## DEVIN-024 additions — M03 planned test cases
+
+No new executable test cases (docs-only cycle). M03 acceptance
+tests are fully enumerated as PLANNED in
+`docs/testing/M03_TEST_MATRIX.md` (~120 cases across D1/D2/D3:
+TPL/FIX/MAP/VAL/NEG/JOB/AUD/MAT/API/IMM/BND/EXP/RT/SEC/PRIV/
+UX/A11Y/PERF/DOC/AUTHZ families). Status: **PLANNED — none
+executed**; promotion to executable cases occurs only after
+Brian authorizes M03 implementation. PRIV-01..04-style
+retention tests remain gated on #51; PERF thresholds gated on
+D-06. Placeholder reservation only — IDs are not yet bound to
+test functions.

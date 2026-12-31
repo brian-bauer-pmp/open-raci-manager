@@ -1,6 +1,10 @@
 # M03 PLANNING PACKET — Spreadsheet Integration
-Version: 0.1 | Status: PLANNING ONLY — nothing implemented |
+Version: 0.2 | Status: PLANNING ONLY — nothing implemented |
 Owner: Brian Bauer | Prepared by: Devin | Date: 2026-12-31
+**Update (DEVIN-024):** elaborated into M03_REQUIREMENTS.md
+(29 REQs), M03_ARCHITECTURE.md, M03_TEST_MATRIX.md, and
+M03_ACCEPTANCE_PACKET.md — see those for detail; this packet
+remains the milestone-level summary.
 Baseline: `main` @ 9f3e7ba (M02 CLOSED — milestone #2, 18/18
 issues closed). Scope: DEVIN-023 WP3 — **planning handoff
 only**. Every requirement/decision below is **PROPOSED** until

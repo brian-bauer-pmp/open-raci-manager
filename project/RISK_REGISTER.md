@@ -30,6 +30,7 @@ policy-level and remain open until exercised in application code.
 | R-19 | Migration 0004 downgrade fails loudly if multi-scope grants exist | Low | Low | MITIGATED — by design (loud failure, not silent privilege change); documented in migration + DATA_MODEL_M02 | Devin |
 | R-20 | Public repo has no LICENSE — default copyright = all rights reserved; unclear reuse/contribution terms | Medium | Medium | OPEN — legal decision reserved to Brian; issue filed (DEVIN-016); Devin must not choose a license | Brian |
 | R-21 | Documentation drift (stale statuses, missing index entries, unrecorded approvals) | Medium | Medium | MONITORING — first instance found+fixed in DEVIN-016 (ROADMAP M01/M02 statuses, ADR-005 open-input); mitigated by AGILE_DOCUMENTATION_INVENTORY + per-cycle sync rule | Devin → Brian |
+| R-22 | M03 spreadsheet import risks (hostile files, data loss, retention) | Medium | High | PLANNING — DEVIN-024 produced M03_REQUIREMENTS (29 REQs, risk-mapped) + M03_ARCHITECTURE + M03_TEST_MATRIX; all mitigations PROPOSED pending Brian authorization; sub-risks tracked per requirement (R-M03-01..18) | Brian → Devin |
 
 ## Detailed review
 
@@ -306,3 +307,11 @@ contexts=[validate,pytest] on main; merge-gate risk resolved
 reduces documentation-drift risk; remaining risks are the
 standing open decisions (#51/#52/#36/#37, D-05/06/07) — all
 tracked, none hidden.
+
+### Note (DEVIN-024)
+
+R-22 added: M03 planning risks now explicitly registered.
+Requirement-level risk IDs R-M03-01..18 live in
+M03_REQUIREMENTS.md and map to test IDs in M03_TEST_MATRIX.md.
+No new OPEN product risks; all M03 risks are PROPOSED pending
+Brian authorization (B-01..B-06 decisions).
