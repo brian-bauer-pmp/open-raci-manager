@@ -271,3 +271,23 @@ recommendations:
   race; no sleep-based timing.
 - **Evidence:** test_ownership_db.py (16 tests); TEST_EVIDENCE.md
   DEVIN-013-FIX; UI_QUALITY_CHECKLIST.md Cycle-2 matrix.
+
+## M02-IMPL-4: Cycle 3 scope + contract decisions (DEVIN-014)
+
+- **Date:** 2026-12-31
+- **Status:** Cycle-3 scope approved by Brian (DEVIN-014);
+  `/drafts` recommendation PENDING Brian ratification
+- **Decision:** (1) Admin foundations: users/roles + signatory
+  grants under scoped-U01 coverage (`app/auth/scope.py` ancestor
+  resolution); global resources require global U01; self-grant and
+  self-renewal denied; 90-day hard cap; >90-day extensions fail
+  CLOSED pending approver roster (OPEN). (2) Migration 0003:
+  `uq_signatory_grant` recreated NULLS NOT DISTINCT — closes a
+  real duplicate-global-grant hole. (3) `/drafts`: RECOMMEND
+  retaining matrix-scoped live draft; defer first-class `/drafts`
+  resources to M04 planning — no contract change made.
+  (4) OpenAPI snapshot contract test with reviewed-snapshot change
+  control. (5) `backend-tests.yml` CI added NON-REQUIRED per G9.
+- **Evidence:** routes_admin.py, scope.py, migration 0003,
+  test_admin_api.py (16), test_openapi_contract.py,
+  openapi.snapshot.json, TEST_EVIDENCE.md DEVIN-014.

@@ -195,3 +195,39 @@ Each persona appears exactly once. (Correction note: an earlier
 narrative summary reported "10 PASS / 11 CONDITIONAL" — the
 authoritative table above is the reconciled record; the Cycle-1
 matrix above remains unchanged at 1/15/5.)
+
+## M02 Cycle-3 simulated review — 21 personas (admin/API scope)
+
+Cycle-3 scope: user/role + signatory-grant admin APIs, grant
+uniqueness migration, OpenAPI contract test, non-required CI,
+token fix. No new UI. Reviewer type: **SIMULATED — not UAT**.
+UI-dependent obligations remain governed by the Cycle-1 matrix.
+
+| Persona | Focus | Verdict | Evidence | Residual concern | Severity | Remediation | Milestone |
+|---|---|---|---|---|---|---|---|
+| U01 Administrator | Admin APIs | PASS | users/roles + signatory-grant endpoints implemented; scoped coverage, self-grant/self-renewal denial, 90-day cap, audit events — 16 tests | — | — | — | — |
+| U02 Executive | Audit/denial | PASS | U02 audit summary retained; admin endpoints correctly 403 | — | — | — | — |
+| U03 Reader | Denial coverage | PASS | 403 on all admin endpoints tested | — | — | — | — |
+| U04 Contributor | Role/grant model | CONDITIONAL | U04 role grantable via API; no draft-edit workflow | Draft-edit + signatory UX unspecified | High | M04/M06 | M04/M06 |
+| P01 Principal TPM | Governance | PASS | Ledger/traceability/decision log synced | — | — | — | — |
+| P02 Senior PM | Status honesty | PASS | Cycle-3 scope/status accurate | — | — | — | — |
+| P03 Engineering Manager | Schema/API quality | PASS | 0003 verified up/down/up + full chain; scope module clean; ApiError separation | user_roles single-scope limitation documented | Low | Schema change under control if needed | M04+ |
+| P04 PMO/Governance Director | Approval entities | CONDITIONAL | Quorum policy data model unchanged; >90d grants fail CLOSED | Approver roster OPEN; quorum service M06 | Medium | M06 | M06 |
+| P05 Data Migration Architect | Import readiness | CONDITIONAL | Unchanged; M03 scope | — | — | M03–M05 | M03–M05 |
+| P06 Business Systems Analyst | Error contract | CONDITIONAL | problem+json consistent on new endpoints; request_id present | Form UX absent | Low | M04 | M04 |
+| P07 Security Architect | Authz/DB guards | PASS | Scoped-U01 coverage (no escalation), self-grant CHECK + API denial, NULLS NOT DISTINCT fix, fail-closed >90d, least-privilege intact | Denial auditing on admin endpoints not yet implemented | Medium | Add denial audit events | M04+ |
+| P08 UX/Accessibility Architect | A11y tokens | CONDITIONAL | Dark-scheme high-contrast override fixed (was applying light values on dark bg) | WCAG AA still UNMEASURED | High | axe + manual AT M04 | M04 |
+| P09 AI Orchestration Architect | AI boundary | PASS | No AI surface; disabled-by-default preserved | — | — | — | — |
+| P10 DevSecOps Architect | CI/ops | PASS | Non-required backend-tests.yml added per G9 (disposable PG, synthetic data, contents:read); validate still sole required check | Workflow unproven until first CI run on PR | Medium | Verify run on Cycle-3 PR; keep non-required | M02 |
+| P11 OSS Maintainer | Deps/licenses | PASS | No new deps; pinned requirements unchanged | — | — | — | — |
+| P12 Frontend Experience Architect | Token foundations | CONDITIONAL | Dark high-contrast fix; build PASS; measurable gates still M04/M07 | UI quality unmeasurable at scaffold stage | Medium | Defined gates M04/M07 | M04/M07 |
+| V01 TPM Governance Auditor | Evidence honesty | PASS | TEST_EVIDENCE records actual commands/counts; bug found+fixed honestly reported | — | — | — | — |
+| V02 Data Integrity Architect | DB enforcement | PASS | Grant uniqueness NULL hole found+fixed+proven; concurrency/immutability suites preserved (64 tests) | — | — | — | — |
+| V03 Security Auditor | Negative coverage | PASS | Extensive new negatives: escalation 403s, self-grant/self-renew 403, cap 422, dup 409, forged headers, cross-scope 403/404 | — | — | — | — |
+| V04 Accessibility/UX Auditor | A11y obligations | CONDITIONAL | Obligations preserved; token fix reviewed | Independent a11y audit owed M04 | High | Coordinate P08; axe+AT M04 | M04 |
+| V05 Release Assurance Director | Release gates | CONDITIONAL | Cycle-3 evidence complete; thresholds still OPEN | Brian-approved UI thresholds pending | Medium | Threshold approval + M07 plan | M07 |
+
+**Tally:** PASS 13 {U01, U02, U03, P01, P02, P03, P07, P09, P10,
+P11, V01, V02, V03} · CONDITIONAL 8 {U04, P04, P05, P06, P08, P12,
+V04, V05} · NOT YET TESTABLE 0 · FAIL 0. 13 + 8 = 21 ✓
+Each persona appears exactly once.

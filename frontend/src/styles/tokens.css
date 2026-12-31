@@ -53,6 +53,15 @@
   }
 }
 
+/* High-contrast + dark scheme: keep overrides legible on dark bg. */
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --color-border: #9aa3b0;
+    --color-text-muted: #c3cad6;
+    --color-focus: #8ab4f8;
+  }
+}
+
 @media (forced-colors: active) {
   :focus-visible {
     outline-color: Highlight;

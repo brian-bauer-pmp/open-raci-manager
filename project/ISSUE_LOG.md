@@ -92,3 +92,12 @@ limitation pinned as known M06 item, deterministic lock-contention
 test + 3-round barrier race (46/46 tests pass), authoritative
 Cycle-2 21-persona matrix (12 PASS / 9 CONDITIONAL). No scope
 expansion; no merge.
+
+
+**DEVIN-014 update (2026-12-31):** Cycle 3 authorized and in
+progress on `m02/foundation-cycle3` (baseline PR #28 merged,
+c67bddf). Delivered: user/role admin APIs + signatory-grant
+admin APIs under scoped-U01 coverage, migration 0003 grant
+uniqueness fix, OpenAPI snapshot contract test, non-required
+backend pytest CI workflow, /drafts decision recommendation.
+62/62 tests pass. PR pending Brian review; issues remain open.

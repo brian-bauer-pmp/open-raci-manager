@@ -121,8 +121,11 @@ class SignatoryGrant(Base):
         Uuid, ForeignKey("users.id"), nullable=True)
     revoke_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     __table_args__ = (
+        # NULLS NOT DISTINCT (migration 0003): global grants carry
+        # scope_id NULL and must still be unique per user+scope.
         UniqueConstraint("user_id", "scope_type", "scope_id",
-                         name="uq_signatory_grant"),
+                         name="uq_signatory_grant",
+                         postgresql_nulls_not_distinct=True),
     )
 
 
