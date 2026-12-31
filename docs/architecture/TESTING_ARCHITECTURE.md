@@ -34,6 +34,9 @@ P12 (Principal Frontend Experience and Interaction Architect) owns
 visual excellence, interaction quality, design-system consistency,
 and frontend responsiveness; P08/V04 retain WCAG 2.2 AA ownership —
 P12 reviews accessibility in coordination, never overrides it.
+The canonical rubric UI-01…UI-17, milestone gates, acceptance
+rules, and per-persona review matrix live in
+`docs/testing/UI_QUALITY_CHECKLIST.md`.
 
 - **M02 (now):** review frontend scaffold + proposed design-system
   architecture only. UI-only tests are **NOT YET TESTABLE** —

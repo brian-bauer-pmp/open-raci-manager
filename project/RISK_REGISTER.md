@@ -25,6 +25,7 @@ policy-level and remain open until exercised in application code.
 | R-14 | PR #8 unmerged — governance + M02 planning baseline not on `main` | High | High | RESOLVED 2026-12-31: PR #8 merged by Brian (merge 9c355b5, validate PASS); baseline verified on `main`; M01 milestone closed | — |
 | R-15 | M02 planning docs are PROPOSED; ~10 open decisions (Q1–Q10) could stall implementation | Medium | Medium | MITIGATED 2026-12-30 (DEVIN-009): Brian approved all ten directional choices (crosswalk doc). Residual OPEN sub-decisions: retention durations, perf numbers, quorum default, production platform, IdP/KMS products — tracked in M02_DECISION_PACKAGE §12 | Brian |
 | R-16 | Frontend UI quality/performance unmeasured; scaffold-only in Cycle 1 | Medium | Medium | OPEN — P12 addendum (DEVIN-012): UI tests honestly marked NOT YET TESTABLE until M04; Core Web Vitals thresholds/environments still OPEN for M07 | Devin → Brian (thresholds) |
+| R-17 | Test-teardown disables immutability triggers via owner role | Low | Medium | MITIGATED 2026-12-31 (DEVIN-012 addendum): `raci_app` proven denied `session_replication_role`; `_assert_disposable_owner_db` refuses remote/non-dev DBs; triggers unweakened; test-harness only | Devin |
 
 ## Detailed review
 
@@ -186,3 +187,18 @@ policy-level and remain open until exercised in application code.
   late; thresholds need Brian approval before M07.
 - **Recommendation:** define UI thresholds at M04 planning; keep
   R-16 open until M07 evidence exists.
+
+### R-17 — Test-teardown trigger bypass via owner role — MITIGATED (DEVIN-012 addendum)
+
+- **Finding:** `tests/conftest.py` cleanup disables immutability
+  triggers via `session_replication_role='replica'` as
+  `raci_owner` (docker dev superuser) to delete fixture rows.
+- **Evidence:** `raci_app` SET replica → DENIED (verified);
+  `_assert_disposable_owner_db()` refuses non-local hosts and
+  non-dev/test DB names (verified against remote URL);
+  app/production code contains no such statement; triggers not
+  weakened; cleanup gated behind `RUN_DB_TESTS=1`.
+- **Residual risk:** Low — bypass is test-harness-only and
+  double-guarded; revisit with per-test schema provisioning at M06+.
+- **Recommendation:** keep guard; never reuse owner credentials
+  outside disposable local dev/test databases.

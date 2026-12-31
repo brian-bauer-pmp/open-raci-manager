@@ -221,3 +221,18 @@ recommendations:
   M04/M07 with thresholds/environments still OPEN.
 - **Evidence:** SME_PERSONAS.md §P12; TESTING_ARCHITECTURE.md
   §Frontend experience quality gates; MILESTONES.md M02/M04/M07.
+
+## UIQ-1: UI quality rubric UI-01…17 + 21-persona review canonicalized (DEVIN-012 addendum)
+
+- **Date:** 2026-12-31
+- **Status:** Approved by Brian (addendum to DEVIN-012)
+- **Decision:** Canonical UI acceptance rubric (17 dimensions,
+  milestone gates M02/M03–M05/M04/M06/M07) and per-persona review
+  matrix recorded in `docs/testing/UI_QUALITY_CHECKLIST.md`;
+  linked from TESTING_ARCHITECTURE, TRACEABILITY, SME_PERSONAS,
+  M02 ledger. Verdicts limited to PASS/CONDITIONAL/FAIL/NOT YET
+  TESTABLE with evidence required for PASS. Test-cleanup
+  privilege bypass reviewed and guarded (R-17 MITIGATED).
+- **Evidence:** docs/testing/UI_QUALITY_CHECKLIST.md;
+  backend/tests/conftest.py guard; executed denial/remote-refusal
+  checks 2026-12-31.

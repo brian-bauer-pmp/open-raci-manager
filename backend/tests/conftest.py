@@ -22,6 +22,24 @@ OWNER_DB_URL = os.environ.get(
     "TEST_MIGRATION_DATABASE_URL",
     "postgresql+psycopg://raci_owner:dev-only-not-a-secret@localhost:5432/raci_dev")
 
+
+def _assert_disposable_owner_db(url: str) -> None:
+    """Guard for trigger-bypassing test cleanup: only ever allowed
+    against a LOCAL disposable dev/test database. Refuses remote
+    hosts and non-dev/test database names so the owner credential +
+    session_replication_role bypass can never touch a real DB."""
+    from sqlalchemy.engine import make_url
+    u = make_url(url)
+    host = u.host or ""
+    dbname = u.database or ""
+    if host not in ("localhost", "127.0.0.1", "::1"):
+        raise RuntimeError(
+            f"test cleanup refused: owner DB host {host!r} is not local")
+    if not ("test" in dbname or "dev" in dbname):
+        raise RuntimeError(
+            f"test cleanup refused: database {dbname!r} is not a "
+            "disposable dev/test database")
+
 requires_db = pytest.mark.skipif(
     not os.environ.get("RUN_DB_TESTS"),
     reason="set RUN_DB_TESTS=1 with a migrated Postgres to run")
@@ -42,6 +60,8 @@ def seed(db: Session):
     """Synthetic fixture: org -> project, U01 admin user, persons."""
     # Immutability triggers block raci_app deletes by design; test
     # cleanup runs as owner with triggers disabled for the session.
+    # Guarded: local disposable DBs only (see _assert_disposable_owner_db).
+    _assert_disposable_owner_db(OWNER_DB_URL)
     owner_engine = create_engine(OWNER_DB_URL)
     with owner_engine.begin() as conn:
         conn.execute(text("SET session_replication_role = 'replica'"))

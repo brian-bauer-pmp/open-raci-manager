@@ -142,3 +142,6 @@ spreadsheet processing, GUI workflows, deployment, merges.
   E2E, Core Web Vitals) defined in TESTING_ARCHITECTURE.md for
   M02/M04/M07. M02 scope = scaffold + design-system review only;
   UI tests marked NOT YET TESTABLE.
+- UI-01…UI-17 rubric + 21-persona Cycle-1 review matrix +
+  test-cleanup isolation review:
+  `docs/testing/UI_QUALITY_CHECKLIST.md`.

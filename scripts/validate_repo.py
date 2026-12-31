@@ -72,6 +72,7 @@ REQUIRED_FILES = [
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
     "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
     "docs/testing/M02_PLANNING_LEDGER.md",
+    "docs/testing/UI_QUALITY_CHECKLIST.md",
     "roadmap/ROADMAP.md",
     "roadmap/MILESTONES.md",
     "project/ISSUE_LOG.md",
@@ -110,6 +111,7 @@ STATUS_LABELLED = [
     "docs/testing/AI_SAFETY_TEST_PLAN.md",
     "docs/testing/MILESTONE_ACCEPTANCE_LEDGER.md",
     "docs/testing/M02_PLANNING_LEDGER.md",
+    "docs/testing/UI_QUALITY_CHECKLIST.md",
     "docs/governance/MILESTONE_COMPLETION_POLICY.md",
     "roadmap/ROADMAP.md",
 ]

@@ -363,3 +363,30 @@
 - Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99
   untraced) **DETECTED**; `bad-persona` (+U09) **DETECTED**
   (2 findings); live-tree control **PASS**.
+
+
+### DEVIN-012-ADD2-D1/D2/D3 — UI checklist addendum validation
+- Date: 2026-12-31 (UTC ~01:5x)
+- Commands: `python scripts/validate_repo.py`;
+  `python scripts/validate_docs.py --category D2`;
+  `python scripts/validate_docs.py --category D3`
+- Actual: **PASS / PASS / PASS**
+- `UI_QUALITY_CHECKLIST.md` added to REQUIRED_FILES +
+  STATUS_LABELLED in validate_repo.py.
+
+### DEVIN-012-ADD2-NEG — isolated-fixture negative tests
+- Method: temp fixture trees via `DEVIN_REPO_ROOT`; real files
+  untouched.
+- Results: `bad-req` (+FR-99) **DETECTED**; `bad-test` (+AUTH-99)
+  **DETECTED**; `bad-persona` (+U09) **DETECTED** (2 findings);
+  live-tree control **PASS**.
+
+### DEVIN-012-ADD2-T — regression + cleanup-isolation checks
+- `RUN_DB_TESTS=1 pytest tests -q`: **20 passed** (conftest guard
+  added; suite still green).
+- `raci_app` `SET session_replication_role='replica'`: **DENIED**
+  (ProgrammingError). `raci_owner`: allowed (dev superuser).
+- `TEST_MIGRATION_DATABASE_URL=…@db.example.com/prod` cleanup:
+  **REFUSED** by `_assert_disposable_owner_db` (RuntimeError
+  before connect). Evidence: UI_QUALITY_CHECKLIST.md §test-cleanup
+  review; risk R-17 MITIGATED.

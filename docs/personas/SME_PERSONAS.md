@@ -212,7 +212,8 @@ applicable milestones (M01–M07).
   Core Web Vitals + usability evidence).
 - **Required evidence:** design-system architecture review
   (M02); visual-regression + responsive + E2E + Web Vitals results
-  with environments/thresholds (M04/M07).
+  with environments/thresholds (M04/M07). Rubric UI-01…17 and the
+  per-persona review matrix: `docs/testing/UI_QUALITY_CHECKLIST.md`.
 - **Milestones:** M02 (scaffold/design-system review), M04 (UI
   implementation gates), M07 (measured performance + usability).
 
