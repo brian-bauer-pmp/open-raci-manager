@@ -173,3 +173,23 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
   75-test suite (not re-run separately this docs-only cycle;
   last full local run 75/75 DEVIN-018).
 - **Control IDs:** CTRL-020, CTRL-021, CTRL-022.
+
+## DEVIN-020 execution record (M02 final acceptance + issue review)
+
+- **Scope:** docs/governance only — WP1 closure recommendations
+  + all-issue acceptance review (30 issues, per-persona
+  applicability/verdicts), WP2 D-04 re-verification, WP3 M02
+  acceptance packet, WP4 22-persona review, Project #4 status
+  mutations (#35/#43/#45/#22 → Brian Review).
+- **Categories:** D1 (issue inventory completeness vs `gh issue
+  list` + Project #4 states, branch-protection state, unique
+  IDs), D2 (acceptance evidence matches deliverables, persona
+  applicability rationale, milestone boundaries), D3
+  (acceptance criterion → evidence → test → decision → PR
+  traceability), negatives (CONDITIONAL-persona issue, unmet-AC
+  issue, deferred milestone, missing approval — all must be
+  rejected from Brian Review; positive fixture must pass).
+- **N/A:** unit/integration/security/concurrency/a11y/perf — no
+  executable change; pytest not re-run locally (docs-only; last
+  75/75 DEVIN-018; CI pytest executes on this PR).
+- **Control IDs:** CTRL-023, CTRL-024, CTRL-025.

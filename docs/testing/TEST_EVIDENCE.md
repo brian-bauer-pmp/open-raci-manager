@@ -776,3 +776,25 @@ last verified 75/75 in DEVIN-018 at 11.72s); CI pytest job
 executes on this PR. No protection settings were weakened —
 the PUT attempt failed closed (404) and GET confirms
 validate-only requirement intact.
+
+## DEVIN-020 — M02 final acceptance evidence (UTC 2026-12-31)
+
+Baseline: PR #49 MERGED verified (`gh pr view 49` → mergeCommit
+b25eae41026dff858f00cb05bf3e693e33ddb375, mergedAt
+2026-12-31T17:05:40Z); branch from origin/main @ b25eae4.
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 49 --json state,mergeCommit,mergedAt` | MERGED / b25eae4 |
+| Issue inventory | `gh issue list --state open --limit 60 --json number,title,body` | 30 open issues; bodies captured verbatim for AC citation |
+| Project states | `gh project item-list 4 --format json` | statuses verified per issue before review |
+| Branch protection | `gh api .../branches/main/protection` | contexts=["validate"], strict=false, enforce_admins=true — UNCHANGED |
+| D-04 apply attempt | `gh api -X PUT .../required_status_checks` | **404 again** — token scope; not bypassed |
+| CI contexts @ b25eae4 | `gh api .../commits/b25eae4/check-runs` | validate: success, pytest: success |
+| Parity | `python scripts/check_persona_matrix_parity.py` | PASS |
+| D1/D2/D3 | validate_repo.py + validate_docs.py D2/D3 | PASS / PASS / PASS |
+| Negative fixtures | review-gate rejections per ALL_ISSUE_ACCEPTANCE_REVIEW §negatives | #47 (X02 CONDITIONAL), #3 (unmet AC), #31 (deferred), #42 (missing approval) all rejected; #35 positive confirmed |
+| Project mutations | `gh project item-edit` ×4 + `gh issue comment` ×4 | #35/#43/#45/#22 → Brian Review; comments posted |
+
+Notes: no issue closed; no milestone touched; protection not
+weakened (PUT failed closed; GET confirms validate-only).
