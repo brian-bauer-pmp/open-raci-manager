@@ -131,3 +131,44 @@ Problem details: `type`, `title`, `status`, `detail`,
 
 OpenAPI 3.1 spec generated from FastAPI; schema snapshot tests
 (contract tests, T2) in CI; breaking changes require `/api/v2/`.
+
+## Implementation status (DEVIN-013 / Cycle 2)
+
+Implemented and verified (`backend/app/api/`, tests in
+`backend/tests/`):
+
+| Contract endpoint | Implementation | Status |
+|-------------------|----------------|--------|
+| GET /health, /ready | routes_health | Implemented (liveness/readiness) |
+| GET /matrices | `GET /api/v1/matrices` + `limit`/`offset` pagination, scope-filtered | Implemented; pagination added C2 |
+| POST /matrices | `POST /api/v1/matrices` (U01) | Implemented |
+| GET /matrices/{id} | `GET /api/v1/matrices/{id}` (scope-checked, 404 no-leak) | Implemented |
+| Rows/assignments | `POST /matrices/{id}/rows`, `PUT /rows/{rid}/assignments` | Implemented (draft-layer; contract's `/drafts/*` abstraction maps to live rows — see deviation) |
+| Publish | `POST /api/v1/matrices/{id}/publish` `{expected_version}` | Implemented (atomic, 409 stale) |
+| GET versions | `GET /matrices/{id}/versions`, `GET /versions/{vid}` | Implemented |
+| GET /audit/events | `GET /api/v1/audit/events` — U01 full, U02 summary (no actor id), filters + pagination | Implemented C2 |
+
+**Documented deviations (Cycle-3 alignment candidates):**
+- Contract models drafts as first-class `/drafts/{did}` resources;
+  implementation uses the matrix's live rows as the working draft
+  (per DATA_MODEL_M02). Publish path is
+  `/matrices/{id}/publish`, not `/drafts/{did}/publish`.
+- `POST /matrices` contract allows U04 draft creation; currently
+  U01 only (U04 draft-edit scope deferred).
+- Auth (`/auth/*`), users, transfers, imports/exports,
+  reconciliation, reports, preferences endpoints: **not yet
+  implemented** (later cycles; entities exist for transfers since
+  migration 0002).
+
+**Error model:** all errors return `application/problem+json`
+with `type/title/status/detail/request_id`; `X-Request-Id` header
+correlates. Validation errors → 422 problem+json (verified).
+Status codes verified: 401 unauthenticated, 403 forbidden,
+404 not-found/no-leak, 409 conflict (stale version, duplicate A,
+duplicate seq), 422 validation/publish-rule.
+
+**Idempotency:** `PUT /rows/{rid}/assignments` is naturally
+idempotent (upsert on (row,person)). Publish is intentionally
+non-idempotent — each call creates a new version guarded by
+`expected_version`; retries with the same expected_version after
+success correctly return 409 (client must refetch).

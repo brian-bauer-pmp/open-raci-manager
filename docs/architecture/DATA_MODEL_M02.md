@@ -248,6 +248,14 @@ approval_requests(      -- D2: one request PER revision; immutable
   routed_by uuid FK->users,
   routed_at timestamptz,
   UNIQUE (transfer_id, revision)  -- one live request per revision
+  -- IMPLEMENTED (0002): approval_request_guard trigger freezes ALL
+  -- non-status columns on UPDATE and denies DELETE; status values
+  -- limited by CHECK. KNOWN LIMITATION (M02-IMPL-3): routed_by /
+  -- routed_at are non-status columns, so they are frozen at INSERT —
+  -- the M06 transfer service must populate them at request creation
+  -- or the guard must be revised under change control. Status
+  -- transition VALIDITY (which status may follow which) is a
+  -- service-layer concern deferred to M06.
 )
 
 approval_policies(      -- D2/D4: configurable quorum policy
@@ -276,9 +284,10 @@ signatures(
   approval_request_id uuid NOT NULL
     REFERENCES approval_requests(id),
   revision int NOT NULL,          -- D2: denormalized exact-revision
-                                  -- binding; must equal the request's
-                                  -- revision (composite FK ideal;
-                                  -- enforced in service + test)
+                                  -- binding; composite FK to
+                                  -- approval_requests(id, revision)
+                                  -- enforces match at DB boundary
+                                  -- (implemented DEVIN-013/0002)
   comment text,
   signed_at timestamptz NOT NULL DEFAULT now(),  -- PR-21 timestamped
   UNIQUE (approval_request_id, signatory_user_id)
@@ -385,9 +394,11 @@ are design confirmations + proposed DB tests.
    concurrent-submit race yields exactly one success.
 
 **Remaining unresolved schema choices:** `persons` vs `users`
-merge; composite FK `(approval_request_id, revision)` on
-signatures (enforced in service + test for now); OIDC column
-names finalization.
+merge; OIDC column names finalization.
+*(RESOLVED DEVIN-013/Cycle 2: composite FK
+`(approval_request_id, revision) → approval_requests(id, revision)`
+implemented on `signatures` — see migration `0002` and
+`test_ownership_db.py` direct-DB tests.)*
 
 ## DEVIN-010 test specifications (D1–D3, synthetic data)
 

@@ -3,14 +3,14 @@ verify the data model. No ownership transfers, uploads, matching,
 reporting, or UI (later cycles)."""
 import uuid
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_principal
-from app.auth.permissions import require_role
+from app.auth.permissions import require_any_role, require_role
 from app.auth.principal import Principal, scope_allows
 from app.models.tables import (
     Assignment, AuditEvent, Person, Project, RaciMatrix, RaciRow,
@@ -85,10 +85,15 @@ def _can_view(principal: Principal, db: Session, m: RaciMatrix
 
 @router.get("/matrices")
 def list_matrices(principal: Principal = Depends(get_principal),
-                  db: Session = Depends(get_db)) -> dict:
-    items = [_matrix_out(m) for m in db.scalars(
-        select(RaciMatrix)).all() if _can_view(principal, db, m)]
-    return {"items": items}
+                  db: Session = Depends(get_db),
+                  limit: int = Query(50, ge=1, le=200),
+                  offset: int = Query(0, ge=0)) -> dict:
+    visible = [m for m in db.scalars(select(RaciMatrix)).all()
+               if _can_view(principal, db, m)]
+    return {"items": [_matrix_out(m)
+                      for m in visible[offset:offset + limit]],
+            "total": len(visible), "limit": limit,
+            "offset": offset}
 
 
 @router.get("/matrices/{matrix_id}")
@@ -180,7 +185,9 @@ def publish(matrix_id: uuid.UUID, body: PublishRequest,
 @router.get("/matrices/{matrix_id}/versions")
 def list_versions(matrix_id: uuid.UUID,
                   principal: Principal = Depends(get_principal),
-                  db: Session = Depends(get_db)) -> dict:
+                  db: Session = Depends(get_db),
+                  limit: int = Query(50, ge=1, le=200),
+                  offset: int = Query(0, ge=0)) -> dict:
     m = db.get(RaciMatrix, matrix_id)
     if m is None or not _can_view(principal, db, m):
         raise PublishError(404, "Matrix not found")
@@ -188,7 +195,10 @@ def list_versions(matrix_id: uuid.UUID,
         select(RaciVersion).where(RaciVersion.matrix_id == matrix_id)
         .order_by(RaciVersion.version_no)).all()
     return {"items": [{"id": str(v.id), "version_no": v.version_no,
-                       "status": v.status} for v in versions]}
+                       "status": v.status}
+                      for v in versions[offset:offset + limit]],
+            "total": len(versions), "limit": limit,
+            "offset": offset}
 
 
 @router.get("/versions/{version_id}")
@@ -225,17 +235,28 @@ def get_version(version_id: uuid.UUID,
 def audit_events(entity_type: str | None = None,
                  entity_id: uuid.UUID | None = None,
                  principal: Principal = Depends(get_principal),
-                 db: Session = Depends(get_db)) -> dict:
-    require_role(principal, "U01")
+                 db: Session = Depends(get_db),
+                 limit: int = Query(100, ge=1, le=500),
+                 offset: int = Query(0, ge=0)) -> dict:
+    """U01: full audit view. U02: summary view (no actor identity)
+    per API_CONTRACTS."""
+    require_any_role(principal, "U01", "U02")
+    is_admin = any(r.code == "U01" and r.scope_type is None
+                   for r in principal.roles)
     q = select(AuditEvent).order_by(AuditEvent.created_at)
     if entity_type:
         q = q.where(AuditEvent.entity_type == entity_type)
     if entity_id:
         q = q.where(AuditEvent.entity_id == entity_id)
-    events = db.scalars(q.limit(500)).all()
-    return {"items": [
-        {"id": str(e.id), "action": e.action,
-         "entity_type": e.entity_type, "entity_id": str(e.entity_id),
-         "actor_user_id": str(e.actor_user_id) if e.actor_user_id
-         else None, "created_at": e.created_at.isoformat()}
-        for e in events]}
+    events = db.scalars(q.offset(offset).limit(limit)).all()
+    items = []
+    for e in events:
+        item = {"id": str(e.id), "action": e.action,
+                "entity_type": e.entity_type,
+                "entity_id": str(e.entity_id),
+                "created_at": e.created_at.isoformat()}
+        if is_admin:
+            item["actor_user_id"] = (str(e.actor_user_id)
+                                     if e.actor_user_id else None)
+        items.append(item)
+    return {"items": items, "limit": limit, "offset": offset}

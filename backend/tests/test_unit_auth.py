@@ -92,6 +92,29 @@ def test_signatory_grant_active_expired_revoked():
         p, "matrix", p.signatory_grants[2].scope_id) is None
 
 
+def test_signatory_grant_ancestor_scope():
+    """Org-scoped grant covers matrix target via ancestors;
+    sibling project does not (never widens)."""
+    org_id, proj_id, m_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    other_proj = uuid.uuid4()
+    p = Principal(
+        user_id=uuid.uuid4(), display_name="T",
+        signatory_grants=(_grant(scope_type="org", scope_id=org_id),))
+    ancestors = {("project", proj_id), ("org", org_id)}
+    assert active_signatory_grant(
+        p, "matrix", m_id, ancestor_ids=ancestors) is not None
+    # target outside the org's ancestor set -> denied
+    assert active_signatory_grant(
+        p, "matrix", m_id,
+        ancestor_ids={("project", other_proj),
+                      ("org", uuid.uuid4())}) is None
+    # global grant covers anything
+    p2 = Principal(
+        user_id=uuid.uuid4(), display_name="T",
+        signatory_grants=(_grant(scope_type="global", scope_id=None),))
+    assert active_signatory_grant(p2, "matrix", m_id) is not None
+
+
 def test_require_role_denies_missing():
     p = Principal(user_id=uuid.uuid4(), display_name="T",
                   roles=(RoleGrant("U03"),))

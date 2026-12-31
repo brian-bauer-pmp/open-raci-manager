@@ -146,3 +146,44 @@ spreadsheet processing, GUI workflows, deployment, merges.
 - UI-01…UI-17 rubric + 21-persona Cycle-1 review matrix +
   test-cleanup isolation review:
   `docs/testing/UI_QUALITY_CHECKLIST.md`.
+
+## DEVIN-013 — Implementation Cycle 2
+
+Authorized scope: authz/scope hardening, DB-level
+signature↔revision integrity, ownership-transfer foundation
+entities/migrations, transaction/concurrency robustness, API
+contract/error alignment, frontend design-token foundation,
+test-cleanup/migration safety, full test + docs evidence.
+NOT authorized: merges, M02 closure, M03–M07, deployment, full
+transfer workflows, spreadsheet processing, GUI.
+
+### Delivered on `m02/foundation-cycle2`
+
+- Migration `0002_ownership_foundation`: approval_policies
+  (G1 defaults 1 primary + owner accept + 0 secondary),
+  ownership_transfers, approval_requests (UNIQUE per
+  transfer+revision, status-only-update trigger), signatures
+  (composite FK `(approval_request_id, revision) →
+  approval_requests(id, revision)` — **closes the previously
+  documented service-only gap**), admin_reassignments
+  (initiator≠authorizer CHECK), user_preferences,
+  signatory_grants self-grant CHECK. Verified up/down/up.
+- Authz: sign/delegation grant ancestor-scope coverage (org grant
+  covers descendant targets, never widens); client claims still
+  never authority.
+- API: `X-Request-Id` + `request_id` in all problem+json errors;
+  limit/offset pagination on matrices, versions, audit; audit
+  U02 summary view (actor identity withheld); 401/403/404/409/422
+  problem+json verified.
+- Tests: 46/46 PASS (16 DB-boundary/concurrency + 3 API + 1 unit +
+  guard/authz remainder). Cycle-2 corrections (DEVIN-013 final):
+  per-field approval_request_guard freeze tests, explicit
+  cross-request signature-revision rejection, superseded-signature
+  binding test, deterministic FOR UPDATE NOWAIT lock-contention
+  proof + 3-round barrier race, authoritative 21-persona Cycle-2
+  matrix (PASS 12 / CONDITIONAL 9) in UI_QUALITY_CHECKLIST.md.
+  Known limitation recorded: routed_by/routed_at frozen at INSERT —
+  M06 must populate at creation or revise guard (DECISION_LOG
+  M02-IMPL-3).
+- Frontend: reduced-motion/contrast/forced-colors token
+  foundations; build PASS; UI checklist updated honestly.

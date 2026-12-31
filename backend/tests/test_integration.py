@@ -223,6 +223,59 @@ def test_app_role_cannot_bypass_immutability(client, db):
     db.rollback()
 
 
+def test_malformed_input_problem_json(client):
+    r = client.post("/api/v1/matrices",
+                    json={"project_id": "not-a-uuid", "name": ""},
+                    headers=_hdr(client, client.admin_id))
+    assert r.status_code == 422
+    assert r.headers["content-type"].startswith("application/problem+json")
+    body = r.json()
+    assert body["status"] == 422 and "request_id" in body
+    # request id also echoed as header
+    assert r.headers.get("x-request-id") == body["request_id"]
+
+
+def test_list_matrices_pagination(client, db, seed):
+    for i in range(3):
+        _mk_matrix(client, seed["project"].id)
+    r = client.get("/api/v1/matrices?limit=2&offset=1",
+                   headers=_hdr(client, client.admin_id))
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body["items"]) == 2 and body["total"] >= 3
+    assert body["limit"] == 2 and body["offset"] == 1
+    # invalid pagination -> problem+json 422
+    r = client.get("/api/v1/matrices?limit=0",
+                   headers=_hdr(client, client.admin_id))
+    assert r.status_code == 422
+
+
+def test_audit_u02_summary_view(client, db, seed):
+    # executive (U02) gets summary view without actor identity
+    from app.models.tables import User, UserRole, AppRole
+    exec_user = User(id=uuid.uuid4(), email="exec@example.test",
+                     display_name="Exec")
+    db.add(exec_user); db.flush()
+    db.merge(AppRole(code="U02"))
+    db.add(UserRole(user_id=exec_user.id, role_code="U02"))
+    db.commit()
+    # generate an audit event first (publish writes raci.publish)
+    mid, _ = _full_draft(client, seed)
+    client.post(f"/api/v1/matrices/{mid}/publish",
+                json={"expected_version": 1},
+                headers=_hdr(client, client.admin_id))
+    r = client.get("/api/v1/audit/events",
+                   headers=_hdr(client, str(exec_user.id)))
+    assert r.status_code == 200
+    items = r.json()["items"]
+    assert items, "expected audit events"
+    assert all("actor_user_id" not in i for i in items)
+    # reader (U03) still denied
+    r = client.get("/api/v1/audit/events",
+                   headers=_hdr(client, client.reader_id))
+    assert r.status_code == 403
+
+
 def test_expired_signatory_grant_denied(client, db, seed):
     from datetime import datetime, timedelta, timezone
     from app.models.tables import SignatoryGrant

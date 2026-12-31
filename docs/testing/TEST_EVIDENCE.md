@@ -425,3 +425,115 @@
 - `python scripts/validate_docs.py --category D3` → **PASS**
 - Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
   `bad-persona` DETECTED (2 findings); control PASS.
+
+
+### DEVIN-013-T — Cycle 2 backend suite (Docker Postgres 16)
+- Date: 2026-12-31 (UTC)
+- Setup: branch `m02/foundation-cycle2` from `main` @ fc3f245
+  (PR #27 merged); `alembic upgrade head` → `downgrade -1` →
+  `upgrade head` for migration 0002 — all clean.
+- Command: `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`
+- Actual: **42 passed, 0 failed** (was 26; +16 Cycle-2 tests)
+  - `test_ownership_db.py` (12): composite-FK exact-revision
+    accept/reject, signature insert-only, approval-request
+    status-only update + delete denial, duplicate (transfer,
+    revision) rejection, signatory self-grant CHECK, transfer
+    same-persons CHECK, admin-reassignment independence CHECK,
+    concurrent publish single-winner (threads, 409 loser),
+    duplicate version_no DB rejection.
+  - `test_integration.py` (+3): malformed input → problem+json
+    422 with request_id, pagination params + invalid-limit 422,
+    audit U02 summary view (no actor id) + U03 denied.
+  - `test_unit_auth.py` (+1): signatory grant ancestor-scope
+    coverage / no widening.
+- Concurrency note: `test_concurrent_publish_single_winner` uses
+  two threads + `SELECT ... FOR UPDATE`; exactly one commits,
+  loser gets PublishError 409; single raci_versions row remains.
+
+### DEVIN-013-FE — frontend rebuild after token additions
+- Command: `docker run node:20-alpine "npx tsc --noEmit && npm
+  run build"`
+- Actual: **PASS** (tsc clean; vite build OK). Added
+  prefers-reduced-motion / prefers-contrast / forced-colors
+  foundations only — no UI features.
+
+### DEVIN-013-D1/D2/D3 + negatives
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
+  `bad-persona` DETECTED (2 findings); control PASS.
+
+### DEVIN-013-FIX — final corrections verification (2026-12-31 UTC)
+
+Environment: Windows, Python 3.12.1, Docker Postgres 16
+(`raci-db` healthy), branch `m02/foundation-cycle2`.
+
+#### T1 — 21-persona reconciliation
+- Authoritative matrix: `UI_QUALITY_CHECKLIST.md` §M02 Cycle-2
+  simulated review — 21 rows, one verdict each. Tally verified by
+  count: PASS 12 {U01,U02,U03,P01,P02,P03,P07,P09,P11,V01,V02,V03};
+  CONDITIONAL 9 {U04,P04,P05,P06,P08,P10,P12,V04,V05}; FAIL 0.
+  Cycle-1 matrix unchanged (1/15/5). Prior narrative "10/11" was a
+  miscount — corrected record is the committed matrix.
+
+#### T2 — signature↔revision composite FK (direct DB)
+New/expanded tests in `test_ownership_db.py` (all PASS):
+- `test_signature_valid_revision_accepted` — (a) valid pair commits.
+- `test_signature_mismatched_revision_rejected` — (b) revision=2
+  signature on revision=1 request → IntegrityError.
+- `test_signature_cannot_bind_across_requests` — (c) signature keyed
+  to req1 claiming req2's revision → IntegrityError.
+- `test_superseded_signature_stays_bound_to_own_revision` — (e) rev1
+  signature remains bound to (req1,1); replay against req2@rev1
+  rejected; req2 collects its own rev2 signature. DB invariant
+  proven; end-to-end supersession service explicitly deferred M06.
+- `test_signatures_insert_only` — (d) UPDATE decision→reject and
+  DELETE both → DBAPIError (trigger + revoked privileges).
+
+#### T3 — approval_request_guard
+- `test_approval_request_status_only_update` — status transitions
+  among CHECK-allowed values permitted (pending→approved/returned/
+  superseded/canceled); EACH frozen field denied individually:
+  transfer_id, revision, required_signatory_ids,
+  owner_accept_required, routed_by, routed_at — all → DBAPIError
+  even alongside a legal status change; out-of-domain status value
+  → IntegrityError (CHECK).
+- `test_approval_request_delete_denied`,
+  `test_duplicate_request_revision_rejected` — still PASS.
+- `test_approval_request_routing_fields_frozen_limitation` — pins
+  CURRENT behavior: routed_by/routed_at cannot be set post-INSERT.
+  Recorded as known limitation → DECISION_LOG M02-IMPL-3; M06 must
+  populate at creation or revise guard under change control.
+  Status-transition VALIDITY matrix deferred to M06 state machine
+  (documented in test docstring + DATA_MODEL_M02).
+
+#### T4 — deterministic concurrency
+- NEW `test_matrix_row_lock_blocks_concurrent_publish`: holder tx
+  takes `SELECT ... FOR UPDATE` on raci_matrices (same lock
+  publish_matrix uses); contender `FOR UPDATE NOWAIT` → DBAPIError
+  (55P03) while held; after holder commits, FOR UPDATE succeeds.
+  Coordinates via threading.Events only — zero sleeps.
+- `test_concurrent_publish_single_winner`: 3 rounds, fresh matrix
+  per round, `threading.Barrier(2)` releases both publishers
+  simultaneously; bounded waits (barrier 10s, futures 30s). Each
+  round: exactly 1 winner (version_no=1), exactly 1 loser
+  (PublishError 409), exactly 1 raci_versions row.
+- Repeat runs: suite executed twice (see below); internal 3-round
+  repetition per run.
+
+#### Commands & results (UTC 2026-12-31 ~04:10–04:14)
+- `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest tests -q`
+  → **46 passed, 0 failed** (6.35s) — run 1
+- `RUN_DB_TESTS=1 RACI_DISPOSABLE_TEST_DB=1 pytest
+  tests/test_ownership_db.py -q` → **16 passed** (2.92s) — run 2
+  (repeat evidence for concurrency tests)
+- `python scripts/validate_repo.py` → **PASS**
+- `python scripts/validate_docs.py --category D2` → **PASS**
+- `python scripts/validate_docs.py --category D3` → **PASS**
+- Negative fixtures: `bad-req` DETECTED; `bad-test` DETECTED;
+  `bad-persona` DETECTED (2 findings); control PASS.
+- Cleanup guard unchanged: triple condition (marker=1 + local +
+  dev/test name); 5 guard tests still PASS; `raci_app` bypass
+  denial test still PASS. No trigger/privilege weakening —
+  corrections are test+docs only; zero migration changes.

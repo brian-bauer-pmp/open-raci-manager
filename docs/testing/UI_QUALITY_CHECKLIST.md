@@ -67,7 +67,7 @@ Source: `frontend/` on `m02/foundation-cycle1` (commit `7ca2657`+).
 |-------|----------|---------|
 | Semantic HTML | `src/App.tsx`: `<main>`, `<section aria-labelledby>`, `<h1>/<h2>` hierarchy, `role="alert"` on error | PASS (structure) |
 | Focus visibility | `src/styles/app.css`: `:focus-visible` outline using `--color-focus` token | PASS (mechanism present; visibility unverified visually) |
-| Design tokens | `src/styles/tokens.css`: semantic color/space/radius/font vars; light + `prefers-color-scheme: dark` | CONDITIONAL — tokens exist; contrast ratios UNMEASURED |
+| Design tokens | `src/styles/tokens.css`: semantic color/space/radius/font vars; light + dark + `prefers-contrast: more` + `forced-colors` + `prefers-reduced-motion` (added C2) | CONDITIONAL — tokens exist; contrast ratios UNMEASURED |
 | Loading/empty/error states | `App.tsx`: "checking…", "No matrices visible…", error `role="alert"` | CONDITIONAL — minimal states only; retry/validation/conflict states absent (M04) |
 | Build | `tsc --noEmit` + `vite build` via `node:20-alpine` — PASS | PASS |
 | Responsive behavior | No breakpoints/media queries beyond color scheme | **NOT YET TESTABLE** (M04) |
@@ -155,3 +155,43 @@ matches: PASS = {V01}; CONDITIONAL = {U01, P01, P02, P03, P06,
 P07, P08, P09, P10, P11, P12, V02, V03, V04, V05} (15);
 NOT YET TESTABLE = {U02, U03, U04, P04, P05} (5); FAIL = {} (0).
 1 + 15 + 5 + 0 = 21. ✓
+
+## M02 Cycle-2 simulated review — 21 personas (backend/foundation scope)
+
+Cycle-2 scope is backend/schema/API foundation — no new UI. This
+matrix assesses each persona against Cycle-2 deliverables only;
+UI-dependent obligations remain governed by the Cycle-1 matrix
+above and are NOT re-scored here. Reviewer type: **SIMULATED — not
+UAT**.
+
+| Persona | Focus | Verdict | Evidence | Residual concern | Severity | Remediation | Milestone |
+|---|---|---|---|---|---|---|---|
+| U01 Administrator | Authz scope, audit view | PASS | Global-scoped role+signatory grants tested; audit full view + 403 paths pass | — | — | — | — |
+| U02 Executive | Audit summary view | PASS | U02 summary endpoint implemented; actor identity withheld — tested | Published-only dashboard UX still absent | Medium | M04 read-only views | M04 |
+| U03 Reader | Cross-tenant denial | PASS | 404-no-leak retested post-Cycle-2 | — | — | — | — |
+| U04 Contributor | Signatory grant model | CONDITIONAL | Ancestor-scope grant coverage + expiry/revocation tested; self-grant CHECK at DB | Draft-edit + signatory UX workflow not built | High | M04/M06 per UI-06 | M04/M06 |
+| P01 Principal TPM | Governance/docs | PASS | Ledger, traceability, decision log synced for Cycle 2 | — | — | — | — |
+| P02 Senior PM | Roadmap honesty | PASS | Cycle-2 scope/status recorded accurately | — | — | — | — |
+| P03 Engineering Manager | Schema/migrations | PASS | 0002 up/down/up verified; constraints at DB boundary | — | — | — | — |
+| P04 PMO/Governance Director | Approval entities | CONDITIONAL | approval_policies/requests/signatures exist with constraints | Quorum-resolution service not built | Medium | M06 transfer workflow | M06 |
+| P05 Data Migration Architect | Import readiness | CONDITIONAL | Schema stable; import correctly absent | — | — | M03–M05 | M03–M05 |
+| P06 Business Systems Analyst | Error contract | CONDITIONAL | problem+json + request_id consistent; pagination bounds validated | Form-level UX absent | Low | M04 | M04 |
+| P07 Security Architect | Authz/DB guards | PASS | Self-grant CHECK, composite FK, triple-guard cleanup, fail-closed auth, least-privilege roles | pytest not yet a CI job (per G9) | Medium | CI job ≥M03 | M03 |
+| P08 UX/Accessibility Architect | A11y tokens | CONDITIONAL | reduced-motion/contrast/forced-colors tokens added; contrast still UNMEASURED | WCAG AA unproven | High | axe + manual AT M04 | M04 |
+| P09 AI Orchestration Architect | AI boundary | PASS | No AI surface; disabled-by-default preserved | — | — | — | — |
+| P10 DevSecOps Architect | CI/ops | CONDITIONAL | `validate` CI PASS on PR #28; compose dev env stable | Backend pytest not in CI (G9 deferral) | Medium | Add job ≥M03 | M03 |
+| P11 OSS Maintainer | Deps/licenses | PASS | Pinned deps, lockfile committed | — | — | — | — |
+| P12 Frontend Experience Architect | Design tokens | CONDITIONAL | Token foundations extended; build PASS; measurable gates still M04/M07 | UI quality unmeasurable at scaffold stage | Medium | Defined gates M04/M07 | M04/M07 |
+| V01 TPM Governance Auditor | Evidence honesty | PASS | TEST_EVIDENCE records actual commands/results; no invented passes | — | — | — | — |
+| V02 Data Integrity Architect | DB enforcement | PASS | Composite FK, insert-only signatures, status-only guard, CHECK constraints — all direct-DB tested | routed_at freeze limitation documented for M06 | Low | Guard revision under change control | M06 |
+| V03 Security Auditor | Negative coverage | PASS | 401/403/404/409/422 + constraint violations executed | — | — | — | — |
+| V04 Accessibility/UX Auditor | A11y obligations | CONDITIONAL | Obligations preserved; no AT testing possible yet | Independent a11y audit owed M04 | High | Coordinate P08; axe+AT M04 | M04 |
+| V05 Release Assurance Director | Release gates | CONDITIONAL | Cycle-2 evidence complete; thresholds still OPEN | Brian-approved UI thresholds pending | Medium | Threshold approval + M07 plan | M07 |
+
+**Tally:** PASS 12 {U01, U02, U03, P01, P02, P03, P07, P09, P11,
+V01, V02, V03} · CONDITIONAL 9 {U04, P04, P05, P06, P08, P10, P12,
+V04, V05} · NOT YET TESTABLE 0 · FAIL 0. 12 + 9 = 21 ✓
+Each persona appears exactly once. (Correction note: an earlier
+narrative summary reported "10 PASS / 11 CONDITIONAL" — the
+authoritative table above is the reconciled record; the Cycle-1
+matrix above remains unchanged at 1/15/5.)

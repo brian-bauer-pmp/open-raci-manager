@@ -78,6 +78,18 @@ matrix whenever requirements, architecture, or tests change.
 | docs/architecture/M02_DECISION_CROSSWALK.md | Q1–Q10 approved meanings + open subdecisions | APPROVED (directional) |
 | docs/testing/M02_PLANNING_LEDGER.md | M02 planning acceptance tracking | PROPOSED/DRAFT |
 
+## M02 implementation artifacts (DEVIN-012/013 — Cycle 1/2)
+
+| Artifact | Covers requirements | Status |
+|----------|--------------------|--------|
+| `backend/alembic/versions/0001_foundation.py` | PR-01/02/04/20, FR-01…06 schema | Implemented + verified (up/down/up) |
+| `backend/alembic/versions/0002_ownership_foundation.py` | PR-08/09/10/21/22, FR-04/05 entities; composite signature↔revision FK | Implemented + verified |
+| `backend/app/services/publish.py` | FR-02 versioning, PR-01/20 immutability+concurrency | Implemented + tested |
+| `backend/app/auth/` (principal/identity/permissions) | FR-06, PR-11/24, SIGN grant model | Implemented + tested |
+| `backend/app/api/routes_*.py` | API_CONTRACTS implemented subset | Implemented + tested |
+| `backend/tests/` (42 tests) | T1/T2 + authz negatives + DB integrity + concurrency | PASS (local, RUN_DB_TESTS) |
+| `frontend/` scaffold + tokens | NFR-05 themes/fonts foundation | Scaffold; UI tests NOT YET TESTABLE |
+
 ## Persona → permission → test traceability
 
 | Persona | Key permissions | Prohibited actions | Test refs |

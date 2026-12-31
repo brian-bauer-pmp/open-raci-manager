@@ -64,7 +64,10 @@ the open request (see Signature requirements).
 - **Exact-revision binding:** each `approval_requests` row is
   UNIQUE per `(transfer_id, revision)` and immutable once routed.
   `signatures` carry a denormalized `revision` that must equal the
-  request's. Any material change → `current_revision++` → prior
+  request's — **DB-enforced** via composite FK
+  `(approval_request_id, revision) → approval_requests(id,
+  revision)` (migration `0002`, DEVIN-013). Any material change →
+  `current_revision++` → prior
   request auto-`superseded` → new request routed → all prior
   signatures invalid for the new revision (stale approvals cannot
   carry over).
