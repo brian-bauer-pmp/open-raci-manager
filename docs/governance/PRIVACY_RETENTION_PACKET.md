@@ -1,5 +1,5 @@
 # PRIVACY & RETENTION DECISION PACKET — Open RACI Manager
-Version: 0.1 | Status: PROPOSED — decision packet for Brian |
+Version: 0.2 | Status: DIRECTION APPROVED (Option A) — Brian DEVIN-019 WP1; durations/exceptions/legal specifics remain OPEN |
 Owner: Brian Bauer | Author: Devin with X02 (simulated review) |
 Date: 2026-12-31 | Linked: R-07, PRIV-01..04, AUDIT_RETENTION.md,
 SECURITY.md, GOVERNANCE_PRD NFR-02 | X02 verdict: CONDITIONAL

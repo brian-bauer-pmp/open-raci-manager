@@ -9,9 +9,9 @@ in place; this is the index.
 | ID | Decision | Owner | Needed by | Status | Evidence / artifact | Blocks |
 |---|---|---|---|---|---|---|
 | D-01 | LICENSE selection (legal) | Brian | Before public launch / M07 | OPEN — issue #36, R-20 | AGILE_DOCUMENTATION_INVENTORY §8 | Public reuse clarity; P11 CONDITIONAL |
-| D-02 | Retention durations + erasure mechanism per data class | Brian (+legal review) | M06 audit build; R-07 | OPEN — PRIVACY_RETENTION_PACKET.md recommends Option A | R-07, AUDIT_RETENTION.md, PRIV-01..04 | X02 PRIV tests; M06 |
-| D-03 | >90-day signatory-grant approver roster + model | Brian | Before any >90d renewal needed | OPEN — SIGNATORY_GRANT_DECISION_PACKET.md (recommend Option B) | G8 residual, R-15 | Long-duration grants (fail-closed today) |
-| D-04 | pytest CI required-check promotion + reliability threshold | Brian | ≥M03 per G9 (early promotion possible — CI_GATING_PROPOSAL.md) | OPEN — proposal + rollback documented; 12/12 green evidence | R-18, CI_GATING_PROPOSAL.md | Merge-gate strength |
+| D-02 | Retention durations + erasure mechanism per data class | Brian (+legal review) | M06 audit build; R-07 | **APPROVED DIRECTION — Option A** (time-based + archival); durations/exceptions/legal specifics OPEN | R-07, AUDIT_RETENTION.md, PRIV-01..04, PRIVACY_RETENTION_PACKET.md | X02 PRIV tests; M06 |
+| D-03 | >90-day signatory-grant approver roster + model | Brian | Before any >90d renewal needed | **APPROVED DIRECTION — Option B** (named roster + SoD); approver names/delegation/>90d impl OPEN | G8 residual, R-15, SIGNATORY_GRANT_DECISION_PACKET.md | Long-duration grants (fail-closed today) |
+| D-04 | pytest CI required-check promotion + reliability threshold | Brian | NOW — approved DEVIN-019 | **APPROVED — promotion directed**; gh api PUT → 404 (token scope); effective state unchanged pending Brian application; steps+rollback in CI_GATING_PROPOSAL.md | R-18, CI_GATING_PROPOSAL.md | Merge-gate strength |
 | D-05 | PRODUCT_GOAL measurable success metrics | Brian | M02 closure or M07 | OPEN — structure approved; candidates listed in PRODUCT_GOAL.md §metrics | DEVIN-017 decision 5 | Goal measurability |
 | D-06 | UI quality/performance thresholds (WCAG measures, Core Web Vitals) | Brian | M04 build / M07 release | OPEN — R-16 | UI_QUALITY_CHECKLIST, MILESTONES M07 | UI acceptance, release readiness |
 | D-07 | Deployment platform | Brian | M07 (or earlier if M06 ops needs) | OPEN | MILESTONES, inventory §9 | Ops runbook (#39), X03 reassessment |
@@ -22,7 +22,7 @@ in place; this is the index.
 | D-12 | Public CONTRIBUTING.md | Brian | M07 | OPEN — issue #41 | inventory §9 | External contribution |
 | D-13 | Backup/recovery runbook | Brian | After D-07 platform | OPEN — issue #39 | inventory §9 | Ops readiness |
 | D-14 | CHANGELOG/release-notes process | Brian | First release / M07 | OPEN — issue #38 | inventory §5 | Release traceability |
-| D-15 | M02 milestone closure | Brian | After this audit review | OPEN — M02_CLOSURE_READINESS_AUDIT v0.2 CONDITIONAL GO | DEVIN-017/018 audits | Milestone progression |
+| D-15 | M02 milestone closure | Brian | After gates/decisions resolve | **DEFERRED (APPROVED)** — M02 stays open until required gates/decisions resolved; audit v0.3 CONDITIONAL GO stands as readiness evidence | DEVIN-017/018/019 audits | Milestone progression |
 | D-16 | Real-world accessibility UAT participant recruitment | Brian | M04/M07 | OPEN — noted DEVIN-017 | UAT_PLAN, a11y addendum | UAT evidence authenticity |
 
 **Rule:** status changes require Brian's written decision +

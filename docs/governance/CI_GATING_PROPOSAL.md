@@ -1,5 +1,5 @@
 # CI GATING PROPOSAL — pytest required-check promotion
-Version: 0.1 | Status: PROPOSED — Brian approval required |
+Version: 0.2 | Status: APPROVED — Brian DEVIN-019 WP1 directed promotion; application blocked by token scope (404); Brian-facing steps below; effective state verified UNCHANGED |
 Owner: Brian Bauer | Author: Devin (DEVIN-018 work package A) |
 Date: 2026-12-31 | Linked: R-18, G9, TESTING_ARCHITECTURE.md
 
@@ -50,3 +50,36 @@ protection:
 - Runner outage could block merges once required — mitigated by
   `validate` remaining the fast gate and GitHub status incident
   visibility (R-09 precedent).
+
+## Brian-facing application steps (v0.2 — gh token lacks scope)
+
+Devin's `gh api -X PUT .../required_status_checks` returned
+**404 Not Found** — the Devin token cannot modify branch
+protection. Brian (repo admin) applies this manually:
+
+**Option 1 — GitHub UI:**
+Settings → Branches → `main` branch protection rule →
+"Require status checks to pass before merging" → add check
+**`pytest`** alongside existing **`validate`** → Save.
+
+**Option 2 — CLI (Brian's own auth):**
+```bash
+gh api -X PUT repos/brian-bauer-pmp/open-raci-manager/branches/main/protection/required_status_checks \
+  -H "Accept: application/vnd.github+json" \
+  --input - <<'JSON'
+{"strict": false, "checks": [{"context": "validate"}, {"context": "pytest"}]}
+JSON
+```
+
+**Verify effective state:**
+```bash
+gh api repos/brian-bauer-pmp/open-raci-manager/branches/main/protection \
+  --jq '.required_status_checks.contexts'   # expect ["validate","pytest"]
+```
+
+**Rollback:** same PUT with only `[{"context":"validate"}]`,
+or remove `pytest` in the UI. `validate` must always remain.
+
+**Effective state recorded 2026-12-31 (DEVIN-019):**
+`contexts=["validate"]`, `strict=false`, `enforce_admins=true`
+— promotion APPROVED but NOT YET EFFECTIVE until Brian applies.

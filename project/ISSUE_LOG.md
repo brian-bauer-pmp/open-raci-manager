@@ -180,3 +180,17 @@ required.
   template + metric candidates (PROPOSED), M02 audit v0.2
   (CONDITIONAL GO), 22-persona governance review (9P/13C/0F).
   Docs-only. New tracking issue filed; no closures; M02 open.
+
+- **DEVIN-019 (2026-12-31):** M02 final governance/docs cycle on
+  `docs/devin-019-m02-final-governance` (baseline main @
+  c431da6, PR #48 verified merged). WP1: Brian's DEVIN-018
+  decision approvals recorded — D-02 Option A direction, D-03
+  Option B direction, D-04 pytest promotion APPROVED (gh api
+  PUT → 404 token scope; effective state verified unchanged;
+  Brian-facing steps + rollback supplied), D-15 M02 closure
+  DEFERRED. WP2: ISSUE_DOCUMENTATION_COVERAGE.md — all 30 open
+  issues with artifact/req/test/risk/persona/dep/next/approval;
+  overlaps reconciled. WP3: audit v0.3 gate-by-gate
+  (8 PASS/8 CONDITIONAL/1 BLOCKED-license/1 DEFERRED-closure).
+  WP4: 22-persona review 9P/13C/0F. Docs-only; no closures;
+  M02 remains open (deferred per Brian).

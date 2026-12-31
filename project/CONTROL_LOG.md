@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 0.6 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 0.7 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -29,6 +29,9 @@ Version: 0.6 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 | CTRL-017 | DEVIN-018 WP-B: privacy/retention decision packet (10 data classes, Option A recommended) | PROPOSED — Brian decision D-02; no durations set | Devin+X02 (DEVIN-018 WP-B) | Pending — packet only | docs/governance/PRIVACY_RETENTION_PACKET.md | DEVIN-018 PR | 2026-12-31 | R-07 stays OPEN; PRIV-01..04 NOT YET TESTABLE |
 | CTRL-018 | DEVIN-018 WP-C: >90d signatory-grant approver-roster decision packet | PROPOSED — Brian decision D-03; fail-closed preserved | Devin (DEVIN-018 WP-C) | Pending — packet only; no approver created | docs/governance/SIGNATORY_GRANT_DECISION_PACKET.md | DEVIN-018 PR | 2026-12-31 | GRANT-01..03 fail-closed tests still green |
 | CTRL-019 | DEVIN-018 WP-D: decision ledger, retro template, metric candidates, M02 audit v0.2, 22-persona governance review | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-018 WP-D) | Pending — templates PROPOSED | docs/governance/{DECISION_LEDGER,RETROSPECTIVE_TEMPLATE}.md, PRODUCT_GOAL.md, M02_CLOSURE_READINESS_AUDIT.md v0.2, DEVIN-018_GOVERNANCE_REVIEW.md | DEVIN-018 PR | 2026-12-31 | 22-persona tally 9 PASS/13 CONDITIONAL/0 FAIL; M02 verdict CONDITIONAL GO |
+| CTRL-020 | Brian approvals: D-02 retention Option A direction; D-03 approver-roster Option B direction; D-15 M02 closure DEFERRED; DEVIN-018 conditional acceptance + PR #48 merge | APPROVED (directions) — specifics remain OPEN | Brian (DEVIN-019 instructions) | Brian's written DEVIN-019 instructions WP1 | DECISION_LEDGER D-02/D-03/D-15, PRIVACY_RETENTION_PACKET, SIGNATORY_GRANT_DECISION_PACKET, M02_CLOSURE_READINESS_AUDIT | PR #48 merge c431da6 + DEVIN-019 PR | 2026-12-31 | Durations/names/legal specifics still pending; fail-closed preserved |
+| CTRL-021 | D-04 APPROVED: promote `pytest` to required check retaining `validate` — application BLOCKED by token permissions (404); Brian-facing steps supplied | APPROVED — effective state UNCHANGED pending Brian application | Brian (DEVIN-019 WP1) | Brian's written approval; gh api PUT returned 404 (insufficient scope) | CI_GATING_PROPOSAL.md (steps+rollback), branch protection verified validate-only | n/a (no repo change) | 2026-12-31 | Effective state recorded: contexts=[validate], strict=false, enforce_admins=true |
+| CTRL-022 | DEVIN-019 issue-by-issue documentation coverage (30 open issues) + audit v0.3 + 22-persona review | IMPLEMENTED — awaiting Brian review | Devin (DEVIN-019 WP2–WP4) | n/a | docs/governance/ISSUE_DOCUMENTATION_COVERAGE.md, M02_CLOSURE_READINESS_AUDIT v0.3, DEVIN-019 persona review | DEVIN-019 PR | 2026-12-31 | No issue closed; overlaps reconciled (#43/#45, #19/#5, #22/#37, #4/#16) |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.
@@ -349,3 +352,37 @@ Use Git history as authoritative version control. Increment document version in 
   PROPOSED; only execution of authorized DEVIN-018.
 - **Commit SHA:** DEVIN-018 PR head.
 - **Final disposition:** IMPLEMENTED — awaiting Brian review.
+
+### CTRL-020..022 — DEVIN-019 governance finalization (detail)
+
+- **Date/time UTC:** 2026-12-31
+- **Description/reason:** Brian's DEVIN-019 authorization
+  (PR #48 verified merged c431da6) directed recording of
+  DEVIN-018 decision approvals, issue-by-issue documentation
+  coverage, audit v0.3, and 22-persona review.
+- **Requirement IDs:** GOV PRD FR-06/FR-07/FR-09; D-02/D-03/
+  D-04/D-15; R-07, R-16, R-18, G8/G9.
+- **GitHub issue/PR:** DEVIN-019 tracking issue; DEVIN-019 PR.
+- **Files/components:** DECISION_LEDGER.md (status updates),
+  CI_GATING_PROPOSAL.md (Brian-facing steps), packet status
+  headers, ISSUE_DOCUMENTATION_COVERAGE.md,
+  M02_CLOSURE_READINESS_AUDIT.md v0.3, DEVIN-019 review doc,
+  this file + tracking docs.
+- **Previous/new behavior:** D-02/D-03 were OPEN proposals →
+  APPROVED DIRECTION (specifics pending); D-04 APPROVED but
+  effective state unchanged (token 404 — Brian must apply);
+  D-15 M02 closure formally DEFERRED; issue docs ad hoc →
+  systematic 30-issue coverage matrix.
+- **Risk/security impact:** positive — decisions now have
+  provenance; pytest promotion pending could leave merge-gate
+  weaker longer (R-18 stays MONITORING until applied).
+- **Affected personas:** all 22 — review recorded.
+- **Tests added/modified:** none new automated; validators +
+  parity re-run; negatives re-executed.
+- **Test results:** see TEST_EVIDENCE DEVIN-019.
+- **Devin recommendation:** Brian apply pytest promotion via
+  supplied steps; decide remaining OPEN ledger items.
+- **Brian approval status/evidence:** APPROVED for WP1 items
+  (written DEVIN-019); WP2–WP4 IMPLEMENTED awaiting review.
+- **Commit SHA:** DEVIN-019 PR head.
+- **Final disposition:** APPROVED (WP1) / IMPLEMENTED (WP2–4).

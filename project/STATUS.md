@@ -189,3 +189,15 @@
   M02 audit v0.2 CONDITIONAL GO + 22-persona review (9P/13C).
   All decisions remain Brian's (D-01..D-16). Docs-only. PR
   pending; M02 NOT closed.
+
+- DEVIN-018 FINAL: PR #48 MERGED by Brian (c431da6,
+  2026-12-31T16:58:36Z).
+
+- DEVIN-019 (M02 final governance/docs, authorized post-merge):
+  branch `docs/devin-019-m02-final-governance`. Recorded Brian's
+  approvals: D-02 retention Option A direction, D-03 roster
+  Option B direction, D-04 pytest promotion APPROVED (token 404
+  — Brian must apply; steps supplied; effective state verified
+  unchanged), D-15 M02 closure DEFERRED. Delivered 30-issue
+  coverage matrix, audit v0.3 (8P/8C/1B/1D), 22-persona review
+  (9P/13C). Docs-only. PR pending; M02 open per Brian's deferral.

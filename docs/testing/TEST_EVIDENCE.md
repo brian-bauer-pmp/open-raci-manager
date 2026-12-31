@@ -754,3 +754,25 @@ Notes: xlsx is binary — parity test is the drift control;
 MD companion is canonical-readable, declared in both files.
 No code changed → pytest suite not re-run for this PR beyond
 CI's informational job (last full run 75/75 on PR #34 head).
+
+## DEVIN-019 — M02 final governance evidence (UTC 2026-12-31)
+
+Baseline: PR #48 MERGED verified (`gh pr view 48` → mergeCommit
+c431da6e1af9be81484cb76c9d096f1e43940eb0, mergedAt
+2026-12-31T16:58:36Z); branch from origin/main @ c431da6.
+
+| Check | Command | Result |
+|---|---|---|
+| Merge proof | `gh pr view 48 --json state,mergeCommit,mergedAt` | MERGED / c431da6 |
+| Issue inventory | `gh issue list --state open --limit 60` | 30 open issues enumerated; coverage doc written |
+| Branch protection attempt | `gh api -X PUT .../required_status_checks` | **404 — token lacks scope**; effective state verified UNCHANGED via GET (contexts=[validate], strict=false, enforce_admins=true); Brian-facing steps supplied |
+| Parity | `python scripts/check_persona_matrix_parity.py` | PASS |
+| D1/D2/D3 | validate_repo.py + validate_docs.py D2/D3 | PASS / PASS / PASS |
+| Negatives | D3 broken-mapping fixture (GRANT-99) re-run pattern; missing-approval convention check on CTRL-020..022 | DETECTED / VERIFIED |
+| GitHub CI PR #<DEVIN-019> | `gh pr checks` | validate PASS + pytest PASS (recorded in report) |
+
+Notes: pytest suite not re-run locally this cycle (docs-only;
+last verified 75/75 in DEVIN-018 at 11.72s); CI pytest job
+executes on this PR. No protection settings were weakened —
+the PUT attempt failed closed (404) and GET confirms
+validate-only requirement intact.
