@@ -28,15 +28,18 @@ Brian 2026-12-30; verified merged 2026-12-31.
 **Goal:** Finalize approved architecture and data model; deliver
 foundation implementation Cycle 1.
 
-**Status:** PLANNING COMPLETE + IMPLEMENTATION CYCLE 1 IN PROGRESS
-— Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved by Brian
-(DEVIN-009/010/011); baseline on `main` (PR #8, merge 9c355b5).
-DEVIN-012 authorized Cycle 1 implementation on
-`m02/foundation-cycle1` (backend skeleton, migrations, atomic
-publish, roles/grants, foundation APIs, tests, frontend scaffold).
-Remaining open: retention durations (+legal review), production
-platform (M07), IdP/KMS vendors, approver rosters, later
-implementation cycles.
+**Status:** **CLOSED 2026-12-31** — Brian-authorized via
+DEVIN-023 after evidence reconciliation (PR #55 merged
+9f3e7ba; protection verified [validate,pytest]; 13 issues
+closed with acceptance comments; milestone #2 state=closed,
+18 closed / 0 open; RETRO-001 recorded). Historical status:
+PLANNING COMPLETE + IMPLEMENTATION CYCLES 1–4 merged
+(PRs #24–#34); Q1–Q10 + D1–D5 + P1–P7/RPO/RTO + G1–G9 approved
+(DEVIN-009/010/011); all 16 doc dispositions ratified
+(DEVIN-022). Carry-forward (not M02 scope): retention
+durations #51, approver roster #52, LICENSE #36, threat model
+#37, platform D-07, metrics D-05, UI thresholds D-06 — all
+tracked to future milestones.
 
 **Deliverables:** approved ARCHITECTURE.md, DATA_MODEL.md,
 API_STANDARDS.md; ADRs; stack decision (ADR-005 proposed).

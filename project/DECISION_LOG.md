@@ -404,6 +404,22 @@ recommendations:
 - **Evidence:** CONTROL_LOG CTRL-020/021; PR #48 merge
   c431da6e1af9be81484cb76c9d096f1e43940eb0.
 
+## GOV-CLOSURE-1 — DEVIN-023 M02 formal closure + M03 planning handoff (2026-12-31)
+- **Decision:** Brian explicitly approved (written DEVIN-023):
+  (1) close 13 completed issues #3,#10–#15,#18,#19,#23,#42,#47,
+  #53 — each closed only after a substantive issue-specific
+  acceptance comment; (2) formally close M02 after evidence
+  reconciliation — milestone #2 set state=closed (18 closed /
+  0 open); (3) authorize M03 **planning only** —
+  M03_PLANNING_PACKET.md delivered, all items PROPOSED.
+  Deferred issues retargeted to true gate milestones. First
+  retrospective RETRO-001 recorded from verified history.
+  Open decisions preserved: #51 (D-02), #52 (D-03), #36 (D-01),
+  #37 (D-09), D-05/D-06/D-07, #5/#6 and milestone trackers.
+- **Evidence:** PR #55 merge 9f3e7ba; protection verified
+  [validate,pytest]; CONTROL_LOG CTRL-038..041; per-issue
+  comment URLs on each closed issue.
+
 ## GOV-RATIFICATION-1 — DEVIN-022 M02 ratification implementation (2026-12-31)
 - **Decision:** Brian approved all 16 DEVIN-021 ratification
   dispositions and the #47 split via written DEVIN-022

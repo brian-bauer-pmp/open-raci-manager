@@ -221,6 +221,11 @@
   2026-12-31T17:44:49Z); all 16 dispositions + #47 split
   approved.
 
+- **M02 CLOSED (2026-12-31):** Brian authorized via DEVIN-023.
+  13 issues closed with evidence; milestone #2 closed
+  (18/18); RETRO-001 recorded; M03 planning packet delivered
+  (planning only).
+
 - DEVIN-022 (ratification implementation): branch
   `docs/devin-022-ratification-implementation`. Applied all
   dispositions to doc headers; CLOSE recommendations for

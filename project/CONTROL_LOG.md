@@ -1,5 +1,5 @@
 # Project control and approval log
-Version: 1.1 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
+Version: 1.2 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 
 ## Authority and change control
 - Brian alone approves scope changes, milestone closure, and merges. Devin may propose and implement approved changes on branches and PRs, never merge.
@@ -47,6 +47,10 @@ Version: 1.1 | Owner: Brian Bauer | Maintainer: Devin | Status: proposed
 | CTRL-035 | DEVIN-022 WP3/WP4/WP5: #47 CLOSE recommendation, acceptance packet v0.4, 22-persona review | IMPLEMENTED — awaiting Brian | Devin | n/a | issue #47 comment, M02_ACCEPTANCE_PACKET v0.4, DEVIN-022_GOVERNANCE_REVIEW.md | DEVIN-022 PR | 2026-12-31 | CONDITIONAL GO; M02 NOT closed |
 | CTRL-036 | D-04 VERIFIED APPLIED: main branch protection now requires validate + pytest | VERIFIED — gate satisfied | Brian (applied) / Devin (verified) | `gh api .../protection --jq '.required_status_checks.contexts'` → ["validate","pytest"] | DECISION_LEDGER D-04, M02_ACCEPTANCE_PACKET v0.4, issue #53 comment | PR #55 | 2026-12-31 | R-18 merge-gate risk substantially reduced; #53 closure recommended |
 | CTRL-037 | DEVIN-022 final corrections: reconcile disposition groups + closure-candidate count in report-facing docs | IMPLEMENTED — awaiting Brian | Brian (final-verification instruction) | Brian's written corrections doc | STATUS, PERSONA_REVIEW_REGISTER, TEST_EVIDENCE, PR #55 body | PR #55 | 2026-12-31 | Groups confirmed 5/6/5=16 unique; closure candidates = 11 doc issues + #47 = 12 total; no decision changed |
+| CTRL-038 | PR #55 merged 9f3e7ba; Brian approved closing 13 issues + formal M02 closure + M03 planning only (DEVIN-023) | APPROVED | Brian (DEVIN-023 instructions) | Brian's written DEVIN-023 authorization; merge verified | baseline for DEVIN-023 | PR #55 merge 9f3e7ba | 2026-12-31 | Prerequisites independently verified |
+| CTRL-039 | DEVIN-023 WP1: 13 issues closed with per-issue acceptance comments (#3,10,11,12,13,14,15,18,19,23,42,47,53); deferred issues retargeted (#4/#16→M03, #17/#20→M05, #21→M04); Project #4 → Done | EXECUTED — Brian-authorized closures | Brian (DEVIN-023 WP1) | Per-issue evidence comments posted before each close | GitHub issue states, Project #4, milestone #2 | DEVIN-023 PR (docs) + GitHub mutations | 2026-12-31 | 13/13 closed, 0 exceptions; milestone #2 open_issues=0 |
+| CTRL-040 | DEVIN-023 WP2: M02 formally CLOSED — milestone #2 state=closed (18 closed/0 open); RETRO-001 first retrospective; acceptance packet v0.5 | EXECUTED — Brian-authorized | Brian (DEVIN-023 WP2) | Written DEVIN-023 M02 closure authorization | milestone #2, project/RETROSPECTIVES.md, M02_ACCEPTANCE_PACKET v0.5 | DEVIN-023 PR | 2026-12-31 | Carry-forwards preserved: #51/#52/#36/#37 etc. |
+| CTRL-041 | DEVIN-023 WP3/WP4/WP5: M03 planning packet (planning only) + 22-persona review + governance sync | IMPLEMENTED — awaiting Brian | Devin | n/a | docs/governance/M03_PLANNING_PACKET.md, DEVIN-023_GOVERNANCE_REVIEW.md, tracking docs | DEVIN-023 PR | 2026-12-31 | M03 NOT authorized for implementation; packet all-PROPOSED |
 
 ## Required new entry fields
 Control ID; change rationale; old/new version; impacted requirements; affected personas and verdicts; issue and risk IDs; security/privacy/accessibility effect; test evidence; proposed by; Brian decision with date and link; PR; merge SHA; effective status.

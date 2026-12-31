@@ -208,3 +208,18 @@ register update + Brian approval — never silent.
 | PRODUCT_GOAL.md metric candidates | GOV PRD; D-05 | PROPOSED status |
 | M02_CLOSURE_READINESS_AUDIT.md v0.2 | MILESTONE_COMPLETION_POLICY; D-15 | Per-gate evidence table |
 | DEVIN-018_GOVERNANCE_REVIEW.md | GOV PRD FR-07; 22 personas | 9 PASS/13 CONDITIONAL/0 FAIL |
+
+## M02 closure trace (DEVIN-023, 2026-12-31)
+
+M02 milestone CLOSED (milestone #2, 18/18 issues). Requirement
+coverage at closure: FR-01/02 (schema+versioning) via
+DATA_MODEL_M02 + migrations 0001–0004; FR-04/06 (authz/ownership
+foundation) via AUTHZ_MODEL + OWNERSHIP_STATE_MACHINE +
+PERMISSIONS — all APPROVED; FR-05 audit foundation via
+audit_events; PR-11/24 server-side authz + role/signatory
+separation tested; NFR perf targets = provisional only (D-06
+open); UI/a11y = M04 scope (checklist DEFERRED); import/
+reconciliation = M03/M05 scope (deferred artifacts preserved).
+Deferred requirements remain traceable via retargeted issues
+(#4/#16→M03, #17/#20→M05, #21→M04) — no requirement silently
+dropped.

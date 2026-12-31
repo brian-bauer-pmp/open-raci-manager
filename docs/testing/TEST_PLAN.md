@@ -250,3 +250,20 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
 - **N/A:** unit/integration/security/concurrency/a11y/perf —
   docs-only; CI pytest executes on this PR.
 - **Control IDs:** CTRL-032..035.
+
+## DEVIN-023 execution record (M02 closure + M03 planning)
+
+- **Scope:** WP1 13 Brian-authorized issue closures (each with
+  evidence comment first), deferred-issue milestone retarget,
+  WP2 M02 milestone closure + RETRO-001, WP3 M03 planning
+  packet (planning only), WP4 22-persona review, WP5 sync.
+- **Categories:** D1 (merge/close baseline proof, issue states,
+  milestone state, protection contexts, unique IDs), D2 (doc/
+  decision consistency, approval labels, deferred-vs-complete),
+  D3 (issue→AC→comment→close→Project→milestone traceability),
+  negatives (unmet-AC closure attempt must fail — none
+  attempted; deferred-marked-complete scan; missing-evidence
+  scan).
+- **N/A:** unit/integration/security/concurrency/a11y/perf —
+  no code change; CI pytest executes on this PR.
+- **Control IDs:** CTRL-038..041.
