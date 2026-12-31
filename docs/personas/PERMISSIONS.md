@@ -4,6 +4,12 @@
 > Enforcement is server-side (FR-06/FR-04); UI restrictions are
 > cosmetic. Corrected DEVIN-005: signatory authority is independent
 > of application role.
+>
+> Reviewer personas (P01–P12, V01–V05, X02) hold **no application
+> permissions** — they review artifacts and evidence; they are not
+> application users. The active app-user panel is U01–U04; the
+> active review panel is 22 personas (21 historical + X02,
+> activated DEVIN-017).
 
 ## Permission matrix
 

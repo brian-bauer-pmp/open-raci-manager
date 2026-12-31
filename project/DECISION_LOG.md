@@ -334,3 +334,29 @@ recommendations:
   closure-readiness audit preparation APPROVED; M02 itself NOT
   closed; M03–M07 not started.
 - **Evidence:** CONTROL_LOG CTRL-005; PR #34.
+
+## GOV-BASELINE-1: DEVIN-016 governance baseline + persona expansion (DEVIN-017)
+
+- **Date:** 2026-12-31
+- **Status:** APPROVED by Brian — DEVIN-017 post-merge handoff
+  instructions (written), following PR #44 merge 0558c9d
+- **Decision:** (1) Governance PRD v1.0, DEFINITION_OF_DONE,
+  SECURITY.md, CODEOWNERS and PMI/Agile alignment matrix
+  APPROVED as initial governance baseline (aligned-and-tailored,
+  no formal PMI compliance claimed). (2) **X02 Privacy and Data
+  Lifecycle Reviewer activated as the 22nd active persona**;
+  verdict begins NOT YET REVIEWED; original 21 personas and all
+  historical verdicts preserved. (3) X01 scope merged into P04,
+  X04 into P05; X03 deferred to deployment-platform decision
+  (provisionally covered by P10/V05). (4) Milestone-gated agile
+  delivery approved — no formal Scrum sprints claimed;
+  finance/budget N/A absent funded resources. (5) PRODUCT_GOAL
+  structure approved; measurable success metrics remain a
+  separate OPEN Brian decision. (6) LICENSE (#36), approver
+  roster, retention periods (R-07), UI thresholds (R-16),
+  platform, retrospective format, threat-model timing remain
+  OPEN. (7) Real-world accessibility UAT participant remains a
+  future M04/M07 recruitment decision.
+- **Evidence:** CONTROL_LOG CTRL-011/CTRL-012; PR #44 merge
+  0558c9d; PERSONA_COVERAGE_MATRIX v0.2; SME_PERSONAS.md X02;
+  PERSONA_REVIEW_REGISTER v0.4.

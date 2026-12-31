@@ -1,5 +1,6 @@
 # DEFINITION OF DONE — Open RACI Manager
-Version: 0.1 | Status: PROPOSED — pending Brian approval |
+Version: 0.2 | Status: APPROVED — Brian's DEVIN-017 decision 1
+(2026-12-31), baseline effective PR #44 merge 0558c9d |
 Owner: Brian Bauer | Maintainer: Devin | Audience: Brian, Devin,
 contributors, reviewers | Last review: 2026-12-31 (creation)
 Source of truth: this file | Linked requirements: GOVERNANCE_PRD

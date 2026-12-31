@@ -186,11 +186,12 @@ duplicate product FR authority in REQUIREMENTS.md above.
 
 ## Persona panel coverage (DEVIN-016 addendum)
 
-Active panel remains the 21 personas in USER_PERSONAS.md /
-SME_PERSONAS.md. `docs/personas/PERSONA_COVERAGE_GAP_ANALYSIS.md`
-evaluates four candidates (X01–X04): recommended outcome is ADD
-X02 (privacy/data lifecycle, provisional) → panel of 22 **only
-if Brian approves**; X01/X04 merge into P04/P05 criteria; X03
-deferred to deployment-platform decision. Traceability rule:
-panel changes require CONTROL_LOG entry + register update +
-Brian approval — never silent.
+Active panel is **22 personas**: the 21 historical personas in
+USER_PERSONAS.md / SME_PERSONAS.md plus **X02 Privacy and Data
+Lifecycle Reviewer** (activated per Brian's DEVIN-017 written
+decisions, 2026-12-31; verdict begins NOT YET REVIEWED).
+X01/X03/X04 are archived candidates — NOT active. Authoritative
+panel record: `docs/personas/PERSONA_COVERAGE_MATRIX.md` +
+`.xlsx` (parity-tested by scripts/check_persona_matrix_parity.py).
+Traceability rule: panel changes require CONTROL_LOG entry +
+register update + Brian approval — never silent.

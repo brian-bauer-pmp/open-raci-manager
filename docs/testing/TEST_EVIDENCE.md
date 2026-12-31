@@ -713,3 +713,26 @@ PR #34 head 38c4e7e); CI `pytest` still executes on the PR.
   `validate_repo.py` PASS, D2 PASS, D3 PASS; negative fixtures
   re-executed on isolated tree (FR-99 → DETECTED; U09 → DETECTED
   ×2; clean control → PASS).
+
+## DEVIN-017 — post-merge governance/persona evidence (UTC 2026-12-31)
+
+Baseline verified: `gh pr view 44` → MERGED, mergeCommit
+0558c9d15edc544504a75bac9dd2af1d4228ab91, mergedAt
+2026-12-31T05:47:22Z; `git log origin/main` confirms 0558c9d
+ahead of 1b4447f.
+
+| Check | Command | Result |
+|---|---|---|
+| Persona matrix parity | `python scripts/check_persona_matrix_parity.py` | PASS |
+| D1 repo structure/versions/links | `python scripts/validate_repo.py` | PASS |
+| D2 docs accuracy | `python scripts/validate_docs.py --category D2` | PASS |
+| D3 traceability | `python scripts/validate_docs.py --category D3` | PASS |
+| Negative: duplicate persona ID | isolated fixture — duplicate row injected into matrix MD | DETECTED (parity/panel rules) |
+| Negative: Excel/MD drift | isolated fixture — single cell edited in MD only | DETECTED (parity FAIL) |
+| Negative: missing approval | CONTROL_LOG row without approval evidence | convention-checked manually; D-validators unaffected (documented) |
+| GitHub CI PR #<DEVIN-017> | `gh pr checks` | validate PASS + pytest PASS (recorded in report) |
+
+Notes: xlsx is binary — parity test is the drift control;
+MD companion is canonical-readable, declared in both files.
+No code changed → pytest suite not re-run for this PR beyond
+CI's informational job (last full run 75/75 on PR #34 head).

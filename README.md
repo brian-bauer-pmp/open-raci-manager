@@ -13,16 +13,17 @@ Open RACI Manager
   DATA_RELATIONSHIPS, OWNERSHIP_GOVERNANCE — all PROPOSED, pending
   Brian approval)
 - Personas: `docs/personas/` — USER_PERSONAS (U01–U04),
-  SME_PERSONAS (P01–P12, V01–V05), PERMISSIONS,
-  PERSONA_REVIEW_REGISTER (per-cycle simulated-review verdicts),
-  PERSONA_COVERAGE_GAP_ANALYSIS (proposed X01–X04 panel review —
-  pending Brian approval)
+  SME_PERSONAS (P01–P12, V01–V05, X02 — 22 active personas),
+  PERMISSIONS, PERSONA_REVIEW_REGISTER (per-cycle verdicts),
+  PERSONA_COVERAGE_MATRIX (.xlsx + .md, parity-tested),
+  PERSONA_COVERAGE_GAP_ANALYSIS (X01/X03/X04 archived)
 - Testing & evidence: `docs/testing/` — TEST_PLAN, TEST_CASES,
   TEST_EVIDENCE, UI_QUALITY_CHECKLIST, M02_PLANNING_LEDGER
 - Governance: `docs/governance/DEVIN_INSTRUCTIONS.md`,
   BRANCH_POLICY, CONTRIBUTOR_POLICY, MILESTONE_COMPLETION_POLICY,
   DEFINITION_OF_DONE, GLOSSARY, AGILE_DOCUMENTATION_INVENTORY,
-  PMI_AGILE_ALIGNMENT_MATRIX; `project/` — STATUS, ISSUE_LOG,
+  PMI_AGILE_ALIGNMENT_MATRIX; `docs/testing/` includes
+  M02_CLOSURE_READINESS_AUDIT; `project/` — STATUS, ISSUE_LOG,
   RISK_REGISTER, DECISION_LOG, CONTROL_LOG (approval/change control)
 - Security: `SECURITY.md` (vulnerability reporting, secrets policy)
 - Roadmap: `roadmap/` — ROADMAP.md, MILESTONES.md (M01–M07)

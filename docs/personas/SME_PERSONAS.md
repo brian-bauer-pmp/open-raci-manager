@@ -1,11 +1,16 @@
 # SME PERSONAS — Open RACI Manager
 
-> **STATUS: DRAFT** — pending Brian's approval.
+> **STATUS: APPROVED baseline** — Brian's DEVIN-017 written
+> decisions (2026-12-31).
 > Updated DEVIN-005: full senior-SME roster defined (P01–P11 product/
 > technical, V01–V05 independent validation).
 > Updated DEVIN-012 (P12 addendum, authorized by Brian): roster is
 > now **21 personas** — U01–U04 app users plus P01–P12 product/
 > technical SMEs and V01–V05 independent validators.
+> Updated DEVIN-017 (Brian-approved): **X02 Privacy and Data
+> Lifecycle Reviewer activated as the 22nd persona**; X01 scope
+> merged into P04, X04 scope merged into P05, X03 deferred (see
+> PERSONA_COVERAGE_GAP_ANALYSIS.md and PERSONA_COVERAGE_MATRIX).
 
 SMEs are **stakeholder reviewers**, not application user personas
 (U01–U04). All SMEs are senior-level with **15+ years** of relevant
@@ -216,6 +221,48 @@ applicable milestones (M01–M07).
   per-persona review matrix: `docs/testing/UI_QUALITY_CHECKLIST.md`.
 - **Milestones:** M02 (scaffold/design-system review), M04 (UI
   implementation gates), M07 (measured performance + usability).
+
+### X02: Privacy and Data Lifecycle Reviewer
+
+- **Status:** ACTIVE — activated as 22nd persona per Brian's
+  DEVIN-017 written decision (2026-12-31). Verdict history
+  begins NOT YET REVIEWED; no retroactive PASS.
+- **Expertise:** 15+ yrs privacy engineering, data-lifecycle
+  management, records retention, data-protection assessment.
+- **Responsibilities:** independently assess whether personal
+  data in RACI matrices (names, assignments, comments) is
+  minimized, retained/deleted per policy, exportable only under
+  control, and auditable. Owns the privacy/data-lifecycle review
+  lane distinct from P07 (security architecture) and V02 (data
+  integrity).
+- **Review criteria:** data minimization in schemas/UI;
+  retention vs immutability policy coherence (R-07);
+  personal-data inventory completeness; export/import PII
+  handling; audit-log exposure of personal data; future AI
+  data-boundary compliance (AI_READINESS.md).
+- **Risks evaluated:** privacy breach, unlawful retention,
+  uncontrolled export, audit-log personal-data exposure,
+  AI-training-data leakage (future).
+- **Acceptance criteria:** privacy requirements enumerated and
+  traced; retention/deletion vs immutability decision recorded;
+  export authorization tests defined; personal-data inventory
+  maintained; no unreviewed PII path to AI features.
+- **Required evidence:** data inventory, retention-decision
+  record, threat/privacy assessment, access and deletion test
+  results, import PII review (M03/M05).
+- **Authority limits:** reviewer-only; recommends findings to
+  Brian; cannot approve retention periods, cannot waive R-07,
+  cannot close privacy findings.
+- **Five Whys approach:** trace each privacy gap to root
+  governance cause (missing policy vs missing control vs
+  missing test) before recommending remediation.
+- **Verdict rubric:** PASS / CONDITIONAL / FAIL / NOT YET
+  TESTABLE — same semantics as the 21-persona panel.
+- **Milestone triggers:** documentation review now (simulated);
+  active gates at M03 (import PII), M06 (retention/audit),
+  M07 (release privacy sign-off).
+- **Application permissions:** none — reviewer persona, not an
+  application role (U01–U04 unchanged).
 
 ---
 

@@ -107,3 +107,30 @@ Defects/risks: none opened this cycle; R-18/R-19 recorded.
 - **Results:** TEST_EVIDENCE.md DEVIN-016 — validators PASS;
   X-panel simulated reviews recorded as NOT-YET-REVIEWED→
   simulated verdicts, explicitly not UAT.
+
+## DEVIN-017 execution record (post-merge governance/persona)
+
+- **Scope:** docs/governance only — approval recording, X02
+  activation, persona coverage matrix + parity test,
+  DEVIN_INSTRUCTIONS template, M02 closure-readiness audit.
+  No code/schema/API change.
+- **Applicable categories:** D1 (unique persona IDs — 22 active,
+  21 historical preserved; versions; links; no duplicates),
+  D2 (authoritative title parity, Excel/MD parity, privacy
+  persona scope, PMI tailoring accuracy), D3
+  (approval→control→issue→test→evidence→persona→risk→PR
+  traceability), negative fixtures (duplicate persona IDs,
+  missing approval reference, missing test mapping,
+  Excel/companion drift).
+- **New automated check:** `scripts/check_persona_matrix_parity.py`
+  — xlsx↔MD cell parity + panel rules (22 active, X02 active,
+  X01/X03/X04 not active, unique IDs).
+- **X02 acceptance tests:** deferred by design — privacy/
+  retention/export test cases activate at M03 (import PII),
+  M06 (retention/audit), M07 (release sign-off); recorded as
+  NOT YET TESTABLE with triggers, never PASS.
+- **Unit/integration/security/concurrency/a11y/perf:** N/A —
+  no executable code changed.
+- **Results:** TEST_EVIDENCE.md DEVIN-017 section.
+- **Control IDs:** CTRL-011, CTRL-012, CTRL-013, CTRL-014,
+  CTRL-015.
